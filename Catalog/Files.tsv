@@ -1,0 +1,149 @@
+Data00	Data/commonserver.cfg	基础与角色	服务器规则	ini	NC	32790	GameServerInfo 实际由多个读取器分段读取。攻城服专门入口还会读预设日期等字段（GameServer.cpp:693）。配置值生效时点依所属系统。
+Data01	Data/lang/Kor/Item(New).txt	基础与角色	物品定义	table	NC	32790
+Data02	Data/lang/Kor/Skill(kor).txt	基础与角色	技能定义	table	NC	32790
+Data03	Data/lang/Kor/Quest(Kor).txt	基础与角色	基础任务	table	NC	32790
+Data04	Data/lang/Kor/CheckSum.dat	基础与角色	校验表	binary	NC	32790	调用 CheckSumFileLoad 试开失败时无回退。data/CheckSum.dat 是另一物理路径。
+Data05	Data/lang/kor/movereq(Kor).txt	基础与角色	移动指令	table	NC	32790
+Data06	Data/lang/kor/commonloc.cfg	基础与角色	本地参数	ini	NC	32790	含拾取时间与告知 ConnectServer 的 UDP 目的地。
+Data07	Data/lang/Message.txt	基础与角色	基础消息	message	NC	32790	成功解析基表才叠加 Message_eng.txt、Message_chn.txt，译文缺失可回退。
+Data08	GameServer/Data/Serverinfo.dat	基础与角色	服务器标识	ini	NC	32790	重新读取身份字段不等于重新与 JoinServer 注册或重绑监听。
+Data09	Data/MapServerInfo.dat	基础与角色	地图服务器路由	table	NC	32820
+Data10	Data/Monsters/MonsterSetBase.txt	地图与怪物	怪物与 NPC 刷新	table	NC	32772
+Data11	Data/Monsters/Monster.txt	地图与怪物	怪物属性	table	NC	32772
+Data12	Data/Gate_Settings/Gate.txt	地图与怪物	传送门	table	NC	32790
+Data13	Data/Events/DevilSquare.dat	活动与攻城	恶魔广场	table	NC	32795	DevilSquare DAT 与 commonserver.cfg 中的参数分别读取。
+Data14	Data/Events/BloodCastle.dat	活动与攻城	血色城堡	table	NC	32796	GameMain.cpp:3520 → CBloodCastle::LoadItemDropRate。
+Data15	Data/Events/ChaosCastle.dat	活动与攻城	混沌城堡	table	NC	32818
+Data16	Data/Events/Kanturu.dat	活动与攻城	坎特鲁	table	N	32790	GS_CASTLE=0。
+Data17	Data/Events/RingAttackEvent.dat	活动与攻城	白法师入侵	table	NC	32800
+Data18	Data/Events/EventManagement.dat	活动与攻城	活动时间表	table	NC	32794
+Data19	Data/Events/CastleDeepEvent.dat	活动与攻城	城堡深渊	table	C	32794	GS_CASTLE=1。
+Data20	Data/Events/MuCastleData.dat	活动与攻城	攻城周期与 NPC	table	C	32819	GS_CASTLE=1；Ready 校验地图服分组、重置状态，再 LoadData 和 LoadPreFixData。
+Data21	Data/Events/Crywolf.dat	活动与攻城	狼魂要塞	table	C	32790	GS_CASTLE=1。
+Data22	Data/Gate_Settings/MoveLevel.txt	地图与怪物	地图等级与区域	table	NC	32790
+Data23	Data/Monsters/KanturuMonsterSetBase.txt	地图与怪物	坎特鲁刷怪	table	N	32790	GS_CASTLE=0。
+Data24	Data/Monsters/MonsterSkillElement.txt	地图与怪物	怪物技能元素	table	NC	32790
+Data25	Data/Monsters/MonsterSkillUnit.txt	地图与怪物	怪物技能单元	table	NC	32790
+Data26	Data/Monsters/MonsterSkill.txt	地图与怪物	怪物技能分配	table	NC	32790
+Data27	Data/Monsters/MonsterAIElement.txt	地图与怪物	怪物 AI 元素	table	NC	32790
+Data28	Data/Monsters/MonsterAutomata.txt	地图与怪物	怪物 AI 状态机	table	NC	32790
+Data29	Data/Monsters/MonsterAIUnit.txt	地图与怪物	怪物 AI 单元	table	NC	32790
+Data30	Data/Monsters/MonsterAIRule.txt	地图与怪物	怪物 AI 规则	table	NC	32790
+Data31	Data/Monsters/MonsterAIGroup.txt	地图与怪物	怪物 AI 组	table	NC	32790
+Data32	Data/Misc/JewelOfHarmonyOption.txt	物品与技能	再生宝石选项	table	NC	32790
+Data33	Data/Misc/JewelOfHarmonySmelt.txt	物品与技能	再生宝石精炼	table	NC	32790
+Data34	Data/Misc/ItemAddOption.txt	物品与技能	380 物品效果	table	NC	32790	同 Data35。380 系统使用自己的解析器。
+Data35	Data/Misc/ItemAddOption.txt	物品与技能	物品附加效果	table	NC	32790	同 Data34。通用附加效果使用自己的解析器。
+Data36	Data/lang/kor/itemsetoption(Kor).txt	物品与技能	套装方案	table	NC	32790
+Data37	Data/lang/kor/itemsettype(Kor).txt	物品与技能	套装部件	table	NC	32790
+Data38	Data/ConnectMember.txt	物品与技能	会员名单	table	NC	32790	CConMember::Load 会打开文件，即使 ServerInfo 的 ConnectMemberLoad 关闭。
+Data39	Data/Misc/skillSpear.hit	物品与技能	长矛命中区域	hit	NC	32790	36 × 441 字节，SkillHitBox.h:14 和 SkillHitBox.cpp 的长度校验。
+Data40	Data/Misc/skillElect.hit	物品与技能	电火花命中区域	hit	NC	32790	36 × 441 字节。
+Data41	Data/Misc/SkillAdditionInfo.dat	物品与技能	技能附加参数	ini	NC	32790
+Data42	Data/Monsters/MovePath_35.dat	系统资源	怪物 AI 移动路径	table	NC	32790	虽然名字是 35 号图，普通服与攻城服共用 TMonsterAIElement::LoadData 中的调用。
+Data43	Data/Misc/Dec1.dat	系统资源	通信解密资源	binary	NC	32790	协议资源。
+Data44	Data/Misc/Enc2.dat	系统资源	通信加密资源	binary	NC	32790	协议资源。
+Data45	Data/Misc/CSAuth.tab	系统资源	认证表	binary	NC	32790	CSAUTH_VERSION=1，与 Data46 共同加载。
+Data46	Data/Misc/CSAuth.idx	系统资源	认证索引	table	NC	32790	CSAuth/CSAuth.cpp:53 以文本读无符号整数。
+Data47	Data/CashShop/CashShopList.txt	商城	旧商城物品	table	NC	32828	旧 CashShop 即使 UseCashShop=0 也读取该文件，并发起外部商品清单请求。WzShop 是另一套文件。
+Data48	Data/CashShop/CashShopOption.dat	商城	旧商城选项	ini	NC	32828	旧 CashShop 选项。
+Data49	Data/Misc/ChaosCardProbability.txt	系统资源	混沌卡片抽奖	table	NC	32790
+SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt	SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt	物品与技能	BotVipShop	table	NC	32790
+SCFData/CrystalEdition/BotVipShop/SCF_VipShop.ini	SCFData/CrystalEdition/BotVipShop/SCF_VipShop.ini	物品与技能	VipShop	ini	NC	32790
+SCFData/CrystalEdition/BotVipShop/SCF_VipShop.txt	SCFData/CrystalEdition/BotVipShop/SCF_VipShop.txt	物品与技能	VipShop	table	NC	32790	SCFVipShopEnabled=1（SCFVipShop.cpp:566）。
+SCFData/CrystalEdition/SCF_CrystalWall.ini	SCFData/CrystalEdition/SCF_CrystalWall.ini	物品与技能	CrystalWall	ini	NC	32827
+SCFData/CrystalEdition/SCF_CustomJewels.txt	SCFData/CrystalEdition/SCF_CustomJewels.txt	物品与技能	CustomJewels	table	NC	32790
+SCFData/CrystalEdition/SCF_CustomWings.txt	SCFData/CrystalEdition/SCF_CustomWings.txt	物品与技能	CustomWings	table	NC	32790
+SCFData/EventMobs/SCF_BlueEvent.dat	SCFData/EventMobs/SCF_BlueEvent.dat	活动与攻城	BlueEvent	table	NC	32772	SCFBlueEventEnabled=1（BlueEvent.cpp:94）。
+SCFData/EventMobs/SCF_BossAttack.dat	SCFData/EventMobs/SCF_BossAttack.dat	活动与攻城	BossAttack	table	NC	32772	SCFBossAttackEnabled=0，当前跳过（BossAttack.cpp:105）。
+SCFData/EventMobs/SCF_ImperialGuardian.dat	SCFData/EventMobs/SCF_ImperialGuardian.dat	活动与攻城	ImperialGuardian	table	NC	32772	SCFImperialGuardianEventEnabled=1（ImperialGuardian.cpp:372）。
+SCFData/EventMobs/SCF_RaklionEvent.dat	SCFData/EventMobs/SCF_RaklionEvent.dat	活动与攻城	RaklionEvent	table	NC	32772	SCFRaklionEventEnabled=1 且 SCFRaklionEventMobsLoad=1（Raklion.cpp:339）。
+SCFData/EventMobs/SCF_SkyEvent.dat	SCFData/EventMobs/SCF_SkyEvent.dat	活动与攻城	SkyEvent	table	NC	32772	SCFSkyEventEnabled=0，当前跳过（SkyEvent.cpp:273）。
+SCFData/EventMobs/SCF_SummerEvent.dat	SCFData/EventMobs/SCF_SummerEvent.dat	活动与攻城	SummerEvent	table	NC	32772	SCFSummerEventEnabled=1（SummerEvent.cpp:93）。
+SCFData/EventMobs/SCF_SwampEvent.dat	SCFData/EventMobs/SCF_SwampEvent.dat	活动与攻城	SwampEvent	table	C	32772	SCFSwampEventEnabled=0，即使攻城版也要先开活动（SwampEvent.cpp:69）。
+SCFData/EventMobs/SCF_XMasEvent.dat	SCFData/EventMobs/SCF_XMasEvent.dat	活动与攻城	XMasEvent	table	NC	32772	SCFXMasEventEnabled=0，当前跳过（XMasEvent.cpp:130）。
+SCFData/EventsConfig/SCF_BlueEvent.ini	SCFData/EventsConfig/SCF_BlueEvent.ini	活动与攻城	BlueEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_BossAttack.ini	SCFData/EventsConfig/SCF_BossAttack.ini	活动与攻城	BossAttack	ini	NC	32790
+SCFData/EventsConfig/SCF_CherryBlossom.ini	SCFData/EventsConfig/SCF_CherryBlossom.ini	活动与攻城	CherryBlossom	ini	NC	32790
+SCFData/EventsConfig/SCF_CherryBlossom.txt	SCFData/EventsConfig/SCF_CherryBlossom.txt	活动与攻城	CherryBlossom	table	NC	32790	SCFCherryBlossomEnabled=1（ObjCherryBlossom.cpp:217）。
+SCFData/EventsConfig/SCF_Doppelganger.dat	SCFData/EventsConfig/SCF_Doppelganger.dat	活动与攻城	Doppelganger	table	NC	32772
+SCFData/EventsConfig/SCF_Doppelganger.ini	SCFData/EventsConfig/SCF_Doppelganger.ini	活动与攻城	Doppelganger	ini	NC	32772
+SCFData/EventsConfig/SCF_GreenEvent.ini	SCFData/EventsConfig/SCF_GreenEvent.ini	活动与攻城	GreenEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_HalloweenEvent.ini	SCFData/EventsConfig/SCF_HalloweenEvent.ini	活动与攻城	HalloweenEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_HappyHourEvent.ini	SCFData/EventsConfig/SCF_HappyHourEvent.ini	活动与攻城	HappyHourEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_HideAndSeekEvent.ini	SCFData/EventsConfig/SCF_HideAndSeekEvent.ini	活动与攻城	HideAndSeekEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_HitAndUpEvent.ini	SCFData/EventsConfig/SCF_HitAndUpEvent.ini	活动与攻城	HitAndUpEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_IllusionTemple.ini	SCFData/EventsConfig/SCF_IllusionTemple.ini	活动与攻城	IllusionTemple	ini	N	32790
+SCFData/EventsConfig/SCF_ImperialGuardian.ini	SCFData/EventsConfig/SCF_ImperialGuardian.ini	活动与攻城	ImperialGuardian	ini	NC	32790
+SCFData/EventsConfig/SCF_LuckyPenny.ini	SCFData/EventsConfig/SCF_LuckyPenny.ini	活动与攻城	LuckyPenny	ini	NC	32790
+SCFData/EventsConfig/SCF_LuckyPenny.txt	SCFData/EventsConfig/SCF_LuckyPenny.txt	活动与攻城	LuckyPenny	table	NC	32790	SCFLuckyPennyEnabled=1（ObjLuckyPenny.cpp:176）。
+SCFData/EventsConfig/SCF_MossMerchant.ini	SCFData/EventsConfig/SCF_MossMerchant.ini	活动与攻城	MossMerchant	ini	NC	32790
+SCFData/EventsConfig/SCF_QaA.txt	SCFData/EventsConfig/SCF_QaA.txt	活动与攻城	QaA	table	NC	32790
+SCFData/EventsConfig/SCF_Racer.ini	SCFData/EventsConfig/SCF_Racer.ini	活动与攻城	Racer	ini	NC	32790
+SCFData/EventsConfig/SCF_RainItemEventPosition.txt	SCFData/EventsConfig/SCF_RainItemEventPosition.txt	活动与攻城	RainItemEventPosition	table	NC	32790
+SCFData/EventsConfig/SCF_RaklionEvent.ini	SCFData/EventsConfig/SCF_RaklionEvent.ini	活动与攻城	RaklionEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_SkyEvent.ini	SCFData/EventsConfig/SCF_SkyEvent.ini	活动与攻城	SkyEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_SummerEvent.ini	SCFData/EventsConfig/SCF_SummerEvent.ini	活动与攻城	SummerEvent	ini	NC	32790
+SCFData/EventsConfig/SCF_SwampEvent.ini	SCFData/EventsConfig/SCF_SwampEvent.ini	活动与攻城	SwampEvent	ini	C	32790
+SCFData/EventsConfig/SCF_TitanLottery.txt	SCFData/EventsConfig/SCF_TitanLottery.txt	活动与攻城	TitanLottery	table	NC	32790
+SCFData/EventsConfig/SCF_TitanRank.txt	SCFData/EventsConfig/SCF_TitanRank.txt	活动与攻城	TitanRank	table	NC	32790
+SCFData/EventsConfig/SCF_XMasEvent.ini	SCFData/EventsConfig/SCF_XMasEvent.ini	活动与攻城	XMasEvent	ini	NC	32790
+SCFData/Items/SCF_ChaosMachine.ini	SCFData/Items/SCF_ChaosMachine.ini	物品与技能	合成规则	ini	NC	32790
+SCFData/Items/SCF_ItemDropRate.txt	SCFData/Items/SCF_ItemDropRate.txt	物品与技能	物品掉落率	table	NC	32790	SCFItemDropScriptEnabled=1（MonsterItemMng.cpp:233）。
+SCFData/Items/SCF_Items.ini	SCFData/Items/SCF_Items.ini	物品与技能	物品参数	ini	NC	32790
+SCFData/Items/SCF_SocketItems.txt	SCFData/Items/SCF_SocketItems.txt	物品与技能	SocketItems	table	NC	32790
+SCFData/Items/SCF_SocketOptions.ini	SCFData/Items/SCF_SocketOptions.ini	物品与技能	SocketOptions	ini	NC	32790
+SCFData/Items/SCF_SocketOptions.txt	SCFData/Items/SCF_SocketOptions.txt	物品与技能	SocketOptions	table	NC	32790
+SCFData/PointsShops/SCF_PCPoint.ini	SCFData/PointsShops/SCF_PCPoint.ini	物品与技能	PCPoint	ini	NC	32775
+SCFData/PointsShops/SCF_PCPoint.txt	SCFData/PointsShops/SCF_PCPoint.txt	物品与技能	PCPoint	table	NC	32775
+SCFData/PointsShops/SCF_VIPBag.txt	SCFData/PointsShops/SCF_VIPBag.txt	物品与技能	VIPBag	table	NC	32790
+SCFData/PointsShops/WzShop/SCF_CashShop_Category.txt	SCFData/PointsShops/WzShop/SCF_CashShop_Category.txt	商城	商城分类	cash	NC	32790	WzShop 的 SCFIsCashShopEnabled=1，旧 CashShop 菜单不读此表。
+SCFData/PointsShops/WzShop/SCF_CashShop_Package.txt	SCFData/PointsShops/WzShop/SCF_CashShop_Package.txt	商城	商城礼包	cash	NC	32790	WzShop 的 SCFIsCashShopEnabled=1。
+SCFData/PointsShops/WzShop/SCF_CashShop_Product.txt	SCFData/PointsShops/WzShop/SCF_CashShop_Product.txt	商城	商城商品	cash	NC	32790	WzShop 的 SCFIsCashShopEnabled=1。
+SCFData/PointsShops/WzShop/SCF_CashShop.ini	SCFData/PointsShops/WzShop/SCF_CashShop.ini	商城	商城设置	cash	NC	32790
+SCFData/SCF_BlackList.dat	SCFData/SCF_BlackList.dat	规则与角色	访问黑名单	table	NC	32790
+SCFData/SCF_BlackList.ini	SCFData/SCF_BlackList.ini	规则与角色	访问黑名单	ini	NC	32790
+SCFData/SCF_Character.ini	SCFData/SCF_Character.ini	规则与角色	角色成长与职业	ini	NC	32790
+SCFData/SCF_Commands.ini	SCFData/SCF_Commands.ini	规则与角色	角色指令	ini	NC	32790	设置及命令名都读，命令名另走 GameMain.cpp:1837 → GMMng.cpp:77。
+SCFData/SCF_Common.ini	SCFData/SCF_Common.ini	规则与角色	全局规则与地形映射	ini	NC	32790	[Terrains] 按启动时的 GameMainInit 读取，普通 Option 仅覆盖其他实际读取的字段。
+SCFData/SCF_CustomQuests.ini	SCFData/SCF_CustomQuests.ini	任务与消息	自定义任务索引	ini	NC	32790
+SCFData/SCF_GensPvP.ini	SCFData/SCF_GensPvP.ini	规则与角色	家族 PvP	ini	NC	32790
+SCFData/SCF_GensPvP.txt	SCFData/SCF_GensPvP.txt	规则与角色	家族 PvP	table	NC	32790
+SCFData/SCF_Marry.ini	SCFData/SCF_Marry.ini	规则与角色	结婚	ini	NC	32790
+SCFData/SCF_Quest.txt	SCFData/SCF_Quest.txt	任务与消息	系列任务	table	NC	32790
+SCFData/SCF_Ranking.ini	SCFData/SCF_Ranking.ini	规则与角色	排名参数	ini	NC	32790	PvP 与 ImperialGuardian 选项走 Option；Doppelganger 的排名开关走怪物重载。仅发现 [Monsters] 读取函数 CReadConfig::Ranking 定义，未发现调用。
+SCFData/SCF_SpawnMonsters.txt	SCFData/SCF_SpawnMonsters.txt	规则与角色	额外刷怪	table	NC	32772	GM 增加刷怪有追加文件的路径（GMMng.cpp:2816）；怪物重载实际读取。
+SCFData/SCF_Warehouse.ini	SCFData/SCF_Warehouse.ini	规则与角色	仓库	ini	NC	32790
+SCFData/SCFBots/SCF_BotAlchemist.txt	SCFData/SCFBots/SCF_BotAlchemist.txt	Bot 与 NPC	BotAlchemist	table	NC	32790
+SCFData/SCFBots/SCF_BotBuffer.txt	SCFData/SCFBots/SCF_BotBuffer.txt	Bot 与 NPC	BotBuffer	table	NC	32790
+SCFData/SCFBots/SCF_BotConfigs.ini	SCFData/SCFBots/SCF_BotConfigs.ini	Bot 与 NPC	BotConfigs	ini	NC	32790
+SCFData/SCFBots/SCF_BotHideAndSeek.txt	SCFData/SCFBots/SCF_BotHideAndSeek.txt	Bot 与 NPC	BotHideAndSeek	table	NC	32790	SCFHideAndSeekEnabled=0，当前跳过（SCFBotHidenSeek.cpp:29）。
+SCFData/SCFBots/SCF_BotPet.txt	SCFData/SCFBots/SCF_BotPet.txt	Bot 与 NPC	BotPet	table	NC	32790
+SCFData/SCFBots/SCF_BotRacer.txt	SCFData/SCFBots/SCF_BotRacer.txt	Bot 与 NPC	BotRacer	table	NC	32790
+SCFData/SCFBots/SCF_BotReward.txt	SCFData/SCFBots/SCF_BotReward.txt	Bot 与 NPC	BotReward	table	NC	32790
+SCFData/SCFBots/SCF_BotStore.txt	SCFData/SCFBots/SCF_BotStore.txt	Bot 与 NPC	BotStore	table	NC	32790
+SCFData/SCFBots/SCF_BotTrader.txt	SCFData/SCFBots/SCF_BotTrader.txt	Bot 与 NPC	BotTrader	table	NC	32790
+SCFData/SCFBots/SCF_BotWarper.txt	SCFData/SCFBots/SCF_BotWarper.txt	Bot 与 NPC	BotWarper	table	NC	32790
+SCFData/Skills/SCF_Skills.ini	SCFData/Skills/SCF_Skills.ini	物品与技能	技能公式	ini	NC	32790
+SCFData/Skills/SCF_SkillsAutoLearn.txt	SCFData/Skills/SCF_SkillsAutoLearn.txt	物品与技能	技能自动学习	table	NC	32790	SCFEnableSkillAutoLearn=0，当前跳过（ReadConfig.cpp:105）。
+SCFData/Skills/SCF_SkillTreeData.txt	SCFData/Skills/SCF_SkillTreeData.txt	物品与技能	大师技能树	table	NC	32790	SCFSeason6e2Enabled=1（ReadConfig.cpp:93）。
+GameServer/SCF_AntiAFK.ini	GameServer/SCF_AntiAFK.ini	规则与角色	AntiAFK	ini	NC	32790
+GameServer/SCF_Connect.ini	GameServer/SCF_Connect.ini	规则与角色	实例连接与文件映射	ini	NC	32790	[Common] 的 4 项会重读，[Connect]/[Logs]/[Data] 由启动路径读取。GSCSSyncTime 重新取值也不重置已安装的窗口计时器。
+GameServer/SCF_ExtraExp.ini	GameServer/SCF_ExtraExp.ini	规则与角色	经验倍率	ini	NC	32790
+GameServer/SCF_GMSystem.txt	GameServer/SCF_GMSystem.txt	规则与角色	GM 权限	table	NC	32790	SCFGMSystemEnabled=1（GMSystem.cpp:107）。
+GameServer/SCF_News.ini	GameServer/SCF_News.ini	规则与角色	公告	ini	NC	32790
+GameServer/SCF_PvPSystem.ini	GameServer/SCF_PvPSystem.ini	规则与角色	地图与 PK 规则	ini	NC	32790
+GameServer/SCF_Reset.ini	GameServer/SCF_Reset.ini	规则与角色	普通转生	ini	NC	32790
+GameServer/SCF_ResetMasters.ini	GameServer/SCF_ResetMasters.ini	规则与角色	大师转生	ini	NC	32790
+GameServer/SCF_VIP.ini	GameServer/SCF_VIP.ini	规则与角色	VIP	ini	NC	32790
+data/Iplist.dat	data/Iplist.dat	规则与角色	Iplist	table	NC
+data/lang/Message_chn.txt	data/lang/Message_chn.txt	任务与消息	Message_chn	message	NC	32790	成功加载 Data07 后按相同目录查找。
+data/lang/Message_eng.txt	data/lang/Message_eng.txt	任务与消息	Message_eng	message	NC	32790	成功加载 Data07 后按相同目录查找。
+Quest001	SCFData/CustomQuests/cQuest001.txt	任务与消息	cQuest001	table	NC	32790	SCFCustomQuestsEnabled=0，当前跳过。启用后按 SCFCustomQuestsCount 读取 [Path]。
+SCFData/PointsShops/WzShop/SCF_CashShop_Bundle.txt	SCFData/PointsShops/WzShop/SCF_CashShop_Bundle.txt	商城	礼包购买与赠送内容	cash	NC	32790	新版 GS 可按礼包覆盖实际发放的商品规格，随商城一同重载。
+CloseList	GameServer/closeplayer.txt	规则与角色	手动下线名单	table	NC		由 GS 原生 Close Player 操作读取，保存名单不会触发下线。
+CSList	Data/SCF_ServerList.cfg	连接服务	服务器列表	table	T	111
+CSBlock	Data/SCF_BlackList.dat	连接服务	连接黑名单	table	T	112
+CSConfig	Data/SCF_Config.ini	连接服务	更新、版本与监听	ini	T	113
+LinkConfig	Config.ini	连接与数据库	Link 服务参数	ini	L		服务角色启动时读取；MySQL 段在新连接或重连时读取。
+LinkAllow	Data/TT_AllowedList.dat	连接与数据库	来访许可名单	table	L		启动时读取

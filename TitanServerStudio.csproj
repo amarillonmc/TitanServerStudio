@@ -1,0 +1,19 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Release</Configuration>
+    <OutputType>WinExe</OutputType><PlatformTarget>x86</PlatformTarget><Platform>x86</Platform>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion><LangVersion>7.3</LangVersion>
+    <RootNamespace>TitanServerStudio</RootNamespace><AssemblyName>TitanServerStudio</AssemblyName>
+    <StartupObject>TitanServerStudio.Program</StartupObject><OutputPath>bin\$(Configuration)\</OutputPath>
+    <Optimize>true</Optimize><Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.Drawing"/><Reference Include="System.Xml"/><Reference Include="System.Xml.Linq"/>
+    <Reference Include="System.Data"/><Reference Include="System.Numerics"/><Reference Include="System.Web.Extensions"/>
+    <Compile Include="*.cs"/>
+    <EmbeddedResource Include="Catalog\*.tsv"><LogicalName>Catalog.%(Filename)%(Extension)</LogicalName></EmbeddedResource>
+    <None Include="TitanServerStudio.ini"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>
