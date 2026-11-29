@@ -22,6 +22,8 @@ namespace TitanServerStudio
             internal int Last { get { return Area ? Y + 2 : Y; } }
         }
         static readonly int[] ImperialMaps = {72,69,70,71,69,70,71};
+        internal const string RaceFile = "SCFData/SCFBots/SCF_BotRacer.txt";
+        internal static readonly Layout RaceCheckpoint = new Layout(5,6);
         internal static Layout LayoutFor(ConfigFile file, Record row)
         {
             if (file == null || row == null || !row.Data || row.Removed) return null;
@@ -36,6 +38,32 @@ namespace TitanServerStudio
                 case "Data12": layout = new Layout(2,3,true); break;
                 case "Data22": layout = new Layout(1,2,true); break;
                 case "Data23": if (section == 0) layout = new Layout(2,4); break;
+                case "SCFData/SCFBots/SCF_BotAlchemist.txt":
+                case "SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt":
+                    if (section == 1) layout = new Layout(4,5);
+                    break;
+                case "SCFData/SCFBots/SCF_BotBuffer.txt":
+                    if (section == 1) layout = new Layout(5,6);
+                    break;
+                case "SCFData/SCFBots/SCF_BotStore.txt":
+                    if (section == 1) layout = new Layout(6,7);
+                    break;
+                case "SCFData/SCFBots/SCF_BotTrader.txt":
+                    if (section == 1) layout = new Layout(3,4);
+                    break;
+                case "SCFData/SCFBots/SCF_BotReward.txt":
+                    if (section == 1) layout = new Layout(2,3);
+                    break;
+                case "SCFData/SCFBots/SCF_BotWarper.txt":
+                    if (section == 1) layout = new Layout(8,9);
+                    if (section == 3) layout = new Layout(1,2);
+                    break;
+                case "SCFData/SCFBots/SCF_BotHideAndSeek.txt":
+                    if (section == 3) layout = new Layout(0,1,true);
+                    break;
+                case RaceFile:
+                    if (section == 3 && row.Fields.Count > RaceCheckpoint.Last) layout = new Layout(0,1);
+                    break;
                 case "SCFData/EventsConfig/SCF_RainItemEventPosition.txt":
                     if (section == 0) layout = new Layout(0,1);
                     break;
@@ -73,7 +101,7 @@ namespace TitanServerStudio
             if (layout == null) return false;
             try
             {
-                using (var form = new MapPositionWindow(p, f.Title, row, layout))
+                using (var form = new MapPositionWindow(p, f.Title, row, layout, f.Id == RaceFile ? RaceCheckpoint : null))
                 {
                     if (form.ShowDialog(owner) != DialogResult.OK) return false;
                     form.Apply(row);
@@ -236,6 +264,9 @@ namespace TitanServerStudio
     internal sealed class MapPositionWindow : Form
     {
         readonly MapPicker.Layout layout;
+        readonly MapPicker.Layout checkpoint;
+        readonly int[][] racePoints;
+        int activePoint;
         readonly MapSurface surface = new MapSurface();
         readonly ComboBox map = new ComboBox { DropDownStyle=ComboBoxStyle.DropDownList, Width=170, Name="mapNumber" };
         readonly ComboBox variant = new ComboBox { DropDownStyle=ComboBoxStyle.DropDownList, Width=130 };
@@ -245,9 +276,9 @@ namespace TitanServerStudio
         readonly Dictionary<string,string> ini;
         bool filling;
 
-        internal MapPositionWindow(Profile profile, string title, Record row, MapPicker.Layout layout)
+        internal MapPositionWindow(Profile profile, string title, Record row, MapPicker.Layout layout, MapPicker.Layout checkpoint = null)
         {
-            this.profile = profile; this.layout = layout;
+            this.profile = profile; this.layout = layout; this.checkpoint = checkpoint;
             ini = Settings.ReadIni(Path.Combine(profile.Root,@"SCFData\SCF_Common.ini"),profile.Settings.CodePage);
             Font = new Font("Microsoft YaHei UI",9); Text = UiText.Get("地图坐标 · ")+title;
             ClientSize = new Size(745,660); MinimumSize = new Size(620,450);
@@ -258,6 +289,18 @@ namespace TitanServerStudio
                 frame.RowStyles.Add(height==0 ? new RowStyle(SizeType.Percent,100) : new RowStyle(SizeType.Absolute,height));
             Controls.Add(frame);
             var top = Bar(); frame.Controls.Add(top,0,0);
+            if (checkpoint != null)
+            {
+                racePoints = new[]{ReadPoint(row,layout),ReadPoint(row,checkpoint)};
+                var point = new ComboBox {Name="racePoint",DropDownStyle=ComboBoxStyle.DropDownList,Width=100};
+                point.Items.AddRange(new[]{UiText.Get("赛跑起点"),UiText.Get("赛跑检查点")});
+                point.SelectedIndex=0; top.Controls.Add(point);
+                point.SelectedIndexChanged+=(s,e)=>{
+                    RememberPoint(); activePoint=point.SelectedIndex;
+                    int[] values=racePoints[activePoint];
+                    map.SelectedIndex=values[0]; coords[0].Value=values[1]; coords[1].Value=values[2];
+                };
+            }
             top.Controls.Add(Label(UiText.Get("地图"))); top.Controls.Add(map); top.Controls.Add(Label(UiText.Get("地形状态"))); top.Controls.Add(variant);
             for (int i=0; i<MapPicker.MapCount; i++)
                 map.Items.Add(i+"   "+Path.GetFileNameWithoutExtension(MapPicker.ResolveTerrain(profile,ini,i,null)));
@@ -342,8 +385,27 @@ namespace TitanServerStudio
         }
         internal void Apply(Record row)
         {
+            if (checkpoint != null)
+            {
+                RememberPoint();
+                WritePoint(row,layout,racePoints[0]);
+                WritePoint(row,checkpoint,racePoints[1]);
+                return;
+            }
             if (layout.Map >= 0) Set(row,layout.Map,map.SelectedIndex);
             for (int i=0;i<(layout.Area?4:2);i++) Set(row,layout.X+i,(int)coords[i].Value);
+        }
+        static int[] ReadPoint(Record row, MapPicker.Layout point)
+        {
+            return new[]{Number(row,point.Map,MapPicker.MapCount-1),Number(row,point.X,255),Number(row,point.Y,255)};
+        }
+        void RememberPoint()
+        {
+            racePoints[activePoint]=new[]{map.SelectedIndex,(int)coords[0].Value,(int)coords[1].Value};
+        }
+        static void WritePoint(Record row, MapPicker.Layout point, int[] values)
+        {
+            Set(row,point.Map,values[0]); Set(row,point.X,values[1]); Set(row,point.Y,values[2]);
         }
         static void Set(Record row,int index,int value)
         {

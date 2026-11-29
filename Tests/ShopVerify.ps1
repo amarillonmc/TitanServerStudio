@@ -7,7 +7,7 @@ $temp=[IO.Directory]::CreateDirectory((Join-Path $base $leaf)).FullName
 $programs=[Environment]::GetFolderPath('ProgramFilesX86')
 $vs=& (Join-Path $programs 'Microsoft Visual Studio/Installer/vswhere.exe') -latest -products '*' -requires Microsoft.Component.MSBuild -property installationPath
 $compiler=Join-Path $vs 'MSBuild/Current/Bin/Roslyn/csc.exe'
-$sources=foreach ($name in 'FileBatch.cs','ShopScripts.cs','ShopWorkspace.cs','UiText.cs','Profiles.cs','Documents.cs','LiveGates.cs','Commands.cs') { Join-Path $repo $name }
+$sources=foreach ($name in 'FileBatch.cs','ShopScripts.cs','ShopWorkspace.cs','UiText.cs','Profiles.cs','Documents.cs','PackedSections.cs','SectionCatalog.cs','CoreSections.cs','LiveGates.cs','Commands.cs') { Join-Path $repo $name }
 $exe=Join-Path $temp 'ShopVerify.exe'
 [IO.File]::WriteAllText(($exe+'.config'),'<configuration><startup><supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.8"/></startup><runtime><AppContextSwitchOverrides value="Switch.System.IO.UseLegacyPathHandling=false;Switch.System.IO.BlockLongPaths=false"/></runtime></configuration>')
 & $compiler /nologo /platform:x86 /langversion:7.3 /r:System.Windows.Forms.dll /main:TitanServerStudio.ShopVerify "/out:$exe" $sources (Join-Path $PSScriptRoot 'ShopVerify.cs')

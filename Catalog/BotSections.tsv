@@ -1,0 +1,36 @@
+SCFData/SCFBots/SCF_BotAlchemist.txt	1	角色与位置	Bot and spawn	ordered	nnnsnnnn	ObjBotAlchemist.cpp:51
+SCFData/SCFBots/SCF_BotAlchemist.txt	2	外观装备	Equipped items	ordered	nnnnnn	ObjBotAlchemist.cpp:95
+SCFData/SCFBots/SCF_BotAlchemist.txt	3	允许转移的属性	Transferable attributes	ordered	nnnnnnn	ObjBotAlchemist.cpp:145
+SCFData/SCFBots/SCF_BotAlchemist.txt	4	费用与物品限制	Fees and item restrictions	ordered	nnnnnnnnnn	ObjBotAlchemist.cpp:189
+SCFData/SCFBots/SCF_BotBuffer.txt	1	角色与位置	Bot and spawn	ordered	nnnnsnnnn	ObjBotBuffer.cpp:61
+SCFData/SCFBots/SCF_BotBuffer.txt	2	外观装备	Equipped items	ordered	nnnnnn	ObjBotBuffer.cpp:108
+SCFData/SCFBots/SCF_BotBuffer.txt	3	增益技能与时长	Buffs and durations	ordered	nnn	ObjBotBuffer.cpp:158
+SCFData/SCFBots/SCF_BotHideAndSeek.txt	1	藏身角色	Hiding bot	ordered	ns	SCFBotHidenSeek.cpp:54
+SCFData/SCFBots/SCF_BotHideAndSeek.txt	2	外观装备	Equipped items	ordered	nnnnn	SCFBotHidenSeek.cpp:74
+SCFData/SCFBots/SCF_BotHideAndSeek.txt	3	藏身区域与提示	Hiding areas and clues	ordered	nnnnns	SCFBotHidenSeek.cpp:112
+SCFData/SCFBots/SCF_BotHideAndSeek.txt	4	活动奖励	Event rewards	ordered	nnnnnnnnn	SCFBotHidenSeek.cpp:149
+SCFData/SCFBots/SCF_BotPet.txt	1	宠物角色	Pet definitions	ordered	nnnnnnnn	ObjBotPet.cpp:1317
+SCFData/SCFBots/SCF_BotPet.txt	2	外观装备	Equipped items	ordered	nnnnnn	ObjBotPet.cpp:1361
+SCFData/SCFBots/SCF_BotPet.txt	3	宠物技能	Pet skills	ordered	nn	ObjBotPet.cpp:1411
+SCFData/SCFBots/SCF_BotPet.txt	4	升级成长	Level-up growth	ordered	nnnnnnn	ObjBotPet.cpp:1458
+SCFData/SCFBots/SCF_BotRacer.txt	1	起点与检查点角色	Start and checkpoint bots	ordered	nns	ObjBotRacer.cpp:139
+SCFData/SCFBots/SCF_BotRacer.txt	2	外观装备	Equipped items	ordered	nnnnnn	ObjBotRacer.cpp:168
+SCFData/SCFBots/SCF_BotRacer.txt	3	刷新位置与公告	Spawn locations and announcements	ordered	nnnssnnn	ObjBotRacer.cpp:218
+SCFData/SCFBots/SCF_BotRacer.txt	4	排名奖励	Ranking rewards	ordered	nnnnnnnnnnnnnnnnnnn	ObjBotRacer.cpp:264
+SCFData/SCFBots/SCF_BotReward.txt	1	领奖角色与位置	Reward bot and spawn	ordered	nsnnnn	ObjBotReward.cpp:41
+SCFData/SCFBots/SCF_BotReward.txt	2	外观装备	Equipped items	ordered	nnnnn	ObjBotReward.cpp:72
+SCFData/SCFBots/SCF_BotStore.txt	1	商店角色与位置	Shopkeepers and spawns	ordered	nnnnssnnnn	ObjBotStore.cpp:55
+SCFData/SCFBots/SCF_BotStore.txt	2	外观装备	Equipped items	ordered	nnnnnn	ObjBotStore.cpp:105
+SCFData/SCFBots/SCF_BotStore.txt	3	商品与价格	Stock and prices	ordered	nnnnnnnnnnnnnnnn	ObjBotStore.cpp:155
+SCFData/SCFBots/SCF_BotTrader.txt	1	交易角色与位置	Traders and spawns	ordered	nnsnnnnn	ObjBotTrader.cpp:61
+SCFData/SCFBots/SCF_BotTrader.txt	2	外观装备	Equipped items	ordered	nnnnnn	ObjBotTrader.cpp:107
+SCFData/SCFBots/SCF_BotTrader.txt	3	交易配方与费用	Trade recipes and fees	ordered	nsnnn	ObjBotTrader.cpp:157
+SCFData/SCFBots/SCF_BotTrader.txt	4	配方所需物品	Required items	ordered	nnnnnnnnn	ObjBotTrader.cpp:186
+SCFData/SCFBots/SCF_BotTrader.txt	5	配方产出物品	Output items	ordered	nnnnnnnnnnn	ObjBotTrader.cpp:241
+SCFData/SCFBots/SCF_BotTrader.txt	6	角色可用配方	Recipe assignments	ordered	nn	ObjBotTrader.cpp:298
+SCFData/SCFBots/SCF_BotWarper.txt	1	传送角色与费用	Warp bots and fees	ordered	nnnnnnnsnnnn	ObjBotWarper.cpp:63
+SCFData/SCFBots/SCF_BotWarper.txt	2	外观装备	Equipped items	ordered	nnnnnn	ObjBotWarper.cpp:121
+SCFData/SCFBots/SCF_BotWarper.txt	3	传送目的地	Warp destinations	ordered	nnnn	ObjBotWarper.cpp:171
+SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt	1	会员商店角色与位置	VIP shopkeepers and spawns	ordered	nnnsnnnn	ObjBotVipShop.cpp:61
+SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt	2	外观装备	Equipped items	ordered	nnnnnn	ObjBotVipShop.cpp:107
+SCFData/CrystalEdition/BotVipShop/SCF_VipShop.txt	1	商品租期价格	Prices by rental period	ordered	nnnnnn	SCFVipShop.cpp:581

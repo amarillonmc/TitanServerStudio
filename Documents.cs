@@ -15,25 +15,34 @@ namespace TitanServerStudio
     internal sealed class Record
     {
         internal string Raw="",Ending="",Section="",Hint="",Key="";
+        internal SectionBlock Block;
         internal bool Header,End,Removed,Added;
         internal readonly List<FieldValue> Fields=new List<FieldValue>();
         internal bool Data {get{return !Header && !End && Fields.Count>0;}}
         internal bool Changed {get{return Added||Removed||Fields.Any(f=>f.Value!=f.Original);}}
     }
-    internal sealed class TextDocument
+    internal sealed partial class TextDocument
     {
         static readonly Encoding Bytes=Encoding.GetEncoding(28591);
         static readonly Regex Tokens=new Regex("\"[^\"]*\"|[^\\s\"]+",RegexOptions.Compiled);
+        static readonly Regex NumericToken=new Regex(@"\A-?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)\z",RegexOptions.Compiled);
+        internal static bool ScriptNumber(string value){
+            float number;
+            return value!=null&&NumericToken.IsMatch(value)&&
+                float.TryParse(value,NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out number)&&!float.IsInfinity(number);
+        }
         readonly Encoding enc;
         readonly byte[] bom;
         readonly bool wide;
         internal readonly ConfigFile File;
         internal readonly List<Record> Lines=new List<Record>();
+        internal readonly List<SectionBlock> Blocks=new List<SectionBlock>();
+        internal readonly SectionDefinition[] Sections;
         internal readonly string Newline;
         internal bool Dirty {get{return Lines.Any(l=>l.Changed);}}
         internal TextDocument(ConfigFile file,byte[] data,int codepage)
         {
-            File=file;data=data??new byte[0];
+            File=file;Sections=SectionCatalog.For(file);data=data??new byte[0];
             if(data.Take(3).SequenceEqual(new byte[]{239,187,191})){enc=new UTF8Encoding(false,true);bom=new byte[]{239,187,191};}
             else if(data.Take(2).SequenceEqual(new byte[]{255,254})){enc=new UnicodeEncoding(false,false,true);bom=new byte[]{255,254};wide=true;}
             else if(data.Take(2).SequenceEqual(new byte[]{254,255})){enc=new UnicodeEncoding(true,false,true);bom=new byte[]{254,255};wide=true;}
@@ -44,10 +53,11 @@ namespace TitanServerStudio
             }
             string raw=(wide?enc:Bytes).GetString(data,bom.Length,data.Length-bom.Length);
             Newline=raw.Contains("\r\n")?"\r\n":raw.Contains("\n")?"\n":"\r\n";
-            string section="",hint=""; bool outside=true, hasSections=raw.Split('\n').Any(l=>Regex.IsMatch(l,@"^\s*end(?:\s|//|$)",RegexOptions.IgnoreCase));
+            string section="",hint=""; bool outside=true, hasSections=Sections.Length>0 || raw.Split('\n','\r').Any(l=>Regex.IsMatch(l,@"^\s*end(?:\s|//|$)",RegexOptions.IgnoreCase));
+            SectionBlock block=null;
             foreach(Match m in Regex.Matches(raw,@"([^\r\n]*)(\r\n|\r|\n|$)")){
                 if(m.Length==0)continue;
-                var row=new Record{Raw=m.Groups[1].Value,Ending=m.Groups[2].Value,Section=section};
+                var row=new Record{Raw=m.Groups[1].Value,Ending=m.Groups[2].Value,Section=section,Block=block};
                 Lines.Add(row);string s=row.Raw.Trim();
                 if(s.Length==0)continue;
                 if(s.StartsWith("//")||s.StartsWith(";")||s.StartsWith("#")){
@@ -70,16 +80,18 @@ namespace TitanServerStudio
                     string s2=row.Raw.Substring(0,CutComment(row.Raw,0,false));
                     var ms=Tokens.Matches(s2).Cast<Match>().ToArray();if(ms.Length==0)continue;
                     if(ms.Length==1&&ms[0].Value.Equals("end",StringComparison.OrdinalIgnoreCase)){
-                        row.End=true;row.Section=section;section="";outside=true;hint="";continue;
+                        row.End=true;if(block!=null)block.End=row;block=null;section="";outside=true;hint="";continue;
                     }
                     if(outside && hasSections && ms.Length==1 && Regex.IsMatch(ms[0].Value,@"^\d+$")){
-                        section=ms[0].Value;row.Header=true;row.Section=section;outside=false;continue;
+                        section=ms[0].Value;row.Header=true;row.Section=section;outside=false;
+                        block=new SectionBlock{Section=section,Header=row};row.Block=block;Blocks.Add(block);continue;
                     }
                     outside=false;
                     foreach(var t in ms)AddField(row,t.Index,t.Length,t.Value.StartsWith("\"")&&t.Value.EndsWith("\""));
                 }
                 row.Section=section;row.Hint=hint;
             }
+            if(Sections.Length>0)ReadPackedIfNeeded(raw);
         }
         static int CutComment(string raw,int start,bool ini)
         {
@@ -92,6 +104,87 @@ namespace TitanServerStudio
         }
         string Decode(string raw){return wide?raw:enc.GetString(Bytes.GetBytes(raw));}
         string EncodeText(string val){return wide?val:Bytes.GetString(enc.GetBytes(val));}
+        internal int ByteCount(string value){return enc.GetByteCount(value);}
+        internal SectionDefinition Definition(string section){return Sections.FirstOrDefault(d=>d.Id==section);}
+        internal IEnumerable<Record> Rows(SectionBlock block){return Lines.Where(r=>r.Block==block&&r.Data&&!r.Removed);}
+        internal SectionBlock AddBlock(string section,bool repeat=false)
+        {
+            var def=Definition(section);
+            if(def==null)throw new InvalidDataException(UiText.Get("未知分段。"));
+            var existing=Blocks.LastOrDefault(b=>!b.Header.Removed&&b.Section==section);
+            if(existing!=null&&!repeat)return existing;
+            if((File.Id=="Data34"||File.Id=="Data35")&&File.SharedItemEffects==true&&section!="0"&&!Blocks.Any(b=>b.Section=="0"&&!b.Header.Removed))
+                InsertBlock(Definition("0"),null);
+            if(def.Mode=="ordered"){
+                // These native readers consume successive headers in a single pass.
+                foreach(var d in Sections)if(!Blocks.Any(b=>!b.Header.Removed&&b.Section==d.Id))InsertBlock(d,null);
+                return Blocks.First(b=>!b.Header.Removed&&b.Section==section);
+            }
+            return InsertBlock(def,existing);
+        }
+        SectionBlock InsertBlock(SectionDefinition def,SectionBlock previous)
+        {
+            int order=Array.IndexOf(Sections,def);
+            var next=Blocks.FirstOrDefault(b=>!b.Header.Removed&&Array.FindIndex(Sections,d=>d.Id==b.Section)>order);
+            int where=Lines.Count;
+            if(previous!=null)where=AfterBlock(previous);
+            else if(next!=null){
+                where=Lines.IndexOf(next.Header);
+                while(where>0&&Lines[where-1].Block==null&&!Lines[where-1].End&&!Lines[where-1].Data)where--;
+            }else{
+                // Some source files include an extra end outside the last numbered block.
+                int eof=Lines.FindIndex(r=>r.End&&r.Block==null&&!r.Removed);
+                if(eof>=0)where=eof;
+            }
+            var block=new SectionBlock{Section=def.Id};
+            block.Header=new Record{Block=block,Header=true,Added=true,Section=def.Id,Raw=def.Id,Ending=Newline};
+            block.End=new Record{Block=block,End=true,Added=true,Section=def.Id,Raw="end",Ending=Newline};
+            Lines.Insert(where,block.Header);Lines.Insert(where+1,block.End);
+            int index=Blocks.FindIndex(b=>Lines.IndexOf(b.Header)>where);
+            Blocks.Insert(index<0?Blocks.Count:index,block);
+            return block;
+        }
+        int AfterBlock(SectionBlock block){
+            if(block.End==null)throw new InvalidDataException(block.Section+UiText.Get(" 段缺少 end。"));
+            return Lines.IndexOf(block.End)+1;
+        }
+        internal void RemoveBlock(SectionBlock block){
+            foreach(var row in Lines.Where(r=>r.Block==block))row.Removed=true;
+        }
+        internal void ValidateBlocks(){
+            if(Sections.Length==0)return;
+            if(unresolvedPacked)throw new InvalidDataException(UiText.Get("无法唯一确定紧凑排版中的记录边界。请检查字段数和 end 分隔符。"));
+            int last=-1;
+            foreach(var block in Blocks.Where(b=>!b.Header.Removed)){
+                var def=Definition(block.Section);
+                if(def==null)continue;
+                if(block.End==null)throw new InvalidDataException(def.Caption+UiText.Get(" 段缺少 end。"));
+                if(def.Mode=="ordered"){
+                    int order=Array.IndexOf(Sections,def);
+                    if(order<=last)throw new InvalidDataException(def.Caption+UiText.Get(" 不符合服务端的分段顺序。"));
+                    last=order;
+                }
+                if(def.Mode=="group"){
+                    var rows=Rows(block).ToList();
+                    if(rows.Count==0||rows[0].Fields.Count!=def.Patterns[0].Length||
+                       rows.Skip(1).Any(r=>!def.Patterns.Skip(1).Any(p=>p.Length==r.Fields.Count)))
+                        throw new InvalidDataException(def.Caption+UiText.Get(" 需要一条主记录，随后填写本组的明细。"));
+                }
+            }
+            if(Sections[0].Mode=="ordered")
+                foreach(var missing in Sections.Where(d=>!Blocks.Any(b=>b.Section==d.Id&&!b.Header.Removed)).ToArray())AddBlock(missing.Id);
+        }
+        internal Record InsertInBlock(SectionBlock block,Record after,string pattern,bool clone)
+        {
+            if(after!=null&&(after.Block!=block||after.Removed||!after.Data))throw new InvalidOperationException();
+            var row=new Record{Section=block.Section,Block=block,Added=true,Ending=Newline};
+            for(int i=0;i<pattern.Length;i++){
+                var prior=clone?after.Fields[i]:null;bool quoted=pattern[i]=='s';
+                row.Fields.Add(new FieldValue{Quoted=quoted||prior!=null&&prior.Quoted,Value=clone?prior.Value:quoted?"":"0"});
+            }
+            int where=after==null?AfterBlock(block)-1:Lines.IndexOf(after)+1;
+            Lines.Insert(where,row);return row;
+        }
         void AddField(Record r,int start,int length,bool quoted)
         {
             string s=r.Raw.Substring(start,length);if(quoted&&s.Length>=2)s=s.Substring(1,s.Length-2);
@@ -137,7 +230,11 @@ namespace TitanServerStudio
         internal byte[] Encode()
         {
             var sb=new StringBuilder();
-            foreach(var row in Lines.Where(r=>!r.Removed)){
+            foreach(var row in Lines){
+                if(row.Removed){
+                    if(packed&&!row.Added)AppendRemovedTrivia(sb,row);
+                    continue;
+                }
                 string raw=row.Raw;
                 if(row.Data && row.Added){
                     raw=(File.Kind=="ini"?EncodeText(row.Key)+"=":"")+string.Join("\t",row.Fields.Select(RenderValue));
@@ -150,7 +247,7 @@ namespace TitanServerStudio
                     }
                     raw=line.ToString();
                 }
-                if(sb.Length>0&&sb[sb.Length-1]!='\n'&&sb[sb.Length-1]!='\r')sb.Append(Newline);
+                if((!packed||row.Added)&&sb.Length>0&&sb[sb.Length-1]!='\n'&&sb[sb.Length-1]!='\r')sb.Append(Newline);
                 sb.Append(raw).Append(row.Ending);
             }
             return bom.Concat((wide?enc:Bytes).GetBytes(sb.ToString())).ToArray();

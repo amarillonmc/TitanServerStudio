@@ -52,6 +52,7 @@ namespace TitanServerStudio
         internal StockScript(byte[] data, StockKind kind, Encoding encoding)
         {
             this.kind=kind; cp=encoding; raw=Bytes.GetString(data);nl=raw.Contains("\r\n")?"\r\n":raw.Contains("\n")?"\n":"\r\n";
+            if(kind==StockKind.EventBag){ReadEventBag();return;}
             int section=-1;var pending=new List<Match>();
             foreach(Match line in Lines.Matches(raw)){
                 if(line.Length==0)continue;
@@ -79,12 +80,50 @@ namespace TitanServerStudio
                     else UnknownLines++;
                     continue;
                 }
-                if((kind==StockKind.Spawns && section!=0) || (kind==StockKind.EventBag && section>2) ||
-                   (kind==StockKind.Moss && section>4))continue;
+                if((kind==StockKind.Spawns && section!=0) || (kind==StockKind.Moss && section>4))continue;
                 if(matches.Count!=Columns(section).Length){UnknownLines++;continue;}
                 Add(section,matches,comment);
             }
             if(pending.Count>0)UnknownLines++;
+        }
+
+        // CItemBagEx::LoadItem consumes tokens, so several rows can share a line
+        // and a single row can continue past a comment or a newline.
+        void ReadEventBag()
+        {
+            int section = -1;
+            var pending = new List<Match>();
+            foreach(Match line in Lines.Matches(raw)){
+                if(line.Length==0)continue;
+                var added = new List<StockRow>();
+                foreach(Match token in Lex.Matches(raw,line.Index)){
+                    if(token.Index>=line.Index+line.Length)break;
+                    if(token.Value.StartsWith("//")){
+                        string comment=Decode(token.Value.Substring(2)).Trim();
+                        foreach(var row in added)row.Comment=comment;
+                        break;
+                    }
+                    if(section<0){
+                        if(!int.TryParse(token.Value,out section) || section<0){section=-1;UnknownLines++;}
+                        continue;
+                    }
+                    if(token.Value=="end"){
+                        if(pending.Count!=0){pending.Clear();UnknownLines++;}
+                        int prefix=token.Index-line.Index;
+                        ends[section]=string.IsNullOrWhiteSpace(line.Value.Substring(0,prefix))?line.Index:token.Index;
+                        section=-1;
+                        continue;
+                    }
+                    if(section>2)continue;
+                    pending.Add(token);
+                    if(pending.Count==BagColumns[section].Length){
+                        Add(section,pending,"");
+                        added.Add(Rows[Rows.Count-1]);
+                        pending.Clear();
+                    }
+                }
+            }
+            if(pending.Count!=0 || section>=0)UnknownLines++;
         }
         void Add(int section,List<Match> matches,string comment)
         {
@@ -97,6 +136,7 @@ namespace TitanServerStudio
         string Field(StockRow row,int index){
             string value=row.Values[index];
             if(kind==StockKind.EventBag && row.Section==1 && index==0){
+                if(value=="end")throw new InvalidDataException(UiText.Get("事件名不能使用段结束标记 end。"));
                 if(string.IsNullOrWhiteSpace(value) || value.IndexOfAny(new[]{'"','\r','\n','\0'})>=0 || cp.GetByteCount(value)>=50)
                     throw new InvalidDataException(UiText.Get("事件名须为 1–49 字节，不能含双引号或换行。"));
                 return "\""+Encode(value)+"\"";
@@ -123,7 +163,10 @@ namespace TitanServerStudio
                 if(!flat && !existing)lines.Append(group.Key).Append(nl);
                 foreach(var r in group)lines.Append(string.Join("\t",r.Values.Select((v,i)=>Field(r,i)))).Append(nl);
                 if(!flat && !existing)lines.Append("end").Append(nl);
-                if(!flat && existing)edits.Add(Tuple.Create(pos,0,lines.ToString()));
+                if(!flat && existing){
+                    if(pos>0 && raw[pos-1]!='\r' && raw[pos-1]!='\n')lines.Insert(0,nl);
+                    edits.Add(Tuple.Create(pos,0,lines.ToString()));
+                }
                 else tail.Append(lines);
             }
             if(tail.Length>0)edits.Add(Tuple.Create(raw.Length,0,(raw.Length>0 && !raw.EndsWith("\n") && !raw.EndsWith("\r")?nl:"")+tail));

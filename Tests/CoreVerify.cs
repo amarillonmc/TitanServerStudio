@@ -46,8 +46,110 @@ namespace TitanServerStudio
             rollback.Commit();Assert(File.ReadAllBytes(a).Single()==4&&File.ReadAllBytes(b).Single()==3,"retry batch");
             FileBatch.Recover();Assert(!Directory.EnumerateFiles(temp,"pending.xml",SearchOption.AllDirectories).Any(),"clean journal");
         }
+        static TextDocument CoreTable(string id,string body){
+            return new TextDocument(new ConfigFile{Kind="table",Id=id},Encoding.ASCII.GetBytes(body),936);
+        }
+        static void CoreSectionCases(string temp){
+            PackedCases();
+            var castle=CoreTable("Data20","0\n7\nend\n// NPCs\n2\nend");
+            Assert(castle.Sections.Length==10,"castle siege reader sections");
+            var up=castle.AddBlock("7");
+            var upgrade=castle.InsertInBlock(up,null,castle.Definition("7").Patterns.Single(),false);
+            upgrade.Fields[0].Value="2";upgrade.Fields[1].Value="6";upgrade.Fields[2].Value="100000";
+            CoreSections.Validate(castle);
+            var saved=new TextDocument(castle.File,castle.Encode(),936);
+            Assert(saved.Blocks.Select(b=>b.Section).SequenceEqual(new[]{"0","2","7"}) &&
+                saved.Rows(saved.Blocks.Last()).Single().Fields[2].Value=="100000","source-only castle upgrade section");
+            for(int i=0;i<3;i++)castle.InsertInBlock(up,null,"nnn",false);
+            RejectCore(castle,"castle upgrade capacity");
+
+            var lottery=CoreTable("Data49","0\n3 0 1000 0 0 0 0\nend\n1\n// Disabled\nend\n2\nend");
+            Assert(lottery.Sections.Length==20 && lottery.Definition("1").Patterns.Single()=="nnn" &&
+                lottery.Definition("2").Patterns.Single()=="nnn","lottery probability pools");
+            lottery.InsertInBlock(lottery.AddBlock("19"),null,lottery.Definition("19").Patterns.Single(),false);
+            CoreSections.Validate(lottery);
+            Assert(Encoding.ASCII.GetString(lottery.Encode()).EndsWith("19\n0\t0\t0\t0\t0\t0\t0\t0\nend\n"),"source-only lottery group 19");
+
+            var quest=CoreTable("Data03","1\n1\nend\n// another quest\n1\n2\nend");
+            var condition=quest.InsertInBlock(quest.Blocks[1],null,quest.Definition("1").Patterns[1],false);
+            condition.Fields[0].Value="-1";
+            var reopened=new TextDocument(quest.File,quest.Encode(),936);
+            Assert(reopened.Rows(reopened.Blocks[0]).Count()==1 && reopened.Rows(reopened.Blocks[1]).Count()==2,"condition in second quest");
+            CoreSections.Validate(reopened);
+            reopened.Rows(reopened.Blocks[1]).First().Fields[0].Value="7";
+            RejectCore(reopened,"quest index bound");
+
+            string options=Path.Combine(temp,"season.ini");
+            var item=new ConfigFile{Kind="table",Id="Data01",SeasonOptionsPath=options};
+            var templates=SectionCatalog.For(item).First(d=>d.Id=="0").Patterns;
+            foreach(bool rf in new[]{true,false}){
+                File.WriteAllText(options,"[Version]\r\nSCFSeason6e1Enabled="+(rf?"1":"0")+"\r\n",Encoding.ASCII);
+                Assert(templates.Where(t=>CoreSections.Accepts(item,"0",t)).Single().Length==(rf?30:29),"season-specific weapon columns");
+            }
+            var effects=new ConfigFile{Kind="table",Id="Data35",SharedItemEffects=true};
+            var shared=new TextDocument(effects,new byte[0],936);
+            shared.InsertInBlock(shared.AddBlock("2"),null,"nnnnnnn",false);
+            Assert(shared.Blocks.Select(b=>b.Section).SequenceEqual(new[]{"0","2"}),"380 terminator before item effects");
+            CoreSections.Validate(shared);
+            shared.RemoveBlock(shared.Blocks[0]);
+            RejectCore(shared,"380 section must come first");
+            effects.SharedItemEffects=false;
+            Assert(SectionCatalog.For(effects).Select(d=>d.Id).SequenceEqual(new[]{"1","2"}),"separate effect file");
+        }
+        static void PackedCases(){
+            string body="// 配置\r\n0  15   5 // 时间\r\n 20 end  2  0 33 7 8 9 10 11  end // 尾\r\n";
+            foreach(var enc in new Encoding[]{Encoding.GetEncoding(936),new UTF8Encoding(true),new UnicodeEncoding(false,true)}){
+                var file=new ConfigFile{Id="Data13",Kind="table"};
+                Func<string,byte[]> bytes=s=>enc.GetPreamble().Concat(enc.GetBytes(s)).ToArray();
+                var doc=new TextDocument(file,bytes(body),936);
+                Assert(doc.Blocks.Select(b=>b.Section).SequenceEqual(new[]{"0","2"}) && doc.Encode().SequenceEqual(bytes(body)),"packed source / "+enc.WebName);
+                var timer=doc.Rows(doc.Blocks[0]).Single();timer.Fields[2].Value="21";
+                Assert(doc.Encode().SequenceEqual(bytes(body.Replace("20 end","21 end"))),"packed single-field diff / "+enc.WebName);
+                var boss=doc.Rows(doc.Blocks[1]).Single();doc.InsertInBlock(doc.Blocks[1],boss,"nnnnnnn",true);
+                timer.Removed=true;
+                var output=doc.Encode();
+                var reread=new TextDocument(file,output,936);
+                Assert(!reread.Rows(reread.Blocks[0]).Any() && reread.Rows(reread.Blocks[1]).Count()==2 &&
+                    enc.GetString(output).Contains("// 时间\r\n") && enc.GetString(output).Contains("// 尾\r\n"),"packed clone / remove preserves comments");
+            }
+            var quest=CoreTable("Data03","1\n0 -1 -1 2 3 4 5\n6\nend");
+            Assert(quest.Rows(quest.Blocks[0]).Select(r=>r.Fields.Count).SequenceEqual(new[]{1,7}),"split records with misleading physical widths");
+            var map=CoreTable("Data09","0 1 0 1 S127.0.0.2 55901 end 1 1 0 30 19 end");
+            Assert(map.Rows(map.Blocks[0]).Single().Fields[3].Value=="S127.0.0.2","bare native string token");
+            var jewels=CoreTable("SCFData/CrystalEdition/SCF_CustomJewels.txt","1 "+string.Join(" ",Enumerable.Repeat("3",13))+" end 2 end 3 end");
+            Assert(jewels.Rows(jewels.Blocks[0]).Single().Fields.Count==13,"packed legacy jewel fields retained for migration");
+            var simple=CoreTable("Data03","0 1 2 3 \"http://npc // quest\" end 1 1 end");
+            Assert(simple.Rows(simple.Blocks[0]).Single().Fields[3].Value=="http://npc // quest","quoted comment markers in packed quest names");
+            var ambiguous=CoreTable("Data03","0 1 2 3 \"Quest\" "+string.Join(" ",Enumerable.Repeat("0",22*23))+" end");
+            try{ambiguous.ValidateBlocks();}catch(InvalidDataException){return;}
+            throw new InvalidOperationException("ambiguous packed season must not guess row boundaries");
+        }
+        static void RejectCore(TextDocument document,string message){
+            try {CoreSections.Validate(document);}
+            catch(InvalidDataException){return;}
+            throw new InvalidOperationException(message);
+        }
+        static void CheckMappedSections(TextDocument doc){
+            if(!doc.File.Id.StartsWith("Data",StringComparison.Ordinal)||doc.Sections.Length==0)return;
+            foreach(var block in doc.Blocks){
+                var definition=doc.Definition(block.Section);
+                Assert(definition!=null,"missing source section "+doc.File.Id+" / "+block.Section);
+                foreach(var row in doc.Rows(block)){
+                    var pattern=definition.Pattern(row.Fields.Count);
+                    string source=doc.File.Id+" / "+block.Section+" / "+row.Fields.Count;
+                    Assert(pattern!=null,"incorrect source row width "+source);
+                    for(int index=0;index<pattern.Length;index++){
+                        decimal number;
+                        if(pattern[index]=='n')
+                            Assert(decimal.TryParse(row.Fields[index].Value,System.Globalization.NumberStyles.Float,
+                                System.Globalization.CultureInfo.InvariantCulture,out number),"incorrect numeric column "+source+" / "+index);
+                    }
+                }
+            }
+            CoreSections.Validate(doc);
+        }
         static void Main(string[] args){
-            TextCases();Transactions(args[2]);var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);int records=0;
+            TextCases();CoreSectionCases(args[2]);Transactions(args[2]);var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);int records=0;
             foreach(char role in "NCTL"){
                 var cfg=new Settings{Normal="GameServer",Castle="GameServerCS",Connect="TitanCS",Link="TitanLinkServer",CodePage=936,ServerRoot=role=='C'?args[1]:args[0]};
                 var p=new Profile(cfg,role);
@@ -78,7 +180,7 @@ namespace TitanServerStudio
                 if(role=='L')Assert(p.Files.All(f=>f.Command==0),"Link startup");
                 foreach(var f in p.Files.Where(f=>new[]{"ini","message","table"}.Contains(f.Kind) && File.Exists(f.PathName))){
                     if(!seen.Add(f.PathName))continue;var b=File.ReadAllBytes(f.PathName);var d=new TextDocument(f,b,cfg.CodePage);
-                    Assert(b.SequenceEqual(d.Encode()),"roundtrip: "+f.PathName);records+=d.Lines.Count(r=>r.Data);
+                    Assert(b.SequenceEqual(d.Encode()),"roundtrip: "+f.PathName);CheckMappedSections(d);records+=d.Lines.Count(r=>r.Data);
                 }
                 Console.WriteLine("Profile {0}: {1} entries",role,p.Files.Count);
             }

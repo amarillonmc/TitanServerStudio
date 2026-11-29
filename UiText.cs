@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading;
 
@@ -27,7 +28,9 @@ namespace TitanServerStudio
         static Dictionary<string,string> ReadEnglish()
         {
             var result=new Dictionary<string,string>(StringComparer.Ordinal);
-            using(var stream=typeof(UiText).Assembly.GetManifestResourceStream("Catalog.English.tsv"))
+            var assembly=typeof(UiText).Assembly;
+            foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith("Catalog.")&&n.EndsWith("English.tsv")))
+            using(var stream=assembly.GetManifestResourceStream(name))
             using(var reader=new StreamReader(stream,Encoding.UTF8)){
                 string line;
                 while((line=reader.ReadLine())!=null){

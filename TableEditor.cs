@@ -17,6 +17,19 @@ namespace TitanServerStudio
         int[] Routes();
         void Save();
     }
+    internal sealed class EditorPosition
+    {
+        internal string Section,Search;
+        internal int Group,Format,Row,Column;
+        internal void Locate(DataGridView grid){
+            if(Row>=0&&Row<grid.Rows.Count&&Column>=0&&Column<grid.Columns.Count)grid.CurrentCell=grid.Rows[Row].Cells[Column];
+        }
+    }
+    internal interface ISectionNavigation
+    {
+        EditorPosition CapturePosition();
+        void RestoreSelection(EditorPosition position);
+    }
     internal static class TableColumns
     {
         static readonly Dictionary<string,string[]> schemas=Load();
@@ -48,7 +61,7 @@ namespace TitanServerStudio
             return new string[0];
         }
     }
-    internal sealed class TableEditor : UserControl,IEditor
+    internal sealed class TableEditor : UserControl,IEditor,ISectionNavigation
     {
         static readonly HashSet<string> toggles=new HashSet<string>(StringComparer.OrdinalIgnoreCase){
             "ConnectMemberLoad","SCFCustomQuestsEnabled","SCFSkyEventEnabled","SCFBlueEventEnabled","SCFBossAttackEnabled",
@@ -61,28 +74,40 @@ namespace TitanServerStudio
         readonly FileBatch batch;
         readonly DataGridView grid=new DataGridView();
         readonly ComboBox sections=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=130};
+        readonly ListBox sectionList=new ListBox{Name="scriptSections",Dock=DockStyle.Left,Width=174,IntegralHeight=false,FormattingEnabled=true,HorizontalScrollbar=true};
+        readonly ComboBox blocks=new ComboBox{Name="scriptBlocks",DropDownStyle=ComboBoxStyle.DropDownList,Width=220,FormattingEnabled=true};
+        readonly Button addBlock,removeBlock,copyRow;
         readonly ComboBox formats=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=76};
         readonly TextBox search=new TextBox{Width=144};
         readonly Label hint=new Label{Dock=DockStyle.Fill,AutoEllipsis=true,TextAlign=ContentAlignment.MiddleLeft};
         readonly Action changed;
         readonly Button map,item;
         bool binding;
-        string Section {get{return sections.SelectedItem as string??"";}}
+        string Section {get{return (doc.Sections.Length>0?sectionList.SelectedItem:sections.SelectedItem) as string??"";}}
+        SectionBlock CurrentBlock {get{return blocks.SelectedItem as SectionBlock;}}
         internal TableEditor(Profile profile,ConfigFile file,Action changed)
         {
             this.profile=profile;this.file=file;this.changed=changed;Dock=DockStyle.Fill;
             if(string.IsNullOrWhiteSpace(file.PathName))throw new IOException(UiText.Get("启动配置中未绑定此文件。"));
             batch=new FileBatch();byte[] bytes=batch.Track(file.PathName);
             doc=new TextDocument(file,bytes,profile.Settings.CodePage);
+            ScfSections.Normalize(doc);
             var layout=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=3,ColumnCount=1,Margin=Padding.Empty};
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,39));
             layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,36));Controls.Add(layout);
-            var bar=UI.Bar();layout.Controls.Add(bar,0,0);bar.Controls.Add(UI.Label("分段"));bar.Controls.Add(sections);
-            bar.Controls.Add(formats);formats.FormattingEnabled=true;formats.Format+=(s,e)=>{e.Value=e.ListItem+UiText.Get(" 列");};
+            var bar=UI.Bar();layout.Controls.Add(bar,0,0);
+            if(doc.Sections.Length==0){bar.Controls.Add(UI.Label("分段"));bar.Controls.Add(sections);}
+            bar.Controls.Add(blocks);
+            addBlock=UI.Button(bar,"新增组",()=>UI.Try(this,AddGroup));removeBlock=UI.Button(bar,"删除组",()=>UI.Try(this,RemoveGroup));
+            bar.Controls.Add(formats);formats.FormattingEnabled=true;formats.Format+=(s,e)=>{
+                var d=doc.Definition(Section);
+                if(d!=null&&d.Mode=="group")e.Value=UiText.Get((int)e.ListItem==d.Patterns[0].Length?"主记录":"明细")+" ("+e.ListItem+")";
+                else e.Value=e.ListItem+UiText.Get(" 列");
+            };
             formats.SelectedIndexChanged+=(s,e)=>{if(!binding)RefreshGrid();};
             bar.Controls.Add(UI.Label("查找"));bar.Controls.Add(search);
             UI.Button(bar,"新增",()=>UI.Try(this,()=>Insert(false)));
-            if(file.Kind!="ini")UI.Button(bar,"复制行",()=>UI.Try(this,()=>Insert(true)));
+            if(file.Kind!="ini")copyRow=UI.Button(bar,"复制行",()=>UI.Try(this,()=>Insert(true)));
             UI.Button(bar,"删除行",()=>UI.Try(this,Remove));
             if(file.Kind=="ini")UI.Button(bar,"从字段清单添加…",()=>UI.Try(this,ChooseField));
             item=UI.Button(bar,"选择物品…",()=>UI.Try(this,()=>{
@@ -95,7 +120,10 @@ namespace TitanServerStudio
             grid.AllowUserToAddRows=false;grid.AllowUserToDeleteRows=false;grid.AllowUserToOrderColumns=false;grid.MultiSelect=false;
             grid.RowHeadersWidth=46;grid.SelectionMode=DataGridViewSelectionMode.CellSelect;grid.ClipboardCopyMode=DataGridViewClipboardCopyMode.EnableAlwaysIncludeHeaderText;
             grid.AutoSizeRowsMode=DataGridViewAutoSizeRowsMode.None;grid.EditMode=DataGridViewEditMode.EditOnKeystrokeOrF2;
-            layout.Controls.Add(grid,0,1);layout.Controls.Add(hint,0,2);
+            var tables=new Panel{Dock=DockStyle.Fill,Margin=Padding.Empty};
+            tables.Controls.Add(grid);
+            if(doc.Sections.Length>0)tables.Controls.Add(sectionList);
+            layout.Controls.Add(tables,0,1);layout.Controls.Add(hint,0,2);
             grid.CellValueChanged+=(s,e)=>{if(binding||e.RowIndex<0||e.ColumnIndex<0)return;
                 var r=grid.Rows[e.RowIndex].Tag as Record;if(r==null)return;
                 int i=file.Kind=="ini"?e.ColumnIndex-1:e.ColumnIndex;if(file.Kind=="ini"&&i!=0 || i<0||i>=r.Fields.Count)return;
@@ -104,12 +132,47 @@ namespace TitanServerStudio
             grid.SelectionChanged+=(s,e)=>ShowHint();
             grid.CurrentCellDirtyStateChanged+=(s,e)=>{if(!binding&&grid.IsCurrentCellDirty&&grid.CurrentCell is DataGridViewComboBoxCell)grid.CommitEdit(DataGridViewDataErrorContexts.Commit);};
             sections.SelectedIndexChanged+=(s,e)=>{if(!binding)RefreshGrid();};
+            sectionList.SelectedIndexChanged+=(s,e)=>{if(!binding)SelectBlock(null);};
+            sectionList.Format+=(s,e)=>{var d=doc.Definition((string)e.ListItem);if(d!=null)e.Value=d.Caption;};
+            blocks.SelectedIndexChanged+=(s,e)=>{if(!binding)RefreshGrid();};
+            blocks.Format+=(s,e)=>{
+                var b=e.ListItem as SectionBlock;if(b==null)return;
+                var first=doc.Rows(b).FirstOrDefault();string name=first==null?"":string.Join(" ",first.Fields.Take(4).Select(f=>f.Value));
+                e.Value=(blocks.Items.IndexOf(b)+1)+".  "+name;
+            };
             sections.Format+=(s,e)=>{if(string.IsNullOrEmpty(e.ListItem as string))e.Value=UiText.Get("默认");};
             sections.FormattingEnabled=true;
             search.TextChanged+=(s,e)=>{if(!binding)RefreshGrid();};
             var available=doc.Lines.Where(r=>(r.Data&&VisibleRow(r)) || r.Header&&(!profile.Embedded||file.Kind!="ini")).Select(r=>r.Section).Distinct().ToList();
-            if(available.Count==0)available.Add("");
-            sections.Items.AddRange(available.Cast<object>().ToArray());sections.SelectedIndex=0;
+            if(doc.Sections.Length>0){
+                sectionList.Items.AddRange(doc.Sections.Select(d=>d.Id).ToArray());sectionList.SelectedIndex=0;
+            }else{
+                blocks.Visible=false;addBlock.Visible=false;removeBlock.Visible=false;
+                if(available.Count==0)available.Add("");
+                sections.Items.AddRange(available.Cast<object>().ToArray());sections.SelectedIndex=0;
+            }
+        }
+        void SelectBlock(SectionBlock prefer){
+            Finish();binding=true;
+            try{
+                var items=doc.Blocks.Where(b=>b.Section==Section&&!b.Header.Removed).ToArray();
+                blocks.Items.Clear();blocks.Items.AddRange(items);
+                if(items.Length>0)blocks.SelectedItem=prefer!=null&&items.Contains(prefer)?prefer:items[0];
+                var d=doc.Definition(Section);bool grouped=d!=null&&(d.Mode=="group"||d.Mode=="repeat");
+                blocks.Visible=items.Length>1||grouped;addBlock.Visible=grouped;removeBlock.Visible=grouped;removeBlock.Enabled=items.Length>0;
+                formats.Items.Clear();
+            }finally{binding=false;}
+            RefreshGrid();
+        }
+        void AddGroup(){
+            Finish();var d=doc.Definition(Section);var block=doc.AddBlock(Section,true);
+            if(d.Mode=="group"){var row=doc.InsertInBlock(block,null,d.Patterns[0],false);SelectRow(row);}
+            else{SelectBlock(block);changed();}
+        }
+        void RemoveGroup(){
+            Finish();var b=CurrentBlock;if(b==null)return;
+            if(MessageBox.Show(this,UiText.Get("移除本组及其全部明细？"),UiText.Get("删除组"),MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
+            doc.RemoveBlock(b);SelectBlock(null);changed();
         }
         bool VisibleRow(Record r){return !profile.Embedded||file.Kind!="ini"||profile.FieldCommand(file,r.Section,r.Key)!=0;}
         internal void RefreshGrid(Record selected=null)
@@ -117,15 +180,16 @@ namespace TitanServerStudio
             Finish();binding=true;grid.SuspendLayout();
             try{
                 grid.Rows.Clear();grid.Columns.Clear();
-                var scope=doc.Lines.Where(r=>r.Data&&!r.Removed&&r.Section==Section&&VisibleRow(r)).ToList();
-                var widths=scope.Select(r=>r.Fields.Count).Distinct().ToArray();
+                var scope=doc.Lines.Where(r=>r.Data&&!r.Removed&&r.Section==Section&&(CurrentBlock==null||r.Block==CurrentBlock)&&VisibleRow(r)).ToList();
+                var def=doc.Definition(Section);
+                var widths=(def==null?Enumerable.Empty<int>():def.Patterns.Where(p=>CoreSections.Accepts(file,Section,p)).Select(s=>s.Length)).Concat(scope.Select(r=>r.Fields.Count)).Distinct().ToArray();
                 int chosen=selected!=null?selected.Fields.Count:formats.SelectedItem is int?(int)formats.SelectedItem:0;
                 formats.Items.Clear();formats.Items.AddRange(widths.Cast<object>().ToArray());
                 if(widths.Length>0)formats.SelectedItem=widths.Contains(chosen)?chosen:widths[0];
                 bool mixed=file.Kind!="ini"&&widths.Length>1;formats.Visible=mixed;
                 if(mixed)scope=scope.Where(r=>r.Fields.Count==(int)formats.SelectedItem).ToList();
-                int columns=scope.Select(r=>r.Fields.Count).DefaultIfEmpty(1).Max();
-                string[] labels=file.Kind=="ini"?new[]{UiText.Get("配置键"),UiText.Get("值"),UiText.Get("生效方式")}:TableColumns.For(file,Section,columns,scope);
+                int columns=widths.Length>0?(int)formats.SelectedItem:1;
+                string[] labels=file.Kind=="ini"?new[]{UiText.Get("配置键"),UiText.Get("值"),UiText.Get("生效方式")}:Labels(def,Section,columns,scope);
                 if(file.Kind=="ini")columns=3;else columns=Math.Max(columns,labels.Length);
                 for(int i=0;i<columns;i++){
                     string title=i<labels.Length?labels[i]:UiText.Get("字段 ")+(i+1);
@@ -151,9 +215,30 @@ namespace TitanServerStudio
                 }
             }finally{grid.ResumeLayout();binding=false;ShowHint();}
         }
+        string[] Labels(SectionDefinition def,string section,int width,IEnumerable<Record> rows){
+            if(def!=null){
+                var names=def.Names(width);if(names!=null)return names;
+                if((file.Id=="Data01"||file.Id=="Data03")&&def.Pattern(width)!=null&&def.Pattern(width+1)!=null)
+                    return TableColumns.For(file,section,width+1,rows).Take(width).ToArray();
+            }
+            return TableColumns.For(file,section,width,rows);
+        }
+        public EditorPosition CapturePosition(){
+            return new EditorPosition{Section=Section,Group=blocks.SelectedIndex,Format=formats.SelectedItem as int? ?? 0,Search=search.Text,
+                Row=grid.CurrentCellAddress.Y,Column=grid.CurrentCellAddress.X};
+        }
+        public void RestoreSelection(EditorPosition p){
+            if(doc.Sections.Length>0){if(sectionList.Items.Contains(p.Section))sectionList.SelectedItem=p.Section;}
+            else if(sections.Items.Contains(p.Section))sections.SelectedItem=p.Section;
+            if(p.Group>=0&&p.Group<blocks.Items.Count)blocks.SelectedIndex=p.Group;
+            if(formats.Items.Contains(p.Format))formats.SelectedItem=p.Format;
+            search.Text=p.Search??"";p.Locate(grid);
+        }
         public void RefreshLanguage(){
             var selected=Selected;
-            binding=true;try{int index=sections.SelectedIndex;sections.SelectedIndex=-1;sections.SelectedIndex=index;}
+            binding=true;try{int index=sections.SelectedIndex;sections.SelectedIndex=-1;sections.SelectedIndex=index;
+                var ids=sectionList.Items.Cast<string>().ToArray();int si=sectionList.SelectedIndex;
+                sectionList.Items.Clear();sectionList.Items.AddRange(ids);sectionList.SelectedIndex=si;}
             finally{binding=false;}
             RefreshGrid(selected);
         }
@@ -172,6 +257,8 @@ namespace TitanServerStudio
             if(binding)return;var r=Selected;
             map.Visible=MapPicker.Supports(file,r);
             item.Visible=ItemPicker.Supports(file,r);
+            var spec=doc.Definition(Section);
+            if(copyRow!=null)copyRow.Enabled=r!=null&&(spec==null||spec.Mode!="group"||doc.Rows(r.Block).FirstOrDefault()!=r);
             var def=r==null||file.Kind!="ini"?null:Profile.Definition(file,r.Section,r.Key);
             hint.Text=grid.Rows.Count+UiText.Get(" 条记录")+(r==null?"":"     "+(r.Hint.Length>0?r.Hint:r.Key))+
                 (def==null?"":"     "+def[5]+(def.Length>7&&def[7].Length>0?"    "+UiText.Get(def[7]):""));
@@ -196,12 +283,29 @@ namespace TitanServerStudio
             }
         }
         void SelectRow(Record row){
-            binding=true;try{search.Clear();if(!sections.Items.Contains(row.Section))sections.Items.Add(row.Section);sections.SelectedItem=row.Section;}finally{binding=false;}
+            binding=true;try{search.Clear();if(doc.Sections.Length>0)sectionList.SelectedItem=row.Section;
+                else{if(!sections.Items.Contains(row.Section))sections.Items.Add(row.Section);sections.SelectedItem=row.Section;}}finally{binding=false;}
+            if(row.Block!=null&&doc.Sections.Length>0)SelectBlock(row.Block);
             RefreshGrid(row);changed();
         }
         void Insert(bool clone)
         {
             Finish();var selected=Selected;string section=Section,key="";int width=selected==null?grid.ColumnCount:selected.Fields.Count;
+            var def=doc.Definition(section);
+            if(def!=null){
+                if(clone&&selected==null)return;
+                var block=CurrentBlock??doc.AddBlock(section);
+                var pattern=def.Pattern(width);
+                if(pattern==null||!CoreSections.Accepts(file,section,pattern))throw new InvalidDataException(UiText.Get("此行的字段数与服务端读取格式不符。"));
+                var head=doc.Rows(block).FirstOrDefault();
+                if(def.Mode=="group"){
+                    if(head==null&&pattern!=def.Patterns[0])head=doc.InsertInBlock(block,null,def.Patterns[0],false);
+                    if(head!=null&&pattern==def.Patterns[0]){
+                        if(!clone)AddGroup();return;
+                    }
+                }
+                var record=doc.InsertInBlock(block,selected,pattern,clone);SelectRow(record);return;
+            }
             if(!clone){
                 string[] values=UI.Input(this,file.Kind=="ini"?UiText.Get("新增配置项"):UiText.Get("新增记录"),
                     file.Kind=="ini"?new[]{UiText.Get("节名"),UiText.Get("配置键")}:new[]{UiText.Get("分段（无分段留空）"),UiText.Get("字段个数")},
@@ -216,6 +320,7 @@ namespace TitanServerStudio
         }
         void Remove(){
             Finish();var r=Selected;if(r==null)return;
+            var def=doc.Definition(Section);if(def!=null&&def.Mode=="group"&&doc.Rows(r.Block).First()==r){RemoveGroup();return;}
             if(MessageBox.Show(this,UiText.Get("从当前草稿移除选中记录？"),UiText.Get("移除记录"),MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
             r.Removed=true;RefreshGrid();changed();
         }
@@ -228,9 +333,14 @@ namespace TitanServerStudio
             var routes=edits.Select(r=>profile.FieldCommand(file,r.Section,r.Key)).Distinct().ToList();
             return routes.ToArray();
         }
-        public void Save(){Finish();ValidateChanges();batch.Put(file.PathName,doc.Encode());batch.Commit();}
+        public void Save(){Finish();ValidateChanges();ScfSections.PrepareSave(doc);batch.Put(file.PathName,doc.Encode());batch.Commit();}
         void ValidateChanges()
         {
+            if(doc.Dirty){
+                doc.ValidateBlocks();
+                CoreSections.Validate(doc);
+                BotSections.Validate(doc,profile);
+            }
             foreach(var r in doc.Lines.Where(r=>r.Data&&!r.Removed&&r.Changed)){
                 var def=file.Kind=="ini"?Profile.Definition(file,r.Section,r.Key):null;
                 foreach(var f in r.Fields.Where(x=>x.Original!=x.Value)){
@@ -254,7 +364,20 @@ namespace TitanServerStudio
                     if(!new[]{"SHOW","HIDE"}.Contains(r.Fields[4].Value,StringComparer.OrdinalIgnoreCase))throw new InvalidDataException(UiText.Get("可见性应为 SHOW 或 HIDE。"));
                 }
                 if(file.Kind=="table"){
-                    var schema=TableColumns.For(file,r.Section,r.Fields.Count,Enumerable.Empty<Record>());
+                    var section=doc.Definition(r.Section);
+                    if(section!=null){
+                        var pattern=section.Pattern(r.Fields.Count);
+                        if(pattern==null||!CoreSections.Accepts(file,r.Section,pattern))
+                            throw new InvalidDataException(section.Caption+" / "+UiText.Get("此行的字段数与服务端读取格式不符。"));
+                        for(int i=0;i<pattern.Length;i++){
+                            var field=r.Fields[i];
+                            if(!r.Added&&field.Value==field.Original)continue;
+                            if(pattern[i]=='s')field.Quoted=true;
+                            if(pattern[i]=='n'&&(field.Quoted||!TextDocument.ScriptNumber(field.Value)))
+                                throw new InvalidDataException(section.Caption+" / "+UiText.Get("数值字段需要有效数字：")+(i+1));
+                        }
+                    }
+                    var schema=Labels(section,r.Section,r.Fields.Count,Enumerable.Empty<Record>());
                     if(schema.Length>0&&schema.Length!=r.Fields.Count)throw new InvalidDataException(UiText.Get("此分段的记录需要 ")+schema.Length+UiText.Get(" 个字段。"));
                     var coords=MapPicker.LayoutFor(file,r);
                     if(coords!=null){

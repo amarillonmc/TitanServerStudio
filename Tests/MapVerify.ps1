@@ -7,7 +7,7 @@ $temp=[IO.Directory]::CreateDirectory((Join-Path $base $leaf)).FullName
 $programs=[Environment]::GetFolderPath('ProgramFilesX86')
 $vs=& (Join-Path $programs 'Microsoft Visual Studio/Installer/vswhere.exe') -latest -products '*' -requires Microsoft.Component.MSBuild -property installationPath
 $csc=Join-Path $vs 'MSBuild/Current/Bin/Roslyn/csc.exe'
-$sources=foreach($name in 'UiText.cs','Profiles.cs','LiveGates.cs','Documents.cs','Commands.cs','FileBatch.cs','MapPicker.cs'){Join-Path $repo $name}
+$sources=foreach($name in 'UiText.cs','Profiles.cs','LiveGates.cs','Documents.cs','PackedSections.cs','SectionCatalog.cs','CoreSections.cs','Commands.cs','FileBatch.cs','MapPicker.cs'){Join-Path $repo $name}
 $resources=Get-ChildItem -LiteralPath (Join-Path $repo 'Catalog') -Filter '*.tsv' | ForEach-Object {'/resource:'+$_.FullName+',Catalog.'+$_.Name}
 $exe=Join-Path $temp 'MapVerify.exe'
 & $csc /nologo /platform:x86 /langversion:7.3 /r:System.Windows.Forms.dll /r:System.Drawing.dll "/out:$exe" $resources $sources (Join-Path $PSScriptRoot 'TestDesktop.cs') (Join-Path $PSScriptRoot 'MapVerify.cs')

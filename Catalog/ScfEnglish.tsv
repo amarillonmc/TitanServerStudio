@@ -1,0 +1,44 @@
+任务	Quest
+删除	Delete
+自定义任务	Custom quest
+任务定义	Quest definition
+任务条件	Requirements
+任务奖励	Rewards
+任务命令	Quest commands
+阶段条件	Stage conditions
+完成分支	On completion
+未完成分支	On incomplete
+新增任务	Add quest
+删除任务	Delete quest
+新增阶段	Add stage
+删除阶段	Delete stage
+删除当前任务及其全部配置？	Delete the selected quest and all its settings?
+删除当前阶段及其全部分支？	Delete this stage and all its branches?
+击杀数量	Kill count
+最多孔数	Maximum sockets
+镶嵌属性第 {0} 段最多容纳 {1} 行。	Socket options section {0} can hold up to {1} rows.
+任务定义需要 6 个字段。	A quest definition needs six fields.
+任务条件需要 19 或 20 个字段。	A quest requirement needs 19 or 20 fields.
+任务条件缺少 end。	The requirement block is missing its end marker.
+任务奖励需要 13 个字段。	A quest reward needs 13 fields.
+任务奖励缺少 end。	The reward block is missing its end marker.
+任务脚本的开始与结束标记不匹配。	The quest script has mismatched block markers.
+每个自定义任务文件使用一个任务，请在其中新增阶段。	Add stages to the existing quest in this custom quest file.
+系列任务最多容纳 100 组。	The series quest table can hold up to 100 quests.
+每个自定义任务最多容纳 10 个阶段。	A custom quest can hold up to 10 stages.
+每组任务只能有一行定义。	Each quest has one definition row.
+每组任务的条件和奖励各自最多容纳 75 行。	Each quest can hold up to 75 requirements and 75 rewards.
+请选择本段中的记录。	Select a row from this block.
+请选择本段支持的指令。	Select a command supported by this block.
+GS 需要至少一行奖励来结束该任务。	The GameServer reader needs at least one reward row to close this quest.
+条件列数与 SCFSeason6e1Enabled 开关不一致。	The requirement column count must match SCFSeason6e1Enabled.
+文本超出服务端字段的字节上限。	The text exceeds the server field's byte limit.
+数值字段需要整数。	This numeric field requires an integer.
+复制任务	Duplicate quest
+任务编号已超出 65535。	The quest number exceeds 65535.
+第 {0} 段第 {1} 列须为 {2} 到 {3} 之间的整数。	Section {0}, column {1} requires an integer between {2} and {3}.
+第 {0} 段第 {1} 列最多容纳 {2} 字节。	Section {0}, column {1} can hold up to {2} bytes.
+事件名不能使用段结束标记 end。	The event name cannot be the end marker.
+镶嵌属性需要 1 到 7 的七个不同段号。	Socket options require seven distinct sections numbered 1 through 7.
+GM 权限表最多容纳 100 个角色。	The GM permissions list holds up to 100 characters.
+GM 角色名须为 1～10 字节，且不能使用分段结束词 end。	A GM character name must be 1–10 bytes and cannot be the section terminator end.

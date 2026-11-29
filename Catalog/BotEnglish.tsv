@@ -1,0 +1,14 @@
+赛跑起点	Race start
+赛跑检查点	Checkpoint
+赛跑路线需要在第 1 段定义编号 0 和 1 的角色。	Race routes require bots 0 and 1 in section 1.
+请先在第 1 段定义领奖角色，再为其配置装备。	Define the reward bot in section 1 before adding its equipment.
+交易配方	trade recipe
+赛跑活动已启用，请在第 3 段保留至少一条路线。	Racing is enabled. Keep at least one route in section 3.
+捉迷藏活动已启用，请在第 3 段和第 4 段分别保留至少一个藏身区域和一项奖励。	Hide and seek is enabled. Keep at least one hiding area in section 3 and one reward in section 4.
+服务端不允许宠物学习技能 {0}。	The server does not allow pets to learn skill {0}.
+第 {0} 段，第 {1} 列	Section {0}, column {1}
+\s的有效范围为 {0}–{1}。	\smust be between {0} and {1}.
+第 {0} 段最多可读取 {1} 条记录。	Section {0} supports up to {1} records.
+第 {0} 段的编号 {1} 最多可读取 {2} 条记录。	Section {0} supports up to {2} records for ID {1}.
+\s引用了未定义的 {0} 编号 {1}。	\sreferences an undefined {0} ID ({1}).
+\s的文本最多为 {0} 字节。	\ssupports up to {0} bytes of text.

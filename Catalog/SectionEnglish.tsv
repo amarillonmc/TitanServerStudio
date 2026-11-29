@@ -1,0 +1,10 @@
+新增组	Add group
+删除组	Delete group
+主记录	Header
+明细	Details
+未知分段。	Unknown section.
+\s段缺少 end。	\sis missing its end marker.
+\s不符合服务端的分段顺序。	\sis out of order for this server reader.
+\s需要一条主记录，随后填写本组的明细。	\srequires one header row followed by the detail rows for this group.
+移除本组及其全部明细？	Remove this group and all its detail rows?
+此行的字段数与服务端读取格式不符。	The number of fields does not match the server reader.

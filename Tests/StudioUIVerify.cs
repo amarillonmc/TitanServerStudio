@@ -117,6 +117,14 @@ namespace TitanServerStudio
                 using(var form=new Studio(s)){
                     form.Show();Application.DoEvents();
                     ItemPickerVerify.Run(form,new Profile(s,'N'));
+                    Select(form,"SCFData/SCFBots/SCF_BotRacer.txt");
+                    One<ListBox>(form).SelectedItem="4";
+                    var rewards=One<DataGridView>(form);
+                    rewards.CurrentCell=rewards.Rows[0].Cells[1];rewards.CurrentCell.Value="777";
+                    Button(form,"保存").PerformClick();Application.DoEvents();
+                    rewards=One<DataGridView>(form);
+                    Check((string)One<ListBox>(form).SelectedItem=="4"&&rewards.CurrentCell.ColumnIndex==1&&
+                        Convert.ToString(rewards.CurrentCell.Value)=="777","Save did not reopen the same BotRacer section, column and value");
                     ShopFilenameUI.Run(form,s.Instance('N'));
                     Check(!Button(form,"保存并立即 Reload").Visible,"combined action on standalone form");
                     AggregateSave(form);
@@ -156,7 +164,7 @@ namespace TitanServerStudio
                     Button(form,"Reload 已保存配置").PerformClick();Application.DoEvents();
                     Check(host.Calls.SequenceEqual(new[]{Commands.Monster,32811}),"saved INI lost its field-specific route after switching pages");form.Close();
                 }
-                Console.WriteLine("PASS real WinForms controls: Normal, Castle, TitanCS, five item pickers, Unicode shop and bag names, traversal rejected, Data11 persisted, hosted startup filter and guarded native message. Screenshot "+args[1]);return 0;
+                Console.WriteLine("PASS real WinForms controls: Normal, Castle, TitanCS, shop, bot equipment and reward item pickers, Unicode shop and bag names, traversal rejected, Data11 persisted, hosted startup filter and guarded native message. Screenshot "+args[1]);return 0;
             }catch(Exception e){Console.Error.WriteLine(e);return 1;}
         }
     }

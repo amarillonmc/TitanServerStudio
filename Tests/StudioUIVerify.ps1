@@ -15,7 +15,8 @@ foreach($name in 'GameServer','GameServerCS'){
     Copy-Item -LiteralPath $ini -Destination (Join-Path $root "$name/SCF_Connect.ini")
 }
 foreach($file in 'GameServer/Data/Serverinfo.dat','Data/Monsters/Monster.txt','Data/commonserver.cfg','TitanCS/Data/SCF_ServerList.cfg','TitanCS/Data/SCF_Config.ini','TitanCS/Data/SCF_BlackList.dat',
-                  'SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt','SCFData/CrystalEdition/BotVipShop/SCF_VipShop.txt','SCFData/PointsShops/SCF_PCPoint.txt','SCFData/PointsShops/SCF_VIPBag.txt'){
+                  'SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt','SCFData/CrystalEdition/BotVipShop/SCF_VipShop.txt','SCFData/PointsShops/SCF_PCPoint.txt','SCFData/PointsShops/SCF_VIPBag.txt',
+                  'SCFData/SCFBots/SCF_BotRacer.txt','SCFData/SCFBots/SCF_BotHideAndSeek.txt'){
     [void][IO.Directory]::CreateDirectory((Split-Path -Parent (Join-Path $root $file)))
     Copy-Item -LiteralPath (Join-Path $ServerRoot $file) -Destination (Join-Path $root $file)
 }

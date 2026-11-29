@@ -1,0 +1,15 @@
+宝石数量	Required gems
+无法唯一确定紧凑排版中的记录边界。请检查字段数和 end 分隔符。	The compact script has no unambiguous record boundaries. Check the field counts and end markers.
+此字段需要整数。	This field requires an integer.
+本版基础任务的编号范围为 0～6。	This GameServer supports base quest IDs from 0 to 6.
+一个基础任务最多有 10 条目标。	A base quest can have up to 10 objectives.
+基础任务名称最多为 49 字节。	A base quest name can contain up to 49 bytes.
+同一基础任务累计最多有 10 条接受条件。	A base quest can have up to 10 acceptance conditions across its blocks.
+攻城周期必须大于零。	The siege cycle must be greater than zero.
+第 {0} 段最多有 {1} 条记录。	Section {0} supports up to {1} records.
+狼魂要塞的阶段编号范围为 0～6。	Crywolf phase numbers must be between 0 and 6.
+380 装备效果必须写在文件开头的唯一第 0 段。	Level 380 item effects require a single section 0 at the start of the file.
+附加效果的第 1、2 段合计最多有 100 条记录。	Item effect sections 1 and 2 support up to 100 records in total.
+混沌卡片的奖励组编号范围为 3～19。	Chaos Card reward group IDs must be between 3 and 19.
+混沌卡片的每个奖励组最多有 130 件物品。	Each Chaos Card reward group supports up to 130 items.
+物品组范围为 0～15，组内编号范围为 0～511。	The item group must be between 0 and 15 and the item ID between 0 and 511.

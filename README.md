@@ -15,6 +15,21 @@ To use the standalone editor in English, choose **English** from the language li
 
 新版 GS 会报告角色、已绑定的实例工作目录和就绪状态。旧版 GS 只支持它原有的菜单命令。发送前请按启动器核对确认窗口中的进程、实例目录和操作。TitanCS 通过所选实例中的 TitanCS.exe 和原生菜单识别。独立版与服务窗口需处于可交换 Windows 消息的会话与权限级别。窗口处理完请求后，可在服务日志中核对每个加载器的结果。
 
+## 编辑分段脚本
+
+打开 `SCF_BotRacer.txt` 后，左侧直接列出四段。选中一段即可新增、复制或编辑该段的记录，保存时程序按 GS 读取器的字段顺序写回。
+
+| 段号 | 内容 | 每行字段数 |
+| --- | --- | --- |
+| 1 | 起点与检查点的 Bot 编号、职业和名称 | 3 |
+| 2 | Bot 穿戴的装备和槽位 | 6 |
+| 3 | 起点与检查点各自的地图、坐标和公告 | 8 |
+| 4 | 按名次排列的金币、会员币和物品奖励 | 19 |
+
+只写了第一段的文件也可以直接选「排名奖励」。新增记录时会按读取顺序补上缺少的段号与 `end`。对于刷怪表和基础任务，同号段可以出现多次，用表格上方的组选择框切换。基础任务的主记录与明细在同一组中。系列任务和带 `BEGIN_STATE` 的自定义任务按任务、阶段和分支编辑。
+
+程序内置了基础配置、Bot 和 SCF 扩展配置的分段清单。源码仓库的 `Catalog/CoreSections.tsv`、`Catalog/BotSections.tsv`、`Catalog/ExtendedSections.tsv` 分别列出段号、用途、行格式与读取位置。打开工作区旧版自定义宝石表时，原来的第 13 列作为成功率显示。修改并保存该表时，程序在成功率前补入本版 GS 读取的「最多孔数」，默认 0 表示不限。
+
 ## 部署 GS 内置菜单
 
 在计划维护时段，使用 `TitanGameServer-Studio-win32.zip` 中的对应目录。把 `GameServer\` 中的三个文件放到普通 GS 可执行文件旁，把 `GameServerCS\` 中的三个文件放到城战 GS 可执行文件旁。核对两个目录中 `TitanServerStudio.ini` 的 `ClientRoot` 后，以原来的实例工作目录启动。新菜单位于 **Server Configuration → Edit reloadable settings…**。

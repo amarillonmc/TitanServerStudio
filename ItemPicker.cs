@@ -16,7 +16,21 @@ namespace TitanServerStudio
             {"SCFData/PointsShops/SCF_PCPoint.txt#1",0},
             {"SCFData/PointsShops/SCF_VIPBag.txt#1",1},
             {"SCFData/CrystalEdition/BotVipShop/SCF_VipShop.txt#1",0},
-            {"SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt#2",2}
+            {"SCFData/CrystalEdition/BotVipShop/SCF_BotVipShop.txt#2",2},
+            {"SCFData/SCFBots/SCF_BotAlchemist.txt#2",2},
+            {"SCFData/SCFBots/SCF_BotBuffer.txt#2",2},
+            {"SCFData/SCFBots/SCF_BotHideAndSeek.txt#2",1},
+            {"SCFData/SCFBots/SCF_BotHideAndSeek.txt#4",0},
+            {"SCFData/SCFBots/SCF_BotPet.txt#2",2},
+            {"SCFData/SCFBots/SCF_BotRacer.txt#2",2},
+            {"SCFData/SCFBots/SCF_BotRacer.txt#4",2},
+            {"SCFData/SCFBots/SCF_BotReward.txt#2",1},
+            {"SCFData/SCFBots/SCF_BotStore.txt#2",2},
+            {"SCFData/SCFBots/SCF_BotStore.txt#3",2},
+            {"SCFData/SCFBots/SCF_BotTrader.txt#2",2},
+            {"SCFData/SCFBots/SCF_BotTrader.txt#4",1},
+            {"SCFData/SCFBots/SCF_BotTrader.txt#5",1},
+            {"SCFData/SCFBots/SCF_BotWarper.txt#2",2}
         };
         internal static bool Supports(ConfigFile file,Record row){
             int col;

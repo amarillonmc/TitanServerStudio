@@ -31,6 +31,8 @@ namespace TitanServerStudio
         internal string Instance(char role){return Path.GetFullPath(Path.Combine(ServerRoot,role=='C'?Castle:role=='T'?Connect:role=='L'?Link:Normal));}
         [System.Runtime.InteropServices.DllImport("kernel32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
         static extern uint GetPrivateProfileString(string section,string key,string fallback,[System.Runtime.InteropServices.Out]char[] buffer,uint size,string file);
+        [System.Runtime.InteropServices.DllImport("kernel32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+        internal static extern uint GetPrivateProfileInt(string section,string key,int fallback,string filename);
         internal static readonly Encoding GsAnsi=Encoding.GetEncoding(Encoding.Default.CodePage,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
         internal static Dictionary<string,string> ReadDataBindings(string path)
         {
@@ -92,6 +94,8 @@ namespace TitanServerStudio
         internal string Note {get{return UiText.Get(note);}set{note=value;}}
         internal int Command;
         internal bool Enabled=true;
+        internal string SeasonOptionsPath;
+        internal bool? SharedItemEffects;
         public override string ToString(){return Title;}
     }
     internal sealed class Profile
@@ -171,6 +175,13 @@ namespace TitanServerStudio
             if(Embedded && cmd==0)return;
             var f=new ConfigFile{Id=id,PathName=string.IsNullOrWhiteSpace(path)?null:Path.GetFullPath(Path.Combine(Instance,path)),
                 Group=group,Title=name,TitlePrefix=titlePrefix,Kind=kind,Editions=edition,Command=cmd,Note=note};
+            if(id=="Data01" || id=="Data03")
+                f.SeasonOptionsPath=Path.Combine(Root,@"SCFData\SCF_Common.ini");
+            if(id=="Data34" || id=="Data35"){
+                string other;
+                f.SharedItemEffects=Mapped.TryGetValue(id=="Data34"?"Data35":"Data34",out other) &&
+                    !string.IsNullOrWhiteSpace(other) && string.Equals(f.PathName,Path.GetFullPath(Path.Combine(Instance,other)),StringComparison.OrdinalIgnoreCase);
+            }
             var gate=GateFor(id);if(gate!=null){
                 string gateFile=gate[0]=="SCF_Connect.ini"?Path.Combine(Instance,gate[0]):Path.Combine(Root,"SCFData",gate[0]);
                 var opts=Settings.ReadIni(gateFile,Settings.CodePage);

@@ -191,7 +191,10 @@ namespace TitanServerStudio
                 }else if(!Directory.Exists(profile.Instance)){
                     throw new DirectoryNotFoundException(UiText.Get("该实例尚未部署或目录不存在，请在「配置目录」指定实例。"));
                 }else{
-                    Control view=f.Kind=="hit"||f.Kind=="binary"||f.Kind=="terrain"?(Control)new ResourceEditor(f,State):new TableEditor(profile,f,State);
+                    Control view;
+                    if(f.Kind=="hit"||f.Kind=="binary"||f.Kind=="terrain")view=new ResourceEditor(f,State);
+                    else if(f.Id=="SCFData/SCF_Quest.txt"||Regex.IsMatch(f.Id,@"^Quest\d+$"))view=new ScfQuestEditor(profile,f,State);
+                    else view=new TableEditor(profile,f,State);
                     editor=(IEditor)view;surface.Controls.Add(view);
                 }
             }catch(Exception ex){surface.Controls.Add(new Label{Dock=DockStyle.Fill,Text=ex.Message,Padding=new Padding(8)});}
@@ -233,9 +236,15 @@ namespace TitanServerStudio
             int[] routes=dirty?edits.Concat(savedCommands??new int[0]).Where(c=>c!=0).Distinct().ToArray():savedCommands??edits;
             if(routes.Length==0)routes=new[]{0};
             if(act&&(routes.Contains(0)||dirty&&edits.Contains(0)||!profile.ActiveNow(active)))throw new InvalidOperationException(UiText.Get("当前修改包含启动项或尚未启用的子表，可以先保存。"));
+            var position=(editor as ISectionNavigation)?.CapturePosition();
             editor.Save();var f=active;if(dirty)savedRoutes[RouteKey(f)]=routes;
-            if(refresh)LoadProfile();else ShowConfig(f);State();status.Text=UiText.Get("已保存    ")+f.PathName+(dirty&&edits.Contains(0)?UiText.Get("    非热读字段按所示生效时机读取。"):"");
-            if(act){DoReload(routes);LoadProfile();status.Text=UiText.Get("已保存，服务窗口已处理    ")+string.Join(UiText.Get("、"),routes.Select(Commands.Name));}
+            if(refresh)LoadProfile();else ShowConfig(f);
+            RestorePosition(f,position);
+            State();status.Text=UiText.Get("已保存    ")+f.PathName+(dirty&&edits.Contains(0)?UiText.Get("    非热读字段按所示生效时机读取。"):"");
+            if(act){DoReload(routes);LoadProfile();RestorePosition(f,position);status.Text=UiText.Get("已保存，服务窗口已处理    ")+string.Join(UiText.Get("、"),routes.Select(Commands.Name));}
+        }
+        void RestorePosition(ConfigFile file,EditorPosition position){
+            if(position!=null&&active!=null&&active.Id==file.Id)(editor as ISectionNavigation)?.RestoreSelection(position);
         }
         void Reload(){
             if(active==null)return;

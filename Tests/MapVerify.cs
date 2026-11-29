@@ -60,6 +60,22 @@ namespace TitanServerStudio
                 Check(previous.SequenceEqual(row.Fields.Select(v=>v.Value)),"cancel changed document");Modal(p,gate,row,true);
                 var expected=(string[])previous.Clone();Array.Copy(new[]{"0","0","255","255"},0,expected,3,4);
                 Check(expected.SequenceEqual(row.Fields.Select(v=>v.Value)),"wrong fields changed");
+                var racer=p.Files.Single(f=>f.Id==MapPicker.RaceFile);
+                var route=new TextDocument(racer,File.ReadAllBytes(racer.PathName),936).Lines.First(r=>r.Data&&r.Section=="3");
+                var raceExpected=route.Fields.Select(f=>f.Value).ToArray();
+                using(var form=new MapPositionWindow(p,racer.Title,route,MapPicker.LayoutFor(racer,route),MapPicker.RaceCheckpoint)){
+                    var target=(ComboBox)form.Controls.Find("racePoint",true).Single();
+                    var map=(ComboBox)form.Controls.Find("mapNumber",true).Single();
+                    var x=(NumericUpDown)form.Controls.Find("mapX",true).Single();
+                    map.SelectedIndex=1;x.Value=91;
+                    target.SelectedIndex=1;map.SelectedIndex=7;x.Value=92;
+                    target.SelectedIndex=0;
+                    Check(map.SelectedIndex==1&&x.Value==91,"lost start position when switching endpoints");
+                    Check(raceExpected.SequenceEqual(route.Fields.Select(f=>f.Value)),"race picker wrote a cancelled draft");
+                    form.Apply(route);
+                }
+                raceExpected[0]="1";raceExpected[1]="91";raceExpected[5]="7";raceExpected[6]="92";
+                Check(raceExpected.SequenceEqual(route.Fields.Select(f=>f.Value)),"race picker crossed endpoints or changed announcements");
                 var ids=new[]{"Data10","Data12","Data22","Data23","SCFData/EventsConfig/SCF_RainItemEventPosition.txt",
                     "SCFData/EventMobs/SCF_BlueEvent.dat","SCFData/EventMobs/SCF_SummerEvent.dat","SCFData/EventMobs/SCF_XMasEvent.dat",
                     "SCFData/EventMobs/SCF_BossAttack.dat","SCFData/EventMobs/SCF_RaklionEvent.dat","SCFData/EventMobs/SCF_ImperialGuardian.dat","SCFData/EventMobs/SCF_SkyEvent.dat","SCFData/EventMobs/SCF_SwampEvent.dat"};

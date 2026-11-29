@@ -1,0 +1,143 @@
+Data01	0	剑与短刀	Swords and daggers	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	1	斧	Axes	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	2	锤与权杖	Maces and scepters	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	3	长矛	Spears	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	4	弓与弩	Bows and crossbows	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	5	法杖与魔杖	Staves and sticks	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	6	盾牌	Shields	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	7	头盔	Helms	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	8	铠甲	Armor	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	9	护腿	Pants	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	10	手套	Gloves	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	11	靴子	Boots	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	12	翅膀与合成物	Wings and crafting items	indexed	nnnnnnnnsnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	13	饰品与辅助装备	Accessories and auxiliary equipment	indexed	nnnnnnnnsnnnnnnnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnnnnnnnn	common/zzzitem.cpp:4495
+Data01	14	消耗品与杂物	Consumables and miscellaneous items	indexed	nnnnnnnnsnn	common/zzzitem.cpp:4495
+Data01	15	技能卷轴	Skill scrolls	indexed	nnnnnnnnsnnnnnnnnnnn|nnnnnnnnsnnnnnnnnnn	common/zzzitem.cpp:4495
+Data03	0	任务与目标	Quest and objectives	group	nnns|nnnnnnnnnnnnnnnnnnnnnnn|nnnnnnnnnnnnnnnnnnnnnn	QuestInfo.cpp:96
+Data03	1	任务与接受条件	Quest and acceptance conditions	group	n|nnnnnnn	QuestInfo.cpp:209
+Data09	0	服务器和初始地图	Servers and initial maps	indexed	nnnsn	MapServerManager.cpp:150
+Data09	1	跨服地图路由	Map transfer rules	indexed	nnnn	MapServerManager.cpp:237
+Data10	0	守卫、NPC 与陷阱	Guards, NPCs and traps	repeat	nnnnnn	MonsterSetBase.cpp:209
+Data10	1	区域刷怪点	Monster spawn areas	repeat	nnnnnnnnn	MonsterSetBase.cpp:209
+Data10	2	普通怪物	Regular monsters	repeat	nnnnnn	MonsterSetBase.cpp:209
+Data10	3	黄金怪物与入侵	Golden monsters and invasions	repeat	nnnnnnnnn	MonsterSetBase.cpp:209
+Data10	4	血色城堡与固定怪物	Blood Castle and fixed spawns	repeat	nnnnnn	MonsterSetBase.cpp:209
+Data13	0	活动时长	Event timers	indexed	nnn	DevilSquare.cpp:220
+Data13	1	普通怪物	Regular monsters	indexed	nnnn	DevilSquare.cpp:237
+Data13	2	首领与刷新范围	Bosses and spawn areas	indexed	nnnnnnn	DevilSquare.cpp:259
+Data13	3	排名奖励	Ranking rewards	indexed	nnnn	DevilSquare.cpp:290
+Data14	0	活动时长	Event timers	indexed	nnn	BloodCastle.cpp:291
+Data14	1	掉落与怪物重生	Drops and monster respawns	indexed	nnn	BloodCastle.cpp:308
+Data14	2	城门与水晶石像生命	Gate and crystal statue health	indexed	nnn	BloodCastle.cpp:325
+Data15	0	活动时长	Event timers	indexed	nnn	ChaosCastle.cpp:204
+Data15	1	掉落与怪物重生	Drops and monster respawns	indexed	nnn	ChaosCastle.cpp:221
+Data15	2	开放时刻	Opening schedule	indexed	nn	ChaosCastle.cpp:238
+Data15	3	线下奖励概率	Offline gift chance	indexed	n	ChaosCastle.cpp:256
+Data16	0	活动阶段	Event phases	indexed	nnn	Kanturu.cpp:94
+Data16	1	备战阶段	Standby phases	indexed	nnn	KanturuBattleStanby.cpp:98
+Data16	2	玛雅战斗场次	Maya battle rounds	indexed	nnn	KanturuBattleOfMaya.cpp:124
+Data16	3	玛雅战斗阶段	Maya battle phases	indexed	nnn	KanturuBattleOfMaya.cpp:165
+Data16	4	玛雅之手 AI 切换时间	Maya hand AI change times	indexed	n	KanturuBattleOfMaya.cpp:206
+Data16	5	玛雅之手 AI 组	Maya hand AI groups	indexed	n	KanturuBattleOfMaya.cpp:231
+Data16	6	冰风暴施放率	Ice Storm cast rate	indexed	n	KanturuBattleOfMaya.cpp:256
+Data16	7	梦魇战斗阶段	Nightmare battle phases	indexed	nnn	KanturuBattleOfNightmare.cpp:96
+Data16	8	梦魇 AI 组	Nightmare AI group	indexed	n	KanturuBattleOfNightmare.cpp:136
+Data16	9	精炼塔阶段	Refinement tower phases	indexed	nnn	KanturuTowerOfRefinement.cpp:101
+Data16	10	月光宝石入场检查	Moonstone entry check	indexed	n	Kanturu.cpp:129
+Data17	0	活动时长与出发时间	Event and departure times	indexed	nnn	RingAttackEvent.cpp:327
+Data17	1	移动范围	Movement ranges	indexed	nnn	RingAttackEvent.cpp:344
+Data17	2	入侵怪物	Invasion monsters	indexed	nnn	RingAttackEvent.cpp:361
+Data17	3	开放时刻	Opening schedule	indexed	nn	RingAttackEvent.cpp:384
+Data18	0	每日活动	Daily events	indexed	nnn	EventManagement.cpp:324
+Data18	1	指定日期的活动	Calendar events	indexed	nnnnnn	EventManagement.cpp:347
+Data19	0	活动时刻	Event schedule	indexed	nn	CastleDeepEvent.cpp:158
+Data19	1	袭击方案权重	Raid selection weights	indexed	nn	CastleDeepEvent.cpp:179
+Data19	2	怪物组与出场时间	Monster groups and spawn times	indexed	nnn	CastleDeepEvent.cpp:208
+Data19	3	怪物与刷新区域	Monsters and spawn areas	indexed	nnnnnnnn	CastleDeepEvent.cpp:242
+Data20	0	攻城周期	Siege cycle	indexed	n	CastleSiege.cpp:496
+Data20	1	攻城日程	Siege schedule	indexed	nnnn	CastleSiege.cpp:515
+Data20	2	城堡 NPC	Castle NPCs	indexed	nnnnnnnnnnnn	CastleSiege.cpp:584
+Data20	3	城门防御升级费用	Gate defense upgrades	indexed	nnn	CastleSiege.cpp:731	防御等级|宝石数量|金币
+Data20	4	守护石像防御升级费用	Guardian statue defense upgrades	indexed	nnn	CastleSiege.cpp:758	防御等级|宝石数量|金币
+Data20	5	城门生命升级费用	Gate health upgrades	indexed	nnn	CastleSiege.cpp:785	最大生命|宝石数量|金币
+Data20	6	守护石像生命升级费用	Guardian statue health upgrades	indexed	nnn	CastleSiege.cpp:812	最大生命|宝石数量|金币
+Data20	7	守护石像回复升级费用	Guardian statue regeneration upgrades	indexed	nnn	CastleSiege.cpp:839	回复等级|宝石数量|金币
+Data20	8	城门各级防御值	Gate defense by level	indexed	n	CastleSiege.cpp:866	防御
+Data20	9	守护石像各级防御值	Guardian statue defense by level	indexed	n	CastleSiege.cpp:885	防御
+Data21	0	活动日程	Event schedule	indexed	nnnnnnnn	Crywolf.cpp:128
+Data21	1	阶段持续时间	Phase durations	indexed	nnnn	Crywolf.cpp:184
+Data21	2	进攻怪物组	Attacking monster groups	indexed	n	Crywolf.cpp:214
+Data21	3	首领组与出场时间	Boss group and spawn time	indexed	nn	Crywolf.cpp:234
+Data21	4	怪物组 AI 切换时间	Monster group AI change time	indexed	n	Crywolf.cpp:258
+Data21	5	击杀与契约积分	Kill and contract scores	indexed	nnnnnnn	Crywolf.cpp:271
+Data21	6	MVP 评级分数	MVP rank thresholds	indexed	nnnnn	Crywolf.cpp:299
+Data21	7	MVP 评级经验	MVP rank experience	indexed	nnnnn	Crywolf.cpp:321
+Data23	0	坎特鲁怪物刷新	Kanturu monster spawns	repeat	nnnnnnn	KanturuMonsterMng.cpp:124
+Data24	0	技能元素	Skill elements	indexed	nsnnnnnnnn	TMonsterSkillElement.cpp:90
+Data25	0	技能单元	Skill units	indexed	nsnnnnnnnnn	TMonsterSkillUnit.cpp:86
+Data26	0	怪物技能分配	Monster skill assignments	indexed	nsnnnnnnnnnn	TMonsterSkillManager.cpp:70
+Data27	0	AI 行为元素	AI action elements	indexed	nsnnnnnnn	TMonsterAIElement.cpp:99
+Data28	0	AI 状态转换	AI state transitions	indexed	nsnnnnnnnn	TMonsterAIAutomata.cpp:87
+Data29	0	AI 单元	AI units	indexed	nsnnnnnnnnnn	TMonsterAIUnit.cpp:90
+Data30	0	AI 触发规则	AI trigger rules	indexed	nnsnnnnnnnnn	TMonsterAIRule.cpp:72
+Data31	0	AI 组成员	AI group members	indexed	nnnnnnnnnnnnnn	TMonsterAIGroup.cpp:70
+Data32	1	近战与弓弩选项	Weapon options	indexed	nsnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn	JewelOfHarmonySystem.cpp:69
+Data32	2	法杖选项	Staff options	indexed	nsnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn	JewelOfHarmonySystem.cpp:69
+Data32	3	防具选项	Armor options	indexed	nsnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn	JewelOfHarmonySystem.cpp:69
+Data33	0	剑与短刀	Swords and daggers	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	1	斧	Axes	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	2	锤与权杖	Maces and scepters	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	3	长矛	Spears	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	4	弓与弩	Bows and crossbows	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	5	法杖与魔杖	Staves and sticks	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	6	盾牌	Shields	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	7	头盔	Helms	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	8	铠甲	Armor	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	9	护腿	Pants	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	10	手套	Gloves	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data33	11	靴子	Boots	indexed	nsn	JewelOfHarmonySystem.cpp:135
+Data34	0	380 装备效果	Level 380 item effects	indexed	nnnnnnn	ItemSystemFor380.cpp:85
+Data34	1	附加效果一	Item effect group 1	indexed	nnnnnnn	ItemAddOption.cpp:66
+Data34	2	附加效果二	Item effect group 2	indexed	nnnnnnn	ItemAddOption.cpp:130
+Data35	0	380 装备效果	Level 380 item effects	indexed	nnnnnnn	ItemSystemFor380.cpp:85
+Data35	1	附加效果一	Item effect group 1	indexed	nnnnnnn	ItemAddOption.cpp:66
+Data35	2	附加效果二	Item effect group 2	indexed	nnnnnnn	ItemAddOption.cpp:130
+Data37	0	剑与短刀	Swords and daggers	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	1	斧	Axes	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	2	锤与权杖	Maces and scepters	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	3	长矛	Spears	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	4	弓与弩	Bows and crossbows	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	5	法杖与魔杖	Staves and sticks	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	6	盾牌	Shields	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	7	头盔	Helms	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	8	铠甲	Armor	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	9	护腿	Pants	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	10	手套	Gloves	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	11	靴子	Boots	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	12	翅膀与合成物	Wings and crafting items	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	13	饰品与辅助装备	Accessories and auxiliary equipment	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	14	消耗品与杂物	Consumables and miscellaneous items	indexed	nnnnn	common/SetItemOption.cpp:29
+Data37	15	技能卷轴	Skill scrolls	indexed	nnnnn	common/SetItemOption.cpp:29
+Data42	2	怪物 AI 路径点	Monster AI waypoints	indexed	nnnn	TMonsterAIMovePath.cpp:67
+Data47	1	商城物品与展示位置	Shop items and display positions	indexed	nnnnnnnnnn	CashShop.cpp:191
+Data49	0	奖励组掉落概率	Reward group drop rates	indexed	nnnnnnn	CashLotterySystem.cpp:118
+Data49	1	随机追加属性权重	Additional option weights	indexed	nnn	CashLotterySystem.cpp:149	追加|彩票类型|权重
+Data49	2	随机卓越属性权重	Excellent option weights	indexed	nnn	CashLotterySystem.cpp:169	卓越|彩票类型|权重
+Data49	3	物品奖励组 3	Item reward group 3	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	4	物品奖励组 4	Item reward group 4	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	5	物品奖励组 5	Item reward group 5	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	6	物品奖励组 6	Item reward group 6	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	7	物品奖励组 7	Item reward group 7	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	8	物品奖励组 8	Item reward group 8	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	9	物品奖励组 9	Item reward group 9	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	10	物品奖励组 10	Item reward group 10	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	11	物品奖励组 11	Item reward group 11	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	12	物品奖励组 12	Item reward group 12	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	13	物品奖励组 13	Item reward group 13	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	14	物品奖励组 14	Item reward group 14	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	15	物品奖励组 15	Item reward group 15	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	16	物品奖励组 16	Item reward group 16	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	17	物品奖励组 17	Item reward group 17	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	18	物品奖励组 18	Item reward group 18	indexed	nnnnnnnn	CashLotterySystem.cpp:187
+Data49	19	物品奖励组 19	Item reward group 19	indexed	nnnnnnnn	CashLotterySystem.cpp:187

@@ -1,0 +1,63 @@
+SCFData/CrystalEdition/SCF_CustomJewels.txt	1	镶嵌条件与成功率	Jewel requirements and success chance	ordered	nnnnnnnnnnnnnn	CustomJewels.cpp:59	宝石组|宝石编号|最低等级|最高等级|幸运要求|技能要求|最低追加|套装要求|卓越要求|最多卓越数|镶嵌要求|最少孔数|最多孔数|成功率
+SCFData/CrystalEdition/SCF_CustomJewels.txt	2	成功效果	Effects on success	ordered	nnnnnnnnn	CustomJewels.cpp:59
+SCFData/CrystalEdition/SCF_CustomJewels.txt	3	失败效果	Effects on failure	ordered	nnnnnnnnnn	CustomJewels.cpp:59
+SCFData/CrystalEdition/SCF_CustomWings.txt	1	伤害吸收	Damage absorption	ordered	nnnn	CustomWings.cpp:33
+SCFData/CrystalEdition/SCF_CustomWings.txt	2	伤害增加	Damage increase	ordered	nnnn	CustomWings.cpp:33
+SCFData/CrystalEdition/SCF_CustomWings.txt	3	每级防御	Defense per level	ordered	nn	CustomWings.cpp:33
+SCFData/CrystalEdition/SCF_CustomWings.txt	4	卓越属性	Excellent options	ordered	nnnnn	CustomWings.cpp:33
+SCFData/EventMobs/SCF_BlueEvent.dat	1	蓝色活动怪物	Blue event spawns	ordered	nnnn	BlueEvent.cpp:120
+SCFData/EventMobs/SCF_BossAttack.dat	1	普通怪物	Regular spawns	ordered	nnnnn	BossAttack.cpp:134
+SCFData/EventMobs/SCF_BossAttack.dat	2	首领怪物	Boss spawns	ordered	nnnnn	BossAttack.cpp:134
+SCFData/EventMobs/SCF_ImperialGuardian.dat	0	星期日	Sunday	ordered	nnnnnnn	ImperialGuardian.cpp:412
+SCFData/EventMobs/SCF_ImperialGuardian.dat	1	星期一	Monday	ordered	nnnnnnn	ImperialGuardian.cpp:412
+SCFData/EventMobs/SCF_ImperialGuardian.dat	2	星期二	Tuesday	ordered	nnnnnnn	ImperialGuardian.cpp:412
+SCFData/EventMobs/SCF_ImperialGuardian.dat	3	星期三	Wednesday	ordered	nnnnnnn	ImperialGuardian.cpp:412
+SCFData/EventMobs/SCF_ImperialGuardian.dat	4	星期四	Thursday	ordered	nnnnnnn	ImperialGuardian.cpp:412
+SCFData/EventMobs/SCF_ImperialGuardian.dat	5	星期五	Friday	ordered	nnnnnnn	ImperialGuardian.cpp:412
+SCFData/EventMobs/SCF_ImperialGuardian.dat	6	星期六	Saturday	ordered	nnnnnnn	ImperialGuardian.cpp:412
+SCFData/EventMobs/SCF_RaklionEvent.dat	0	怪物 457	Monster 457	indexed	nnn	Raklion.cpp:375
+SCFData/EventMobs/SCF_RaklionEvent.dat	1	怪物 460 或 461	Monsters 460 or 461	indexed	nnn	Raklion.cpp:375
+SCFData/EventMobs/SCF_RaklionEvent.dat	2	怪物 459	Monster 459	indexed	nnn	Raklion.cpp:375
+SCFData/EventMobs/SCF_SkyEvent.dat	1	第一阶段	Stage 1	ordered	nnnnn	SkyEvent.cpp:314
+SCFData/EventMobs/SCF_SkyEvent.dat	2	第二阶段	Stage 2	ordered	nnnnn	SkyEvent.cpp:314
+SCFData/EventMobs/SCF_SkyEvent.dat	3	第三阶段	Stage 3	ordered	nnnnn	SkyEvent.cpp:314
+SCFData/EventMobs/SCF_SummerEvent.dat	1	夏日活动怪物	Summer event spawns	ordered	nnnn	SummerEvent.cpp:119
+SCFData/EventMobs/SCF_SwampEvent.dat	0	房间及首领	Rooms and bosses	indexed	nnns	SwampEvent.cpp:119
+SCFData/EventMobs/SCF_SwampEvent.dat	1	各组时限	Group time limits	indexed	nn	SwampEvent.cpp:119
+SCFData/EventMobs/SCF_SwampEvent.dat	2	各组怪物	Group spawns	indexed	nnnnnnnn	SwampEvent.cpp:119
+SCFData/EventMobs/SCF_XMasEvent.dat	1	圣诞活动怪物	Christmas event spawns	ordered	nnnnn	XMasEvent.cpp:157
+SCFData/EventsConfig/SCF_CherryBlossom.txt	1	樱花兑换奖励	Cherry blossom rewards	ordered	nnnnnnnnnn	ObjCherryBlossom.cpp:234
+SCFData/EventsConfig/SCF_Doppelganger.dat	1	活动怪物属性	Event monster stats	ordered	nnnnnnn	Doppelganger.cpp:1317
+SCFData/EventsConfig/SCF_LuckyPenny.txt	10	10 枚幸运币奖励	10-coin rewards	ordered	nnnnnnnnn	ObjLuckyPenny.cpp:197
+SCFData/EventsConfig/SCF_LuckyPenny.txt	20	20 枚幸运币奖励	20-coin rewards	ordered	nnnnnnnnn	ObjLuckyPenny.cpp:197
+SCFData/EventsConfig/SCF_LuckyPenny.txt	30	30 枚幸运币奖励	30-coin rewards	ordered	nnnnnnnnn	ObjLuckyPenny.cpp:197
+SCFData/EventsConfig/SCF_QaA.txt	1	答题规则	Quiz settings	ordered	nn	ObjQaA.cpp:46
+SCFData/EventsConfig/SCF_QaA.txt	2	题目与正确答案	Questions and correct answers	ordered	nss	ObjQaA.cpp:46
+SCFData/EventsConfig/SCF_QaA.txt	3	备选答案	Answer choices	ordered	ns	ObjQaA.cpp:46
+SCFData/EventsConfig/SCF_QaA.txt	4	答题奖励	Quiz rewards	ordered	nnnnnnnnnnnnnnnnnnn	ObjQaA.cpp:46
+SCFData/EventsConfig/SCF_RainItemEventPosition.txt	0	活动掉落坐标	Item rain positions	ordered	nnn	RainItemEvent.cpp:65
+SCFData/EventsConfig/SCF_TitanLottery.txt	1	彩票规则	Lottery settings	ordered	nnnnnnnnnn	ObjTitanLottery.cpp:33
+SCFData/EventsConfig/SCF_TitanLottery.txt	2	彩票奖励	Lottery rewards	ordered	nnnnnnnnnnnnnnnnnnn	ObjTitanLottery.cpp:33	金币|会员币|物品组|编号|等级|追加|幸运|技能|耐久|卓越|套装|再生属性|镶嵌1|镶嵌2|镶嵌3|镶嵌4|镶嵌5|有效天数|永久特殊序列号
+SCFData/EventsConfig/SCF_TitanRank.txt	0	排行公告设置	Ranking announcements	ordered	nns	ObjTitanRank.cpp:33
+SCFData/EventsConfig/SCF_TitanRank.txt	1	排行规则	Ranking rules	ordered	nnnnns	ObjTitanRank.cpp:33
+SCFData/EventsConfig/SCF_TitanRank.txt	2	排行奖励	Ranking rewards	ordered	nnnnnnnnnnnnnnnnnnnn	ObjTitanRank.cpp:33	排名编号|金币|会员币|物品组|编号|等级|追加|幸运|技能|耐久|卓越|套装|再生属性|镶嵌1|镶嵌2|镶嵌3|镶嵌4|镶嵌5|有效天数|永久特殊序列号
+SCFData/Items/SCF_ItemDropRate.txt	0	掉落规则	Drop rules	ordered	nnnnnnnnnnnnnnn	MonsterItemMng.cpp:246
+SCFData/Items/SCF_SocketItems.txt	0	可镶嵌物品	Socket items	indexed	nn	../common/zzzitem.cpp:3999
+SCFData/Items/SCF_SocketOptions.txt	1	火属性	Fire	indexed	nnnnn	ReadConfig.cpp:313
+SCFData/Items/SCF_SocketOptions.txt	2	水属性	Water	indexed	nnnnn	ReadConfig.cpp:313
+SCFData/Items/SCF_SocketOptions.txt	3	冰属性	Ice	indexed	nnnnn	ReadConfig.cpp:313
+SCFData/Items/SCF_SocketOptions.txt	4	风属性	Wind	indexed	nnnnn	ReadConfig.cpp:313
+SCFData/Items/SCF_SocketOptions.txt	5	雷属性	Lightning	indexed	nnnnn	ReadConfig.cpp:313
+SCFData/Items/SCF_SocketOptions.txt	6	地属性	Earth	indexed	nnnnn	ReadConfig.cpp:313
+SCFData/Items/SCF_SocketOptions.txt	7	套孔奖励	Socket bonus	indexed	n	ReadConfig.cpp:313
+SCFData/PointsShops/SCF_PCPoint.txt	1	积分商城商品	Point shop stock	ordered	nnnnnnnnnnnnnn	PCShop.cpp:150
+SCFData/PointsShops/SCF_PCPoint.txt	2	击杀积分	Points per kill	ordered	nn	PCShop.cpp:150
+SCFData/PointsShops/SCF_VIPBag.txt	1	会员商品	VIP stock	ordered	nnnnnnnnnnnnnnss	VIPSystem.cpp:196
+SCFData/SCF_GensPvP.txt	1	对手等级较低或相同	Opponent of equal or lower level	ordered	nnnn	GensPvP.cpp:116
+SCFData/SCF_GensPvP.txt	2	对手等级较高	Higher-level opponent	ordered	nnnn	GensPvP.cpp:116
+SCFData/SCF_GensPvP.txt	3	排名奖励	Rank rewards	ordered	nnnnnnnnn	GensPvP.cpp:116
+SCFData/SCF_GensPvP.txt	4	贡献等级门槛	Contribution thresholds	ordered	nn	GensPvP.cpp:116
+SCFData/Skills/SCF_SkillsAutoLearn.txt	1	自动习得条件	Skill learning requirements	ordered	nnnnnnnnnn	ObjSkillAutoLearn.cpp:28
+SCFData/Skills/SCF_SkillTreeData.txt	0	大师技能定义	Master skills	ordered	nnnnnnnnnnnnnnnn	Mastering2.cpp:237
+SCFData/Skills/SCF_SkillTreeData.txt	1	各级技能数值	Skill level values	ordered	nnnnnnnnnnnnnnnnnnnnn	Mastering2.cpp:237
+GameServer/SCF_GMSystem.txt	1	角色权限与期限	Character permissions and expiry	ordered	snnnnnnnnnnnnnnnnnnnnnnnn	GMSystem.cpp:126
