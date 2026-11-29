@@ -14,8 +14,10 @@ namespace TitanServerStudio
             try{
                 string file=Settings.BesideAssembly("TitanServerStudio.ini");
                 if(args.Length==2 && args[0]=="--config")file=args[1];
+                var settings=Settings.Load(file);
+                UiText.Use(settings.Language);
                 FileBatch.Recover();
-                Application.Run(new Studio(Settings.Load(file)));
+                Application.Run(new Studio(settings));
                 return 0;
             }catch(Exception ex){MessageBox.Show(ex.Message,"Titan Server Studio",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
         }
@@ -36,7 +38,7 @@ namespace TitanServerStudio
                 FileBatch.Recover();Application.EnableVisualStyles();
                 using(var form=new Studio(settings,role,Path.GetFullPath(lines[2]),new IntPtr(unchecked((int)window))))Application.Run(form);
                 return 0;
-            }catch(Exception ex){MessageBox.Show(ex.Message,"GameServer · 可视化配置",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
+            }catch(Exception ex){MessageBox.Show(ex.Message,UiText.Get("GameServer · 可视化配置"),MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
             finally{HostedContext.Bindings=null;}
         }
     }

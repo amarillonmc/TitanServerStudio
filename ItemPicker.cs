@@ -26,9 +26,9 @@ namespace TitanServerStudio
             if(!Supports(file,row))return false;
             string path;
             if(!profile.Mapped.TryGetValue("Data01",out path)||string.IsNullOrWhiteSpace(path))
-                throw new InvalidDataException("当前服务实例没有绑定 Data01 物品表。");
+                throw new InvalidDataException(UiText.Get("当前服务实例没有绑定 Data01 物品表。"));
             var catalog=GameItem.Read(File.ReadAllBytes(Path.GetFullPath(Path.Combine(profile.Instance,path))),Encoding.GetEncoding(profile.Settings.CodePage));
-            if(catalog.Count==0)throw new InvalidDataException("当前服务实例的物品表没有可选物品。");
+            if(catalog.Count==0)throw new InvalidDataException(UiText.Get("当前服务实例的物品表没有可选物品。"));
             int col=GroupColumns[file.Id+"#"+row.Section];
             GameItem choice=Select(owner,catalog.Values,row.Fields[col].Value+"/"+row.Fields[col+1].Value);
             if(choice==null)return false;
@@ -38,19 +38,19 @@ namespace TitanServerStudio
         }
         internal static GameItem Select(IWin32Window owner,IEnumerable<GameItem> items,string initial){
             var catalog=items.OrderBy(i=>i.Group).ThenBy(i=>i.Number).ToArray();
-            using(var form=new Form{Text="选择物品",Font=SystemFonts.MessageBoxFont,StartPosition=FormStartPosition.CenterParent,
+            using(var form=new Form{Text=UiText.Get("选择物品"),Font=SystemFonts.MessageBoxFont,StartPosition=FormStartPosition.CenterParent,
                 ClientSize=new Size(510,485),MinimumSize=new Size(320,285)}){
                 var panel=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,Padding=new Padding(8)};
                 panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
                 panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 panel.RowStyles.Add(new RowStyle(SizeType.Percent,100));panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 form.Controls.Add(panel);
-                panel.Controls.Add(new Label{AutoSize=true,Text="查找物品名称或组/编号"},0,0);
+                panel.Controls.Add(new Label{AutoSize=true,Text=UiText.Get("查找物品名称或组/编号")},0,0);
                 var search=new TextBox{Dock=DockStyle.Top};
                 var list=new ListBox{Dock=DockStyle.Fill,IntegralHeight=false};
                 panel.Controls.Add(search,0,1);panel.Controls.Add(list,0,2);
                 var buttons=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,FlowDirection=FlowDirection.RightToLeft};
-                var ok=ShopBagEditor.Button("选择");var cancel=ShopBagEditor.Button("取消");
+                var ok=ShopBagEditor.Button(UiText.Get("选择"));var cancel=ShopBagEditor.Button(UiText.Get("取消"));
                 buttons.Controls.Add(cancel);buttons.Controls.Add(ok);panel.Controls.Add(buttons,0,3);
                 Action filter=()=>{
                     list.BeginUpdate();

@@ -15,16 +15,16 @@ namespace TitanServerStudio
         {
             bool bag=key.StartsWith("EventBag",StringComparison.OrdinalIgnoreCase);int id;
             Action<IWin32Window,int,bool> open=(window,i,create)=>{
-                if(bag&&i>=40&&i<=42&&!castle)throw new InvalidOperationException("此掉落袋仅在城战 GS 读取。");
+                if(bag&&i>=40&&i<=42&&!castle)throw new InvalidOperationException(UiText.Get("此掉落袋仅在城战 GS 读取。"));
                 var work=new StockWorkspace(instanceDir,bag,i,embedded,codePage,create);
                 using(var editor=new StockEditorForm(work,embedded,savedReload,reloadKind,saved,reloadSelected))editor.ShowDialog(window);
             };
             if(int.TryParse(key.Substring(bag?8:4),out id)){open(owner,id,false);return;}
-            using(var f=new Form{Text=bag?"活动掉落袋":"NPC 商店",Width=735,Height=580,StartPosition=FormStartPosition.CenterParent,MinimumSize=new Size(550,360)}){
+            using(var f=new Form{Text=bag?UiText.Get("活动掉落袋"):UiText.Get("NPC 商店"),Width=735,Height=580,StartPosition=FormStartPosition.CenterParent,MinimumSize=new Size(550,360)}){
                 var list=new ListView{Dock=DockStyle.Fill,View=View.Details,FullRowSelect=true,MultiSelect=false,HideSelection=false};
-                list.Columns.Add("槽位",105);list.Columns.Add("文件",275);list.Columns.Add(bag?"格式 / 触发":"商品 / NPC",255);
+                list.Columns.Add(UiText.Get("槽位"),105);list.Columns.Add(UiText.Get("文件"),275);list.Columns.Add(bag?UiText.Get("格式 / 触发"):UiText.Get("商品 / NPC"),255);
                 var bar=new FlowLayoutPanel{Dock=DockStyle.Bottom,Height=40,FlowDirection=FlowDirection.RightToLeft};
-                var edit=Button("编辑…");var add=Button(bag?"新增掉落袋…":"新增商店…");bar.Controls.Add(edit);bar.Controls.Add(add);
+                var edit=Button(UiText.Get("编辑…"));var add=Button(bag?UiText.Get("新增掉落袋…"):UiText.Get("新增商店…"));bar.Controls.Add(edit);bar.Controls.Add(add);
                 var lookup=new TextBox{Dock=DockStyle.Top};
                 f.Controls.Add(list);f.Controls.Add(lookup);f.Controls.Add(bar);
                 int first=bag?84:29, limit=bag?256:64;int free=-1;
@@ -40,11 +40,11 @@ namespace TitanServerStudio
                             if(n<first){
                                 string live;
                                 file=embedded&&HostedContext.Bindings!=null&&HostedContext.Bindings.TryGetValue(k,out live)?live:(map.TryGetValue(k,out live)?live:"");
-                                desc=bag?(StockWorkspace.BasicBag(n)?"基础掉落表":"扩展掉落袋"):n==21?"Moss 随机商店":"商人 "+StockWorkspace.Npcs[n];
+                                desc=bag?(StockWorkspace.BasicBag(n)?UiText.Get("基础掉落表"):UiText.Get("扩展掉落袋")):n==21?UiText.Get("Moss 随机商店"):UiText.Get("商人 ")+StockWorkspace.Npcs[n];
                             }else{
                                 file=ext.Get(k,"File");if(file==""){if(free<0)free=n;continue;}
-                                desc=bag?"击杀怪物 "+ext.Get(k,"Monster")+" · 地图 "+ext.Get(k,"Map"):
-                                    "商人 "+ext.Get(k,"Npc")+" · 地图 "+ext.Get(k,"Map")+" ("+ext.Get(k,"X")+", "+ext.Get(k,"Y")+")";
+                                desc=bag?UiText.Get("击杀怪物 ")+ext.Get(k,"Monster")+UiText.Get(" · 地图 ")+ext.Get(k,"Map"):
+                                    UiText.Get("商人 ")+ext.Get(k,"Npc")+UiText.Get(" · 地图 ")+ext.Get(k,"Map")+" ("+ext.Get(k,"X")+", "+ext.Get(k,"Y")+")";
                             }
                             if((k+" "+file+" "+desc).IndexOf(lookup.Text.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
                             list.Items.Add(new ListViewItem(new[]{k,Path.GetFileName(file),desc}){Tag=n});
@@ -54,7 +54,7 @@ namespace TitanServerStudio
                 };
                 Action<bool> launch=create=>{
                     try{if(!create&&list.SelectedItems.Count==0)return;open(f,create?free:(int)list.SelectedItems[0].Tag,create);refresh();}
-                    catch(Exception e){MessageBox.Show(f,e.Message,"打开配置",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+                    catch(Exception e){MessageBox.Show(f,e.Message,UiText.Get("打开配置"),MessageBoxButtons.OK,MessageBoxIcon.Warning);}
                 };
                 edit.Click+=(s,e)=>launch(false);add.Click+=(s,e)=>launch(true);list.DoubleClick+=(s,e)=>launch(false);lookup.TextChanged+=(s,e)=>refresh();
                 refresh();f.ShowDialog(owner);
@@ -78,7 +78,7 @@ namespace TitanServerStudio
         readonly ComboBox monster=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=210};
         readonly TextBox filename=new TextBox{Width=170};
         readonly NumericUpDown map=Number(-1,81),x=Number(0,255),y=Number(0,255),chance=Number(0,10000);
-        readonly CheckBox spawn=new CheckBox{Text="缺少时新增 NPC 出生点",AutoSize=true};
+        readonly CheckBox spawn=new CheckBox{Text=UiText.Get("缺少时新增 NPC 出生点"),AutoSize=true};
         readonly Panel canvas=new BufferedPanel{Dock=DockStyle.Fill,BackColor=Color.FromArgb(31,37,42)};
         readonly Label previewName=new Label{Dock=DockStyle.Top,Height=30,TextAlign=ContentAlignment.MiddleLeft};
         readonly Panel previewPanel=new Panel{Dock=DockStyle.Fill,Padding=new Padding(6)};
@@ -94,7 +94,7 @@ namespace TitanServerStudio
             Action<StockWorkspace,string[],bool> saved=null,Action<StockWorkspace> reloadSelected=null)
         {
             this.work=work;this.embedded=embedded;this.savedReload=savedReload;this.reloadKind=reloadKind;this.saved=saved;
-            Text=(work.New?"新增":"编辑")+(work.Bag?"掉落袋":"商店")+" · "+work.Key;
+            Text=(work.New?UiText.Get("新增"):UiText.Get("编辑"))+(work.Bag?UiText.Get("掉落袋"):UiText.Get("商店"))+" · "+work.Key;
             Font=SystemFonts.MessageBoxFont;StartPosition=FormStartPosition.CenterParent;ClientSize=new Size(1120,650);MinimumSize=new Size(850,540);
             var outer=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=5,ColumnCount=1,Padding=new Padding(8)};
             outer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
@@ -103,16 +103,16 @@ namespace TitanServerStudio
             var links=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,WrapContents=true};
             outer.Controls.Add(links,0,1);
             if(work.Custom){
-                links.Controls.Add(Label("文件名"));links.Controls.Add(filename);filename.Text=work.FileName;
+                links.Controls.Add(Label(UiText.Get("文件名")));links.Controls.Add(filename);filename.Text=work.FileName;
                 if(work.Bag){
-                    links.Controls.Add(Label("击杀怪物"));links.Controls.Add(monster);
+                    links.Controls.Add(Label(UiText.Get("击杀怪物")));links.Controls.Add(monster);
                     foreach(var kv in work.Monsters)monster.Items.Add(new Choice{Id=kv.Key,Name=kv.Value});
-                    Choose(monster,work.Monster);links.Controls.Add(Label("地图（-1 全部）"));links.Controls.Add(map);
-                    links.Controls.Add(Label("触发 / 万次"));links.Controls.Add(chance);chance.Value=work.Chance;
+                    Choose(monster,work.Monster);links.Controls.Add(Label(UiText.Get("地图（-1 全部）")));links.Controls.Add(map);
+                    links.Controls.Add(Label(UiText.Get("触发 / 万次")));links.Controls.Add(chance);chance.Value=work.Chance;
                 }else{
-                    map.Minimum=0;links.Controls.Add(Label("商人"));links.Controls.Add(npc);
+                    map.Minimum=0;links.Controls.Add(Label(UiText.Get("商人")));links.Controls.Add(npc);
                     foreach(var actor in work.Monsters.Where(v=>StockWorkspace.IsNpc(v.Key)))npc.Items.Add(new Choice{Id=actor.Key,Name=actor.Value});
-                    Choose(npc,work.Npc);links.Controls.Add(Label("地图"));links.Controls.Add(map);
+                    Choose(npc,work.Npc);links.Controls.Add(Label(UiText.Get("地图")));links.Controls.Add(map);
                     links.Controls.Add(Label("X"));links.Controls.Add(x);links.Controls.Add(Label("Y"));links.Controls.Add(y);links.Controls.Add(spawn);
                     x.Value=work.X;y.Value=work.Y;spawn.Checked=work.CreateSpawn;
                 }
@@ -122,30 +122,30 @@ namespace TitanServerStudio
             middle.Panel1.Controls.Add(tabs);middle.Panel2.Controls.Add(previewPanel);previewPanel.Controls.Add(canvas);previewPanel.Controls.Add(previewName);
             outer.Controls.Add(middle,0,2);outer.Controls.Add(status,0,3);
             if(work.Bag&&!StockWorkspace.BasicBag(work.Id)){
-                AddGrid(2,"掉落物品");AddGrid(1,"活动与几率");AddGrid(0,"地图条件");
+                AddGrid(2,UiText.Get("掉落物品"));AddGrid(1,UiText.Get("活动与几率"));AddGrid(0,UiText.Get("地图条件"));
             }else if(!work.Bag&&work.Id==21){
-                for(int i=0;i<5;i++)AddGrid(i,"候选组 "+i+" · 13/"+(71+i));
-            }else AddGrid(0,work.Bag?"掉落物品":"商品");
-            if(!work.Bag)AddGrid(Position,"NPC 出生位置");
+                for(int i=0;i<5;i++)AddGrid(i,UiText.Get("候选组 ")+i+" · 13/"+(71+i));
+            }else AddGrid(0,work.Bag?UiText.Get("掉落物品"):UiText.Get("商品"));
+            if(!work.Bag)AddGrid(Position,UiText.Get("NPC 出生位置"));
             var actions=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.RightToLeft,WrapContents=false};
-            outer.Controls.Add(actions,0,4);var close=ShopBagEditor.Button("关闭");actions.Controls.Add(close);close.Click+=(s,e)=>Close();
+            outer.Controls.Add(actions,0,4);var close=ShopBagEditor.Button(UiText.Get("关闭"));actions.Controls.Add(close);close.Click+=(s,e)=>Close();
             Button reload=null;
-            if(embedded&&(saved!=null||savedReload!=null||reloadKind!=null)){reload=ShopBagEditor.Button("保存并立即 Reload");actions.Controls.Add(reload);reload.Click+=(s,e)=>Save(true);}
+            if(embedded&&(saved!=null||savedReload!=null||reloadKind!=null)){reload=ShopBagEditor.Button(UiText.Get("保存并立即 Reload"));actions.Controls.Add(reload);reload.Click+=(s,e)=>Save(true);}
             if(!embedded&&reloadSelected!=null&&!work.New){
-                var load=ShopBagEditor.Button("Reload 已保存配置");actions.Controls.Add(load);
+                var load=ShopBagEditor.Button(UiText.Get("Reload 已保存配置"));actions.Controls.Add(load);
                 load.Click+=(s,e)=>UI.Try(this,()=>{
                     foreach(var grid in grids.Values)grid.EndEdit();ReadBinding();
-                    if(work.Dirty)throw new InvalidOperationException("请先保存当前修改。");
+                    if(work.Dirty)throw new InvalidOperationException(UiText.Get("请先保存当前修改。"));
                     reloadSelected(work);
                 });
             }
-            var save=ShopBagEditor.Button("保存");actions.Controls.Add(save);save.Click+=(s,e)=>Save(false);
-            if(!work.Custom&&!embedded){var fork=ShopBagEditor.Button("另存并改绑当前槽…");actions.Controls.Add(fork);fork.Click+=(s,e)=>Fork();}
+            var save=ShopBagEditor.Button(UiText.Get("保存"));actions.Controls.Add(save);save.Click+=(s,e)=>Save(false);
+            if(!work.Custom&&!embedded){var fork=ShopBagEditor.Button(UiText.Get("另存并改绑当前槽…"));actions.Controls.Add(fork);fork.Click+=(s,e)=>Fork();}
             tabs.SelectedIndexChanged+=(s,e)=>Preview();npc.SelectedIndexChanged+=(s,e)=>{if(npc.SelectedItem!=null){work.Npc=((Choice)npc.SelectedItem).Id;LoadGrid(Position);Preview();}};
             map.ValueChanged+=(s,e)=>Preview();x.ValueChanged+=(s,e)=>Preview();y.ValueChanged+=(s,e)=>Preview();
             canvas.Paint+=(s,e)=>PaintPreview(e.Graphics);canvas.MouseDown+=(s,e)=>CanvasClick(e.Location);
             foreach(int section in grids.Keys)LoadGrid(section);Preview();
-            status.Text=work.New?"新配置将与注册信息一起保存。":work.Stock.UnknownLines==0?work.PathName:"原文件有 "+work.Stock.UnknownLines+" 行非标准结构，将保留原字节。";
+            status.Text=work.New?UiText.Get("新配置将与注册信息一起保存。"):work.Stock.UnknownLines==0?work.PathName:UiText.Get("原文件有 ")+work.Stock.UnknownLines+UiText.Get(" 行非标准结构，将保留原字节。");
             if(work.Custom){
                 string ready=status.Text;
                 filename.TextChanged+=(s,e)=>{
@@ -156,21 +156,21 @@ namespace TitanServerStudio
                 };
             }
             FormClosing+=(s,e)=>{if(accepted)return;try{ReadBinding();ActiveGrid()?.EndEdit();}catch{}
-                if(work.Dirty&&MessageBox.Show(this,"放弃此窗口里的更改？",Text,MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)e.Cancel=true;};
+                if(work.Dirty&&MessageBox.Show(this,UiText.Get("放弃此窗口里的更改？"),Text,MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)e.Cancel=true;};
         }
         static void Choose(ComboBox c,int id){c.SelectedItem=c.Items.Cast<Choice>().FirstOrDefault(v=>v.Id==id);}
         void AddGrid(int section,string name){
             var page=new TabPage(name);tabs.TabPages.Add(page);var grid=new DataGridView{Dock=DockStyle.Fill,AllowUserToAddRows=false,
                 AllowUserToDeleteRows=false,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,MultiSelect=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,RowHeadersVisible=false};
             grid.RowTemplate.Height=24;var doc=section==Position?work.Spawns:work.Stock;bool products=IsProduct(section);
-            var view=grid.Columns.Add("name",section==Position?"NPC 名称":products?"物品名称":"说明");grid.Columns[view].ReadOnly=true;grid.Columns[view].FillWeight=205;
-            foreach(string key in doc.Columns(section))grid.Columns.Add("v"+grid.Columns.Count,key);
+            var view=grid.Columns.Add("name",section==Position?UiText.Get("NPC 名称"):products?UiText.Get("物品名称"):UiText.Get("说明"));grid.Columns[view].ReadOnly=true;grid.Columns[view].FillWeight=205;
+            foreach(string key in doc.Columns(section))grid.Columns.Add("v"+grid.Columns.Count,UiText.Get(key));
             foreach(DataGridViewColumn c in grid.Columns)c.SortMode=DataGridViewColumnSortMode.NotSortable;
             grids.Add(section,grid);sections.Add(grid,section);page.Controls.Add(grid);
             var bar=new FlowLayoutPanel{Dock=DockStyle.Bottom,Height=40,WrapContents=false};
-            page.Controls.Add(bar);var add=ShopBagEditor.Button(products?"选物品并添加…":"新增行");var del=ShopBagEditor.Button("移除");bar.Controls.Add(add);bar.Controls.Add(del);
-            if(products){var change=ShopBagEditor.Button("替换物品…");bar.Controls.Add(change);change.Click+=(s,e)=>Add(section,true);}
-            if(section==Position&&work.Custom){var use=ShopBagEditor.Button("使用选中位置");bar.Controls.Add(use);use.Click+=(s,e)=>UsePosition();}
+            page.Controls.Add(bar);var add=ShopBagEditor.Button(products?UiText.Get("选物品并添加…"):UiText.Get("新增行"));var del=ShopBagEditor.Button(UiText.Get("移除"));bar.Controls.Add(add);bar.Controls.Add(del);
+            if(products){var change=ShopBagEditor.Button(UiText.Get("替换物品…"));bar.Controls.Add(change);change.Click+=(s,e)=>Add(section,true);}
+            if(section==Position&&work.Custom){var use=ShopBagEditor.Button(UiText.Get("使用选中位置"));bar.Controls.Add(use);use.Click+=(s,e)=>UsePosition();}
             grid.CellEndEdit+=(s,e)=>{if(binding||e.RowIndex<0||e.ColumnIndex<1)return;var row=grid.Rows[e.RowIndex];var r=(StockRow)row.Tag;
                 bool bound=section==Position&&IsBoundRow(r);
                 r.Values[e.ColumnIndex-1]=Convert.ToString(row.Cells[e.ColumnIndex].Value);row.Cells[0].Value=Display(section,r);
@@ -215,10 +215,10 @@ namespace TitanServerStudio
             }
         }
         void Fork(){
-            using(var f=new Form{Text="另存并改绑（重启生效）",ClientSize=new Size(380,117),StartPosition=FormStartPosition.CenterParent}){
-                var box=new TextBox{Text=work.Key+"_new.txt",Left=12,Top=35,Width=352};f.Controls.Add(new Label{Text="新文件名",Left=12,Top=10,AutoSize=true});f.Controls.Add(box);
-                var ok=ShopBagEditor.Button("使用此文件名");ok.Left=230;ok.Top=72;f.Controls.Add(ok);ok.Click+=(s,e)=>{try{work.ForkName=StockWorkspace.SafeFile(box.Text);f.DialogResult=DialogResult.OK;}catch(Exception ex){MessageBox.Show(f,ex.Message);}};
-                f.AcceptButton=ok;if(f.ShowDialog(this)==DialogResult.OK)status.Text="保存时创建 "+work.ForkName+" 并更新启动路径，重启后生效。";
+            using(var f=new Form{Text=UiText.Get("另存并改绑（重启生效）"),ClientSize=new Size(380,117),StartPosition=FormStartPosition.CenterParent}){
+                var box=new TextBox{Text=work.Key+"_new.txt",Left=12,Top=35,Width=352};f.Controls.Add(new Label{Text=UiText.Get("新文件名"),Left=12,Top=10,AutoSize=true});f.Controls.Add(box);
+                var ok=ShopBagEditor.Button(UiText.Get("使用此文件名"));ok.Left=230;ok.Top=72;f.Controls.Add(ok);ok.Click+=(s,e)=>{try{work.ForkName=StockWorkspace.SafeFile(box.Text);f.DialogResult=DialogResult.OK;}catch(Exception ex){MessageBox.Show(f,ex.Message);}};
+                f.AcceptButton=ok;if(f.ShowDialog(this)==DialogResult.OK)status.Text=UiText.Get("保存时创建 ")+work.ForkName+UiText.Get(" 并更新启动路径，重启后生效。");
             }
         }
         void ReadBinding(){
@@ -230,17 +230,17 @@ namespace TitanServerStudio
         void Save(bool reload){
             try{
                 foreach(var g in grids.Values)g.EndEdit();ReadBinding();
-                if(reload&&work.ForkName!=null)throw new InvalidOperationException("槽位路径在 GS 启动时读取，请保存后重启。");
-                if(reload&&saved==null&&reloadKind==null&&!work.Bag&&(work.CreateSpawn||work.Spawns.Dirty))throw new InvalidOperationException("出生点更改需要怪物位置重载。请先保存，再使用 Monster Position Reload。");
+                if(reload&&work.ForkName!=null)throw new InvalidOperationException(UiText.Get("槽位路径在 GS 启动时读取，请保存后重启。"));
+                if(reload&&saved==null&&reloadKind==null&&!work.Bag&&(work.CreateSpawn||work.Spawns.Dirty))throw new InvalidOperationException(UiText.Get("出生点更改需要怪物位置重载。请先保存，再使用 Monster Position Reload。"));
                 var commands=work.Save();accepted=true;
                 try{if(saved!=null)saved(work,commands,reload);
                     else if(reload){if(reloadKind!=null){foreach(string op in commands.DefaultIfEmpty(work.Bag?"Option":"Shop"))reloadKind(op);}else if(savedReload!=null)savedReload();}}
-                catch(Exception ex){MessageBox.Show(this,"配置已保存。Reload 执行失败："+ex.Message,Text);}
+                catch(Exception ex){MessageBox.Show(this,UiText.Get("配置已保存。Reload 执行失败：")+ex.Message,Text);}
                 DialogResult=DialogResult.OK;
-            }catch(Exception ex){MessageBox.Show(this,ex.Message,"配置未保存",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+            }catch(Exception ex){MessageBox.Show(this,ex.Message,UiText.Get("配置未保存"),MessageBoxButtons.OK,MessageBoxIcon.Warning);}
         }
         void Preview(){if(previewPanel==null||tabs.SelectedTab==null)return;var g=ActiveGrid();if(g==null||!sections.ContainsKey(g))return;
-            int s=sections[g];previewName.Text=s==Position?"NPC 出生位置":!work.Bag&&work.Id!=21?"商品栏 8 × 15":"当前配置";canvas.Invalidate();}
+            int s=sections[g];previewName.Text=s==Position?UiText.Get("NPC 出生位置"):!work.Bag&&work.Id!=21?UiText.Get("商品栏 8 × 15"):UiText.Get("当前配置");canvas.Invalidate();}
         Rectangle MapRect(){int n=Math.Max(1,Math.Min(canvas.ClientSize.Width-8,canvas.ClientSize.Height-40));return new Rectangle(4,12,n,n);}
         Bitmap Terrain(int id){
             Bitmap bmp;if(terrain.TryGetValue(id,out bmp))return bmp;
@@ -258,7 +258,7 @@ namespace TitanServerStudio
                 var rect=MapRect();var bmp=Terrain(m);if(bmp!=null)gfx.DrawImage(bmp,rect);else gfx.DrawRectangle(Pens.Gray,rect);
                 foreach(var row in work.Positions().Where(r=>r.Values[1]==m.ToString())){int xx,yy;if(!int.TryParse(row.Values[3],out xx)||!int.TryParse(row.Values[4],out yy))continue;
                     int a=rect.X+xx*rect.Width/256,b=rect.Y+yy*rect.Height/256;gfx.FillEllipse(row==selected?Brushes.Gold:Brushes.LightSkyBlue,a-4,b-4,8,8);}
-                gfx.DrawString("地图 "+m+" · 点击定位选中行",Font,Brushes.White,4,rect.Bottom+5);return;
+                gfx.DrawString(UiText.Get("地图 ")+m+UiText.Get(" · 点击定位选中行"),Font,Brushes.White,4,rect.Bottom+5);return;
             }
             if(!work.Bag&&work.Id!=21){
                 int size=Math.Max(2,Math.Min((canvas.Width-8)/8,(canvas.Height-30)/15));var used=new bool[8,15];

@@ -71,7 +71,7 @@ namespace TitanServerStudio
                 var paired=new Dictionary<string,CashRow>();
                 foreach(var c in ct.Data)
                 {
-                    string id=Key(k,true,c.Values);if(paired.ContainsKey(id))throw new InvalidDataException(cp+" 中有重复编号 "+id);
+                    string id=Key(k,true,c.Values);if(paired.ContainsKey(id))throw new InvalidDataException(cp+UiText.Get(" 中有重复编号 ")+id);
                     var row=new CashRow{Kind=k,Client=c};paired.Add(id,row);Rows.Add(row);
                 }
                 if(st!=null)
@@ -80,7 +80,7 @@ namespace TitanServerStudio
                     {
                         string id=Key(k,false,s.Values);CashRow row;
                         if(!paired.TryGetValue(id,out row)){row=new CashRow{Kind=k};Rows.Add(row);paired.Add(id,row);}
-                        if(row.Server!=null)throw new InvalidDataException(st.File.Path+" 中有重复编号 "+id);
+                        if(row.Server!=null)throw new InvalidDataException(st.File.Path+UiText.Get(" 中有重复编号 ")+id);
                         row.Server=s;
                     }
                     if(ct.Missing||st.Missing)
@@ -160,10 +160,10 @@ namespace TitanServerStudio
             if(k==CashKind.Package)
             {
                 var variants=Parts(c[23]);
-                if(variants.Length>4)throw new InvalidDataException("本版 GS 的每个礼包最多支持四个购买规格。");
+                if(variants.Length>4)throw new InvalidDataException(UiText.Get("本版 GS 的每个礼包最多支持四个购买规格。"));
                 return new[]{c[0],c[1],c[2],Parts(c[19]).FirstOrDefault()??"0",c[20],c[5]}.Concat(variants.Concat(Enumerable.Repeat("0",4)).Take(4)).ToArray();
             }
-            if(!SupportedProduct(c))throw new InvalidDataException("服务端支持 Quantity、Duration 或 Rate，规格值须为整数。");
+            if(!SupportedProduct(c))throw new InvalidDataException(UiText.Get("服务端支持 Quantity、Duration 或 Rate，规格值须为整数。"));
             return new[]{c[0],c[6],c[5],c[13],c[2]=="Duration"?c[3]:"0",c[2]=="Rate"?c[3]:"0",c[2]=="Quantity"?c[3]:"0","0",c[1]};
         }
         static string[] ClientFrom(CashKind k,string[] s)
@@ -202,7 +202,7 @@ namespace TitanServerStudio
             int key=k==CashKind.Package?2:k==CashKind.Product?6:0;
             var taken=new HashSet<string>(Of(k).Select(r=>r.Client!=null?r.Client.Values[key]:r.Server.Values[k==CashKind.Product?1:key]));
             int id=Enumerable.Range(1,k==CashKind.Category?255:65535).FirstOrDefault(n=>!taken.Contains(n.ToString()));
-            if(id==0)throw new InvalidOperationException("无可用编号。");
+            if(id==0)throw new InvalidOperationException(UiText.Get("无可用编号。"));
             c[key]=id.ToString();
             if(k==CashKind.Category && c[6]=="1")c[4]=c[0];
             if(k==CashKind.Product && copy==null)
@@ -258,7 +258,7 @@ namespace TitanServerStudio
                 else if(i==20)s[4]=value;
                 else if(i==23){
                     var opts=Parts(value);
-                    if(opts.Length>4)throw new InvalidDataException("此 GS 的一个礼包支持至多 4 个购买规格。");
+                    if(opts.Length>4)throw new InvalidDataException(UiText.Get("此 GS 的一个礼包支持至多 4 个购买规格。"));
                     for(int j=0;j<4;j++)s[6+j]=j<opts.Length?opts[j]:"0";
                 }
                 return;
@@ -271,7 +271,7 @@ namespace TitanServerStudio
             else if(i==2 || i==3)
             {
                 int field=c[2]=="Duration"?4:c[2]=="Rate"?5:c[2]=="Quantity"?6:-1;
-                if(field<0)throw new InvalidDataException("服务端支持 Quantity、Rate、Duration 三种规格。");
+                if(field<0)throw new InvalidDataException(UiText.Get("服务端支持 Quantity、Rate、Duration 三种规格。"));
                 for(int j=4;j<=6;j++)s[j]=j==field?c[3]:"0";
             }
         }
@@ -307,28 +307,28 @@ namespace TitanServerStudio
             foreach(var cat in Of(CashKind.Category).Where(r=>r.Client!=null))
             {
                 var c=cat.Client.Values;
-                if(c[6]=="0"&&!clientCategories.Contains(c[4]))problems.Add("分类 "+cat.Key+" 指向缺失的父分类 "+c[4]);
+                if(c[6]=="0"&&!clientCategories.Contains(c[4]))problems.Add(UiText.Get("分类 ")+cat.Key+UiText.Get(" 指向缺失的父分类 ")+c[4]);
             }
             foreach(var row in Of(CashKind.Package))
             {
                 if(row.Client!=null)
                 {
                     var c=row.Client.Values;
-                    if(!clientCategories.Contains(c[0]))problems.Add("客户端礼包 "+row.Key+" 缺少分类 "+c[0]);
-                    foreach(string group in Parts(c[19]))if(!clientGroups.Contains(group))problems.Add("客户端礼包 "+row.Key+" 缺少商品组 "+group);
+                    if(!clientCategories.Contains(c[0]))problems.Add(UiText.Get("客户端礼包 ")+row.Key+UiText.Get(" 缺少分类 ")+c[0]);
+                    foreach(string group in Parts(c[19]))if(!clientGroups.Contains(group))problems.Add(UiText.Get("客户端礼包 ")+row.Key+UiText.Get(" 缺少商品组 ")+group);
                 }
                 if(row.Server==null)continue;
-                var s=row.Server.Values;string label="服务端礼包 "+row.Key;
-                if(!categories.Contains(s[0]))problems.Add(label+" 缺少分类 "+s[0]);
-                if(!products.Any(p=>p[0]==s[3]))problems.Add(label+" 缺少主商品组 "+s[3]);
+                var s=row.Server.Values;string label=UiText.Get("服务端礼包 ")+row.Key;
+                if(!categories.Contains(s[0]))problems.Add(label+UiText.Get(" 缺少分类 ")+s[0]);
+                if(!products.Any(p=>p[0]==s[3]))problems.Add(label+UiText.Get(" 缺少主商品组 ")+s[3]);
                 foreach(string option in s.Skip(6).Where(x=>x!="0"))
-                    if(!products.Any(p=>p[0]==s[3] && p[1]==option && p[3]==s[4]))problems.Add(label+" 缺少匹配的商品组/规格/物品 "+s[3]+"/"+option+"/"+s[4]);
+                    if(!products.Any(p=>p[0]==s[3] && p[1]==option && p[3]==s[4]))problems.Add(label+UiText.Get(" 缺少匹配的商品组/规格/物品 ")+s[3]+"/"+option+"/"+s[4]);
             }
             return problems;
         }
         static void Number(string val,int max,string field)
         {
-            int n;if(!int.TryParse(val,NumberStyles.None,CultureInfo.InvariantCulture,out n)||n>max)throw new InvalidDataException(field+" 须为 0–"+max+" 的整数。");
+            int n;if(!int.TryParse(val,NumberStyles.None,CultureInfo.InvariantCulture,out n)||n>max)throw new InvalidDataException(UiText.Get(field)+UiText.Get(" 须为 0–")+max+UiText.Get(" 的整数。"));
         }
         void Validate()
         {
@@ -341,21 +341,21 @@ namespace TitanServerStudio
                     var t=client?Clients[(int)k]:Servers[(int)k];var keys=new HashSet<string>();
                     foreach(var l in t.Data)
                     {
-                        if(!keys.Add(Key(k,client,l.Values)))throw new InvalidDataException(k+" 的编号重复："+Key(k,client,l.Values));
+                        if(!keys.Add(Key(k,client,l.Values)))throw new InvalidDataException(k+UiText.Get(" 的编号重复：")+Key(k,client,l.Values));
                         for(int i=0;i<l.Values.Length;i++)
                         {
                             string v=l.Values[i];
                             if(l.Original!=null && l.Original[i]==v)continue;
-                            if(v.IndexOfAny(new[]{'\r','\n','\0'})>=0 || (client && v.Contains("@")))throw new InvalidDataException(k+" 含不能写入的分隔符或换行。");
+                            if(v.IndexOfAny(new[]{'\r','\n','\0'})>=0 || (client && v.Contains("@")))throw new InvalidDataException(k+UiText.Get(" 含不能写入的分隔符或换行。"));
                             if(client)
                             {
-                                if(k==CashKind.Package && (i==19||i==23)){foreach(string id in Parts(v))Number(id,65535,"商品/规格编号");}
+                                if(k==CashKind.Package && (i==19||i==23)){foreach(string id in Parts(v))Number(id,65535,UiText.Get("商品/规格编号"));}
                                 else if((k==CashKind.Category && i!=1)||(k==CashKind.Package && (i==0||i==1||i==2||i==5||i==20||i==13||i==22))||
                                     (k==CashKind.Product && (i==0||i==5||i==6||i==13)))Number(v,int.MaxValue,ClientLabels[(int)k][i]);
                                 continue;
                             }
                             if((k==CashKind.Category && i==1)||(k==CashKind.Product&&i==8)){
-                                if(v.Contains("\"")||t.File.ByteCount(v)>49)throw new InvalidDataException("服务端名称最多 49 字节，并且不能包含双引号。");
+                                if(v.Contains("\"")||t.File.ByteCount(v)>49)throw new InvalidDataException(UiText.Get("服务端名称最多 49 字节，并且不能包含双引号。"));
                             }
                             else {
                                 int max=k==CashKind.Category?255:k==CashKind.Package?(i<2?255:i==5?int.MaxValue:65535):
@@ -364,16 +364,16 @@ namespace TitanServerStudio
                             }
                         }
                     }
-                    if(!client && keys.Count>(k==CashKind.Category?256:512))throw new InvalidDataException(k+" 超过当前 GS 容量。");
+                    if(!client && keys.Count>(k==CashKind.Category?256:512))throw new InvalidDataException(k+UiText.Get(" 超过当前 GS 容量。"));
                 }
             }
             var broken=ReferenceProblems().Except(baselineProblems).FirstOrDefault();
-            if(broken!=null)throw new InvalidDataException(broken+"。请先调整引用。");
+            if(broken!=null)throw new InvalidDataException(broken+UiText.Get("。请先调整引用。"));
             var products=new HashSet<string>(Of(CashKind.Product).Where(r=>r.Server!=null && r.Client!=null && SupportedProduct(r.Client.Values)).Select(CashGrant.Identity));
             foreach(var pack in Of(CashKind.Package).Where(r=>r.Grant!=null)){
                 var g=pack.Grant;
                 if(pack.Server==null || pack.Client==null || g.Products.Length>45 || g.Wallet!=CashGrant.WalletFor(pack.Client.Values[21]) ||
-                    g.Products.Any(id=>!CashGrant.ValidMember(id)||!products.Contains(id)))throw new InvalidDataException("礼包 "+pack.Key+" 的发放清单或支付币种与双端有效商品不匹配。");
+                    g.Products.Any(id=>!CashGrant.ValidMember(id)||!products.Contains(id)))throw new InvalidDataException(UiText.Get("礼包 ")+pack.Key+UiText.Get(" 的发放清单或支付币种与双端有效商品不匹配。"));
             }
         }
         internal void Save()
@@ -388,7 +388,7 @@ namespace TitanServerStudio
                 var c=Clients[(int)k];string target=ClientPath(k);
                 if(k!=CashKind.Banner || !c.Missing || c.Data.Any())
                 {
-                    if(!writtenVersions.Contains(target) && batch.Track(target)!=null)throw new IOException("此商城版本已存在，请选择未使用的版本号："+target);
+                    if(!writtenVersions.Contains(target) && batch.Track(target)!=null)throw new IOException(UiText.Get("此商城版本已存在，请选择未使用的版本号：")+target);
                     writes.Add(target,c.Render());
                 }
                 if(k!=CashKind.Banner){var s=Servers[(int)k];writes.Add(s.File.Path,s.Render());}
@@ -396,7 +396,7 @@ namespace TitanServerStudio
             foreach(var image in bannerAssets){
                 string path=Path.Combine(Path.GetDirectoryName(ClientPath(CashKind.Banner)),image.Key);
                 if(!writtenVersions.Contains(path) && batch.Track(path)!=null)
-                    throw new IOException("目标中已有同名横幅资源，请核对横幅版本和图片名称："+path);
+                    throw new IOException(UiText.Get("目标中已有同名横幅资源，请核对横幅版本和图片名称：")+path);
                 writes.Add(path,image.Value);
             }
             foreach(var kv in writes)batch.Put(kv.Key,kv.Value);

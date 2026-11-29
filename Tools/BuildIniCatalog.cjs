@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const repo = path.resolve(__dirname, '..'), root = path.dirname(repo);
-const gs = path.join(root, 'TTBuild/work/gs/Source');
+const gs = path.join(root, 'GameServer/Source');
 const cs = path.join(root, 'TTBuild/work/cs/src');
 const link = path.join(root, 'TitanLinkServer/SCFDS/Source');
 const catalog = path.join(repo, 'Catalog');

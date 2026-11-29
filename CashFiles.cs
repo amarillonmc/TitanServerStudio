@@ -39,7 +39,7 @@ namespace TitanServerStudio
                 try { Content=encoding.GetString(data); }
                 catch(DecoderFallbackException) { encoding=Encoding.GetEncoding(1252,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);Content=encoding.GetString(data); }
             }
-            if(!data.SequenceEqual(Bytes(Content))) throw new InvalidDataException("无法无损读取文本编码："+path);
+            if(!data.SequenceEqual(Bytes(Content))) throw new InvalidDataException(UiText.Get("无法无损读取文本编码：")+path);
         }
 
         internal byte[] Bytes(string value) { return bom.Concat(encoding.GetBytes(value)).ToArray(); }
@@ -85,14 +85,14 @@ namespace TitanServerStudio
                         line.Values=parts.ToArray();
                     }
                     if(line.Values.Length!=Columns(kind,client))
-                        throw new InvalidDataException(string.Format("{0} 第 {1} 行应有 {2} 列，实际有 {3} 列。",path,Lines.Count+1,Columns(kind,client),line.Values.Length));
+                        throw new InvalidDataException(string.Format(UiText.Get("{0} 第 {1} 行应有 {2} 列，实际有 {3} 列。"),path,Lines.Count+1,Columns(kind,client),line.Values.Length));
                     line.Original=(string[])line.Values.Clone();
                 }
                 else if(!client && stripped.Length>0 && !stripped.StartsWith("//") && !stripped.StartsWith(";"))
-                    throw new InvalidDataException(path+" 包含本版商城读取器不支持的分节。");
+                    throw new InvalidDataException(path+UiText.Get(" 包含本版商城读取器不支持的分节。"));
                 Lines.Add(line);
             }
-            if(!client && !ended)throw new InvalidDataException(path+" 缺少 1 / end 数据段。");
+            if(!client && !ended)throw new InvalidDataException(path+UiText.Get(" 缺少 1 / end 数据段。"));
             if(client)endIndex=Lines.Count;
         }
 
@@ -155,7 +155,7 @@ namespace TitanServerStudio
 
         internal CashSettings(string path,byte[] bytes)
         {
-            if(bytes==null)throw new FileNotFoundException("找不到 WzShop 配置。",path);
+            if(bytes==null)throw new FileNotFoundException(UiText.Get("找不到 WzShop 配置。"),path);
             File=new CashText(path,bytes);
             string section="";
             foreach(string raw in Regex.Split(File.Content,"\r\n|\n|\r"))

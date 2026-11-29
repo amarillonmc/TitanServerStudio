@@ -6,7 +6,7 @@ if(!$msbuild){throw '需要 Visual Studio Build Tools 和 .NET Framework 4.8 tar
 & $msbuild (Join-Path $PSScriptRoot 'TitanServerStudio.csproj') /nologo /v:minimal /p:Configuration=Release
 if($LASTEXITCODE){exit $LASTEXITCODE}
 if($BuildServers){
-    & (Join-Path (Split-Path $PSScriptRoot -Parent) 'TTBuild/work/gs/build.ps1') -Variant Both
+    & (Join-Path (Split-Path $PSScriptRoot -Parent) 'GameServer/Build.ps1') -Variant Both
 }
 if($Package){
     $release=[IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot 'release')).FullName
@@ -29,4 +29,7 @@ if($Package){
     Copy-Item -LiteralPath (Join-Path $NativeBin 'GameServerCS.exe') -Destination $castle -Force
     Compress-Archive -LiteralPath $exe,(Join-Path $standalone 'TitanServerStudio.ini'),$readme -DestinationPath (Join-Path $release 'TitanServerStudio-win32.zip') -CompressionLevel Optimal -Force
     Compress-Archive -LiteralPath $normal,$castle,$readme -DestinationPath (Join-Path $release 'TitanGameServer-Studio-win32.zip') -CompressionLevel Optimal -Force
+    if(Test-Path -LiteralPath (Join-Path $release 'TitanServerStudio.exe') -PathType Leaf){
+        Copy-Item -LiteralPath $exe,$readme -Destination $release -Force
+    }
 }

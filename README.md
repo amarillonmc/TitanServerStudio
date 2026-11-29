@@ -1,8 +1,12 @@
 # Titan Server Studio
 
-用于本版 Titans Tech 服务端的中文 Win32 配置编辑器。普通 GS、城战 GS 各自读取本实例的文件映射，TitanCS 提供服务器列表、黑名单、下载更新三页。独立版还可维护暂未开启的活动，以及启动或重新建立连接时才读取的配置。
+用于本版 Titans Tech 服务端的 Win32 配置编辑器，独立版支持简体中文和英文。普通 GS、城战 GS 各自读取本实例的文件映射，TitanCS 提供服务器列表、黑名单、下载更新三页。独立版还可维护暂未开启的活动，以及启动或重新建立连接时才读取的配置。
 
 ## 使用独立版
+
+在窗口右上角的「界面语言」选择 English 或简体中文。程序将选择记在当前 INI 的 `[Interface]` 节（`Language=en` 或 `Language=zh-CN`）。切换时可继续编辑当前草稿，配置中的物品、NPC、消息与商城文案保留原文。
+
+To use the standalone editor in English, choose **English** from the language list at the upper right. The editor remembers your choice the next time you open it.
 
 1. 解压 `TitanServerStudio-win32.zip`，在安装了 .NET Framework 4.8 的 Windows 上运行 `TitanServerStudio.exe`。
 2. 在「配置目录」选择包含 `data`、`SCFData` 的服务端根目录，以及包含 `Data\InGameShopScript` 的客户端根目录。普通服和城战服应各自指定实际实例目录。可以使用同目录的 `TitanServerStudio.ini`，或通过 `--config 文件名` 指定配置。

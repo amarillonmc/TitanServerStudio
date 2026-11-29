@@ -106,14 +106,14 @@ namespace TitanServerStudio
                 if(!Lines.Any(r=>r.Section==section))where=Lines.Count;
             }else where++;
             if(File.Kind=="ini"){
-                if(string.IsNullOrWhiteSpace(key)||Regex.IsMatch(key,@"[\r\n=\[\]]")||Regex.IsMatch(section,@"[\r\n\[\]]"))throw new InvalidDataException("请输入有效的节名和键名。");
-                if(Lines.Any(r=>!r.Removed&&r.Data&&Eq(r.Key,key)&&Eq(r.Section,section)))throw new InvalidDataException("该节已有同名键。");
+                if(string.IsNullOrWhiteSpace(key)||Regex.IsMatch(key,@"[\r\n=\[\]]")||Regex.IsMatch(section,@"[\r\n\[\]]"))throw new InvalidDataException(UiText.Get("请输入有效的节名和键名。"));
+                if(Lines.Any(r=>!r.Removed&&r.Data&&Eq(r.Key,key)&&Eq(r.Section,section)))throw new InvalidDataException(UiText.Get("该节已有同名键。"));
                 if(!Lines.Any(r=>r.Header&&Eq(r.Section,section)) && section.Length>0){
                     where=Lines.Count;Lines.Add(new Record{Section=section,Header=true,Added=true,Raw="["+EncodeText(section)+"]",Ending=Newline});where++;
                 }
             }
             else if(section.Length>0 && !Lines.Any(r=>r.Section==section&&r.Header)){
-                if(!Regex.IsMatch(section,@"^\d+$"))throw new InvalidDataException("分段脚本使用非负整数作为分段号。");
+                if(!Regex.IsMatch(section,@"^\d+$"))throw new InvalidDataException(UiText.Get("分段脚本使用非负整数作为分段号。"));
                 where=Lines.Count;Lines.Add(new Record{Header=true,Added=true,Raw=section,Section=section,Ending=Newline});
                 Lines.Add(new Record{End=true,Added=true,Raw="end",Section=section,Ending=Newline});where++;
             }
@@ -127,9 +127,9 @@ namespace TitanServerStudio
         static bool Eq(string a,string b){return string.Equals(a,b,StringComparison.OrdinalIgnoreCase);}
         string RenderValue(FieldValue f)
         {
-            string v=f.Value??"";if(v.IndexOfAny(new[]{'\r','\n','\0'})>=0)throw new InvalidDataException("单个字段不能包含换行或空字符。");
+            string v=f.Value??"";if(v.IndexOfAny(new[]{'\r','\n','\0'})>=0)throw new InvalidDataException(UiText.Get("单个字段不能包含换行或空字符。"));
             if(File.Kind!="ini"&&File.Kind!="message"){
-                if(v.Contains("\""))throw new InvalidDataException("脚本字段内不能包含双引号。");
+                if(v.Contains("\""))throw new InvalidDataException(UiText.Get("脚本字段内不能包含双引号。"));
                 if(f.Quoted||v.Length==0||v.Any(char.IsWhiteSpace)||v.Contains("//"))v="\""+v+"\"";
             }
             return EncodeText(v);

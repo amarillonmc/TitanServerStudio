@@ -9,7 +9,7 @@ $leaf='TitanStudio-core-'+[Guid]::NewGuid().ToString('N')
 $temp=[IO.Directory]::CreateDirectory((Join-Path $tempRoot $leaf)).FullName
 $finder=Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio/Installer/vswhere.exe'
 $csc=& $finder -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild/Current/Bin/Roslyn/csc.exe' | Select-Object -First 1
-$sources=foreach($n in 'Profiles.cs','LiveGates.cs','Commands.cs','FileBatch.cs','Documents.cs'){Join-Path $repo $n}
+$sources=foreach($n in 'UiText.cs','Profiles.cs','LiveGates.cs','Commands.cs','FileBatch.cs','Documents.cs'){Join-Path $repo $n}
 $resources=Get-ChildItem -LiteralPath (Join-Path $repo 'Catalog') -Filter '*.tsv' | ForEach-Object {'/resource:'+$_.FullName+',Catalog.'+$_.Name}
 $exe=Join-Path $temp 'CoreVerify.exe'
 & $csc /nologo /platform:x86 /langversion:7.3 /r:System.Windows.Forms.dll "/out:$exe" $resources $sources (Join-Path $PSScriptRoot 'CoreVerify.cs')

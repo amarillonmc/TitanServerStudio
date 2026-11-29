@@ -10,7 +10,7 @@ $vs=& (Join-Path $programs 'Microsoft Visual Studio/Installer/vswhere.exe') -lat
 Import-Module (Join-Path $vs 'Common7/Tools/Microsoft.VisualStudio.DevShell.dll')
 Enter-VsDevShell -VsInstallPath $vs -Arch x86 -HostArch amd64 -SkipAutomaticLocation
 $csc=Join-Path $vs 'MSBuild/Current/Bin/Roslyn/csc.exe'
-$sources=foreach($name in 'Profiles.cs','LiveGates.cs','Commands.cs','FileBatch.cs'){Join-Path $repo $name}
+$sources=foreach($name in 'UiText.cs','Profiles.cs','Documents.cs','LiveGates.cs','Commands.cs','FileBatch.cs'){Join-Path $repo $name}
 $resources=Get-ChildItem -LiteralPath (Join-Path $repo 'Catalog') -Filter '*.tsv' | ForEach-Object {'/resource:'+$_.FullName+',Catalog.'+$_.Name}
 Push-Location -LiteralPath $temp
 try {

@@ -1,4 +1,4 @@
-param([string]$NativeSource=(Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'TTBuild/work/gs/Source'))
+param([string]$NativeSource=(Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'GameServer/Source'))
 $ErrorActionPreference='Stop'
 $src=(Resolve-Path -LiteralPath $NativeSource).Path
 $base=[IO.Path]::GetFullPath([IO.Path]::GetTempPath())

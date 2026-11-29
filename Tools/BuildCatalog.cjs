@@ -1,6 +1,6 @@
 // Regenerate the offline catalogue from this workspace's audited build and game scripts.
 const fs=require('fs'),path=require('path');
-const repo=path.resolve(__dirname,'..'), workspace=path.dirname(repo), sc=path.join(workspace,'TTBuild/work/gs/Source');
+const repo=path.resolve(__dirname,'..'), workspace=path.dirname(repo), sc=path.join(workspace,'GameServer/Source');
 const data=JSON.parse(fs.readFileSync(path.join(workspace,'TTBuild/work/server-config-audit/loadfiles/gameserver-manifest.json'),'utf8'));
 const names='服务器规则|物品定义|技能定义|基础任务|校验表|移动指令|本地参数|基础消息|服务器标识|地图服务器路由|怪物与 NPC 刷新|怪物属性|传送门|恶魔广场|血色城堡|混沌城堡|坎特鲁|白法师入侵|活动时间表|城堡深渊|攻城周期与 NPC|狼魂要塞|地图等级与区域|坎特鲁刷怪|怪物技能元素|怪物技能单元|怪物技能分配|怪物 AI 元素|怪物 AI 状态机|怪物 AI 单元|怪物 AI 规则|怪物 AI 组|再生宝石选项|再生宝石精炼|380 物品效果|物品附加效果|套装方案|套装部件|会员名单|长矛命中区域|电火花命中区域|技能附加参数|怪物 AI 移动路径|通信解密资源|通信加密资源|认证表|认证索引|旧商城物品|旧商城选项|混沌卡片抽奖'.split('|');
 const labels={SCF_Common:'全局规则与地形映射',SCF_Character:'角色成长与职业',SCF_Reset:'普通转生',SCF_ResetMasters:'大师转生',

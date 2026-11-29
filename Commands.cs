@@ -36,12 +36,12 @@ namespace TitanServerStudio
             {32808,"Reload All ETC Option"},{32809,"Reload Create Character"},{32810,"Reload Guild"},{32811,"Reload Trade"},{32812,"Reload Personal Shop"},
             {32813,"Reload PK Item Drop"},{32814,"Reload Item Drop Rate"},{32815,"Reload Chaos Box"},{32816,"Reload SpeedHack"},{32817,"Reload GameGuard Checksum"},
             {111,"Reload Server List"},{112,"Reload Black List"},{113,"Reload Update Config"}};
-        internal static string Name(int id){string n;return Names.TryGetValue(id,out n)?n:"启动或重连时生效";}
+        internal static string Name(int id){string n;return Names.TryGetValue(id,out n)?n:UiText.Get("启动或重连时生效");}
         static ulong Send(IntPtr h,uint m,int w,int l,uint timeout)
         {
             UIntPtr result;
             if(SendMessageTimeout(h,m,(UIntPtr)(uint)w,(IntPtr)l,3,timeout,out result)==IntPtr.Zero)
-                throw new IOException("目标服务未在超时时间内回应。请检查服务端日志再决定是否重试。");
+                throw new IOException(UiText.Get("目标服务未在超时时间内回应。请检查服务端日志再决定是否重试。"));
             return result.ToUInt64();
         }
         static bool EqualPath(string a,string b){return string.Equals(Path.GetFullPath(a).TrimEnd('\\'),Path.GetFullPath(b).TrimEnd('\\'),StringComparison.OrdinalIgnoreCase);}
@@ -115,7 +115,7 @@ namespace TitanServerStudio
                 using(var proc=Process.GetCurrentProcess()){
                     var t=Match(p,hosted,proc,true);if(t!=null)return t;
                 }
-                throw new IOException("当前 GS 正在关闭或实例已变更。");
+                throw new IOException(UiText.Get("当前 GS 正在关闭或实例已变更。"));
             }
             var found=new List<Target>();
             // The embedded editor is also a top-level window in the GS process.
@@ -139,7 +139,7 @@ namespace TitanServerStudio
                 }catch(Exception ex) when(ex is IOException||ex is System.ComponentModel.Win32Exception||ex is InvalidOperationException||ex is ArgumentException){}
             }
             if(found.Any(t=>t.Mode==Channel.Probe))found=found.Where(t=>t.Mode==Channel.Probe).ToList();
-            if(found.Count!=1)throw new IOException(found.Count==0?"未找到与当前实例匹配且可响应的服务窗口。请检查目录、角色、启动状态和运行权限。":"多个运行窗口指向同一实例目录，无法确定目标。");
+            if(found.Count!=1)throw new IOException(found.Count==0?UiText.Get("未找到与当前实例匹配且可响应的服务窗口。请检查目录、角色、启动状态和运行权限。"):UiText.Get("多个运行窗口指向同一实例目录，无法确定目标。"));
             return found[0];
         }
         static void CheckMenu(Target target,IEnumerable<int> ids)
@@ -147,7 +147,7 @@ namespace TitanServerStudio
             if(target.Mode==Channel.Probe)return;
             var menu=GetMenu(target.Window);
             foreach(int id in ids)if(!MenuItem(menu,id,target.Mode==Channel.LegacyMenu?Caption(id):null,true))
-                throw new InvalidOperationException("目标窗口缺少可用的原生命令："+Name(id));
+                throw new InvalidOperationException(UiText.Get("目标窗口缺少可用的原生命令：")+Name(id));
         }
         static int BoundSlot(ConfigFile file,out string child)
         {
@@ -190,7 +190,7 @@ namespace TitanServerStudio
             uint msg=RegisterWindowMessage("TitanServerStudio.GameServer.Binding.v1");
             ulong count=Send(target.Window,msg,slot,-1,750);
             if(count==0)return false; // A build predating startup binding queries.
-            if(count>257)throw new IOException("服务返回的启动路径无效。");
+            if(count>257)throw new IOException(UiText.Get("服务返回的启动路径无效。"));
             var text=new StringBuilder((int)count-1);
             for(int i=0;i<(int)count-1;i++)text.Append((char)Send(target.Window,msg,slot,i,750));
             string path=text.ToString();
@@ -199,8 +199,8 @@ namespace TitanServerStudio
                 if(child!=null)path=Path.Combine(Path.GetDirectoryName(path),child);
                 if(!string.IsNullOrEmpty(file.PathName)&&SameBinding(path,file.PathName))return true;
             }
-            throw new InvalidOperationException("磁盘配置已保存。启动时绑定的路径与当前选择不同，改绑将在重启 GS 后生效。"+
-                Environment.NewLine+"运行中    "+(path.Length==0?"（未绑定）":path)+Environment.NewLine+"当前文件    "+file.PathName);
+            throw new InvalidOperationException(UiText.Get("磁盘配置已保存。启动时绑定的路径与当前选择不同，改绑将在重启 GS 后生效。")+
+                Environment.NewLine+UiText.Get("运行中    ")+(path.Length==0?UiText.Get("（未绑定）"):path)+Environment.NewLine+UiText.Get("当前文件    ")+file.PathName);
         }
         static bool IsExtension(ConfigFile file)
         {
@@ -209,7 +209,7 @@ namespace TitanServerStudio
         }
         internal static void Reload(Profile profile,IntPtr hosted,IEnumerable<int> commands,ConfigFile file=null,IEnumerable<ConfigFile> related=null)
         {
-            Dispatch(profile,hosted,commands,Process.GetProcesses,message=>MessageBox.Show(Form.ActiveForm,message,"旧版 GameServer · 核对运行目录",
+            Dispatch(profile,hosted,commands,Process.GetProcesses,message=>MessageBox.Show(Form.ActiveForm,message,UiText.Get("旧版 GameServer · 核对运行目录"),
                 MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes,file,related);
         }
         internal static void Dispatch(Profile profile,IntPtr hosted,IEnumerable<int> commands,Func<Process[]> candidates,Func<string,bool> confirmLegacy,ConfigFile file=null,IEnumerable<ConfigFile> related=null)
@@ -218,12 +218,12 @@ namespace TitanServerStudio
             bool titan=profile.Role=='T';
             if(!(titan || profile.Role=='C' || profile.Role=='N') || ids.Count==0 ||
                 ids.Any(n=>!Names.ContainsKey(n) || (n>=111 && n<=113)!=titan || n==32819 && profile.Role!='C'))
-                throw new InvalidOperationException("当前服务角色没有可用于这项配置的 Reload 命令。");
+                throw new InvalidOperationException(UiText.Get("当前服务角色没有可用于这项配置的 Reload 命令。"));
             var target=Locate(profile,hosted,candidates);CheckMenu(target,ids);
             var files=(related??(file==null?new ConfigFile[0]:new[]{file})).ToArray();
             if(files.Any(IsExtension) && (target.Mode!=Channel.Probe ||
                 Send(target.Window,RegisterWindowMessage("TitanServerStudio.GameServer.Binding.v1"),0,-1,750)==0))
-                throw new InvalidOperationException("此 GS 版本没有扩展商店与掉落袋读取器。扩展文件已保存，请使用配套新版 GS 载入。");
+                throw new InvalidOperationException(UiText.Get("此 GS 版本没有扩展商店与掉落袋读取器。扩展文件已保存，请使用配套新版 GS 载入。"));
             bool noBindingProbe=false;
             var boundPaths=new List<string>();
             foreach(var resource in files){
@@ -232,23 +232,23 @@ namespace TitanServerStudio
                 if(hosted==IntPtr.Zero&&target.Mode==Channel.Probe&&!VerifyBinding(profile,target,resource,slot,child))noBindingProbe=true;
             }
             if(target.Mode==Channel.LegacyMenu || noBindingProbe){
-                string message=string.Join(Environment.NewLine,new[]{"请根据启动器设置核对 GS 的工作目录，并确认已完成启动。",
-                    "",target.Title,"PID "+target.Pid+"    "+target.Image,"预期工作目录    "+profile.Instance,
-                    boundPaths.Count==0?"":"请核对 GS 启动时 SCF_Connect.ini 的文件映射："+Environment.NewLine+string.Join(Environment.NewLine,boundPaths.Distinct()),
-                    "命令    "+string.Join("、",ids.Select(Name)),"","确认工作目录一致，并向这个 GS 发送 Reload？"});
-                if(!confirmLegacy(message))throw new OperationCanceledException("已取消发送 Reload。");
+                string message=string.Join(Environment.NewLine,new[]{UiText.Get("请根据启动器设置核对 GS 的工作目录，并确认已完成启动。"),
+                    "",target.Title,"PID "+target.Pid+"    "+target.Image,UiText.Get("预期工作目录    ")+profile.Instance,
+                    boundPaths.Count==0?"":UiText.Get("请核对 GS 启动时 SCF_Connect.ini 的文件映射：")+Environment.NewLine+string.Join(Environment.NewLine,boundPaths.Distinct()),
+                    UiText.Get("命令    ")+string.Join(UiText.Get("、"),ids.Select(Name)),"",UiText.Get("确认工作目录一致，并向这个 GS 发送 Reload？")});
+                if(!confirmLegacy(message))throw new OperationCanceledException(UiText.Get("已取消发送 Reload。"));
             }
             foreach(var id in ids){
                 using(var proc=Process.GetProcessById(target.Pid)){
                     if(proc.StartTime.ToUniversalTime()!=target.Started)
-                        throw new IOException("服务进程或窗口已更换。请重新选择当前实例。");
+                        throw new IOException(UiText.Get("服务进程或窗口已更换。请重新选择当前实例。"));
                     var now=Match(profile,target.Window,proc,hosted!=IntPtr.Zero);
-                    if(now==null || now.Mode!=target.Mode)throw new IOException("目标窗口或运行状态已变更。");
+                    if(now==null || now.Mode!=target.Mode)throw new IOException(UiText.Get("目标窗口或运行状态已变更。"));
                     CheckMenu(now,new[]{id});
                 }
                 if(target.Mode!=Channel.Probe)Send(target.Window,WM_COMMAND,id,0,60000);
                 else if(Send(target.Window,RegisterWindowMessage("TitanServerStudio.GameServer.Reload.v1"),id,0,60000)!=1)
-                    throw new InvalidOperationException("GS 未接受 "+Name(id)+"，请核对实例、启动状态和服务端日志。");
+                    throw new InvalidOperationException(UiText.Get("GS 未接受 ")+Name(id)+UiText.Get("，请核对实例、启动状态和服务端日志。"));
             }
         }
     }

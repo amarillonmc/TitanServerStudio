@@ -82,7 +82,7 @@ namespace TitanServerStudio
             }
             catch (InvalidDataException ex)
             {
-                MessageBox.Show(owner,ex.Message,"地图坐标",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show(owner,ex.Message,UiText.Get("地图坐标"),MessageBoxButtons.OK,MessageBoxIcon.Information);
                 return false;
             }
         }
@@ -109,7 +109,7 @@ namespace TitanServerStudio
         }
         internal static Bitmap RenderTerrain(byte[] bytes)
         {
-            if (bytes.Length < 3 + 256*256) throw new InvalidDataException("地形属性文件不足 65,539 字节。");
+            if (bytes.Length < 3 + 256*256) throw new InvalidDataException(UiText.Get("地形属性文件不足 65,539 字节。"));
             var pixels = new int[256*256];
             int normal = Color.FromArgb(91,116,106).ToArgb(), safe = Color.FromArgb(94,161,158).ToArgb();
             int wall = Color.FromArgb(44,52,59).ToArgb(), locked = Color.FromArgb(62,72,78).ToArgb();
@@ -249,7 +249,7 @@ namespace TitanServerStudio
         {
             this.profile = profile; this.layout = layout;
             ini = Settings.ReadIni(Path.Combine(profile.Root,@"SCFData\SCF_Common.ini"),profile.Settings.CodePage);
-            Font = new Font("Microsoft YaHei UI",9); Text = "地图坐标 · "+title;
+            Font = new Font("Microsoft YaHei UI",9); Text = UiText.Get("地图坐标 · ")+title;
             ClientSize = new Size(745,660); MinimumSize = new Size(620,450);
             StartPosition = FormStartPosition.CenterParent; ShowInTaskbar = false;
             var frame = new TableLayoutPanel {Dock=DockStyle.Fill,Padding=new Padding(8),ColumnCount=1,RowCount=5};
@@ -258,7 +258,7 @@ namespace TitanServerStudio
                 frame.RowStyles.Add(height==0 ? new RowStyle(SizeType.Percent,100) : new RowStyle(SizeType.Absolute,height));
             Controls.Add(frame);
             var top = Bar(); frame.Controls.Add(top,0,0);
-            top.Controls.Add(Label("地图")); top.Controls.Add(map); top.Controls.Add(Label("地形状态")); top.Controls.Add(variant);
+            top.Controls.Add(Label(UiText.Get("地图"))); top.Controls.Add(map); top.Controls.Add(Label(UiText.Get("地形状态"))); top.Controls.Add(variant);
             for (int i=0; i<MapPicker.MapCount; i++)
                 map.Items.Add(i+"   "+Path.GetFileNameWithoutExtension(MapPicker.ResolveTerrain(profile,ini,i,null)));
             int mapNumber = layout.Map < 0 ? layout.FixedMap : Number(row,layout.Map,MapPicker.MapCount-1);
@@ -273,18 +273,18 @@ namespace TitanServerStudio
             }
             if (layout.Area)
             {
-                var corner = new ComboBox {DropDownStyle=ComboBoxStyle.DropDownList,Width=115};
-                corner.Items.AddRange(new object[]{"点击设置起点","点击设置终点"}); corner.SelectedIndex=0;
+                var corner = new ComboBox {DropDownStyle=ComboBoxStyle.DropDownList,Width=UiText.English?158:115};
+                corner.Items.AddRange(new object[]{UiText.Get("点击设置起点"),UiText.Get("点击设置终点")}); corner.SelectedIndex=0;
                 corner.SelectedIndexChanged+=(s,e)=>surface.SelectSecond = corner.SelectedIndex == 1;
-                axis.Controls.Add(corner); axis.Controls.Add(Label("拖动可框选两角"));
-            } else axis.Controls.Add(Label("点击地形设置坐标"));
+                axis.Controls.Add(corner); axis.Controls.Add(Label(UiText.Get("拖动可框选两角")));
+            } else axis.Controls.Add(Label(UiText.Get("点击地形设置坐标")));
             frame.Controls.Add(surface,0,2); frame.Controls.Add(status,0,3);
             var buttons = Bar(); buttons.FlowDirection = FlowDirection.RightToLeft;
-            var cancel = new Button {Text="取消",AutoSize=true,DialogResult=DialogResult.Cancel};
-            var apply = new Button {Text="应用到草稿",AutoSize=true,DialogResult=DialogResult.OK};
+            var cancel = new Button {Text=UiText.Get("取消"),AutoSize=true,DialogResult=DialogResult.Cancel};
+            var apply = new Button {Text=UiText.Get("应用到草稿"),AutoSize=true,DialogResult=DialogResult.OK};
             CancelButton = cancel; AcceptButton = apply;
             buttons.Controls.Add(cancel); buttons.Controls.Add(apply);
-            buttons.Controls.Add(Label("蓝绿 · 安全区    深灰 · 地形阻挡    网格 · 32 格"));
+            buttons.Controls.Add(Label(UiText.Get("蓝绿 · 安全区    深灰 · 地形阻挡    网格 · 32 格")));
             frame.Controls.Add(buttons,0,4);
             map.SelectedIndexChanged+=(s,e)=>Variants(); variant.SelectedIndexChanged+=(s,e)=>{if (!filling) LoadTerrain();};
             surface.Area = layout.Area;
@@ -304,7 +304,7 @@ namespace TitanServerStudio
         {
             int value;
             if (!int.TryParse(row.Fields[i].Value,NumberStyles.Integer,CultureInfo.InvariantCulture,out value) || value < 0 || value > max)
-                throw new InvalidDataException("请先在表中将第 "+(i+1)+" 列设为 0 到 "+max+" 之间的整数。");
+                throw new InvalidDataException(UiText.Get("请先在表中将第 ")+(i+1)+UiText.Get(" 列设为 0 到 ")+max+UiText.Get(" 之间的整数。"));
             return value;
         }
         static FlowLayoutPanel Bar() { return new FlowLayoutPanel {Dock=DockStyle.Fill,WrapContents=false,AutoScroll=true}; }
@@ -321,7 +321,7 @@ namespace TitanServerStudio
             filling = true;
             try
             {
-                variant.Items.Clear(); variant.Items.Add("基础地形");
+                variant.Items.Clear(); variant.Items.Add(UiText.Get("基础地形"));
                 // These key names are one above their actual map numbers in this GS.
                 if (map.SelectedIndex == 34 && profile.Role == 'C') variant.Items.AddRange(new object[]{"Map35_Peace","Map35_Occupied","Map35_War"});
                 if (map.SelectedIndex == 39 && profile.Role == 'N') variant.Items.AddRange(new object[]{"Map40_Close","Map40_Open"});
@@ -335,9 +335,9 @@ namespace TitanServerStudio
             var previous = surface.Terrain; surface.Terrain=null; if (previous != null) previous.Dispose();
             string path = MapPicker.ResolveTerrain(profile,ini,map.SelectedIndex,variant.SelectedIndex <= 0 ? null : (string)variant.SelectedItem);
             try { surface.Terrain=MapPicker.ReadTerrain(path); status.Text=path; }
-            catch (IOException ex) { status.Text="仅显示坐标网格 · "+ex.Message+"  "+path; }
-            catch (InvalidDataException ex) { status.Text="仅显示坐标网格 · "+ex.Message+"  "+path; }
-            catch (UnauthorizedAccessException ex) { status.Text="仅显示坐标网格 · "+ex.Message+"  "+path; }
+            catch (IOException ex) { status.Text=UiText.Get("仅显示坐标网格 · ")+ex.Message+"  "+path; }
+            catch (InvalidDataException ex) { status.Text=UiText.Get("仅显示坐标网格 · ")+ex.Message+"  "+path; }
+            catch (UnauthorizedAccessException ex) { status.Text=UiText.Get("仅显示坐标网格 · ")+ex.Message+"  "+path; }
             surface.Invalidate();
         }
         internal void Apply(Record row)

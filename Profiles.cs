@@ -15,6 +15,7 @@ namespace TitanServerStudio
     internal sealed class Settings
     {
         internal string Filename, ServerRoot, ClientRoot,Normal,Castle,Connect,Link;
+        internal string Language="zh-CN";
         internal int CodePage;
         internal static string BesideAssembly(string name){return Path.Combine(Path.GetDirectoryName(typeof(Settings).Assembly.Location),name);}
         internal static Settings Load(string file)
@@ -24,7 +25,7 @@ namespace TitanServerStudio
             Func<string,string,string> get=(k,d)=>Value(ini,"Workspace",k,d);
             Func<string,string> resolve=s=>string.IsNullOrWhiteSpace(s)?"":Path.GetFullPath(Path.Combine(folder,s));
             int cp;if(!int.TryParse(get("CodePage","936"),out cp))cp=936;
-            return new Settings{Filename=file,ServerRoot=resolve(get("ServerRoot","")),ClientRoot=resolve(get("ClientRoot","")),
+            return new Settings{Filename=file,Language=Value(ini,"Interface","Language","zh-CN"),ServerRoot=resolve(get("ServerRoot","")),ClientRoot=resolve(get("ClientRoot","")),
                 Normal=get("Normal","GameServer"),Castle=get("Castle","GameServerCS"),Connect=get("Connect","TitanCS"),Link=get("Link","TitanLinkServer"),CodePage=cp};
         }
         internal string Instance(char role){return Path.GetFullPath(Path.Combine(ServerRoot,role=='C'?Castle:role=='T'?Connect:role=='L'?Link:Normal));}
@@ -61,17 +62,34 @@ namespace TitanServerStudio
         }
         internal static string Value(IDictionary<string,string> ini,string section,string key,string fallback)
         {string v;return ini.TryGetValue(section+"/"+key,out v)?v:fallback;}
+        internal void SetLanguage(string language)
+        {
+            if(!string.IsNullOrEmpty(Filename)){
+                var batch=new FileBatch();
+                var doc=new TextDocument(new ConfigFile{Kind="ini"},batch.Track(Filename),CodePage);
+                var row=doc.Lines.FirstOrDefault(r=>r.Data&&string.Equals(r.Section,"Interface",StringComparison.OrdinalIgnoreCase)
+                    &&string.Equals(r.Key,"Language",StringComparison.OrdinalIgnoreCase));
+                if(row==null)row=doc.Insert(null,"Interface","Language",1);
+                row.Fields[0].Value=language;batch.Put(Filename,doc.Encode());batch.Commit();
+            }
+            Language=language;
+        }
         internal void Write()
         {
             var b=new FileBatch();b.Track(Filename);
             string text="[Workspace]\r\nServerRoot="+ServerRoot+"\r\nClientRoot="+ClientRoot+"\r\nNormal="+Normal+"\r\nCastle="+Castle+
-                "\r\nConnect="+Connect+"\r\nLink="+Link+"\r\nCodePage="+CodePage+"\r\n";
+                "\r\nConnect="+Connect+"\r\nLink="+Link+"\r\nCodePage="+CodePage+"\r\n\r\n[Interface]\r\nLanguage="+Language+"\r\n";
             b.Put(Filename,new UTF8Encoding(true).GetPreamble().Concat(Encoding.UTF8.GetBytes(text)).ToArray());b.Commit();
         }
     }
     internal sealed class ConfigFile
     {
-        internal string Id,PathName,Group,Title,Kind,Editions,Note,Gate;
+        internal string Id,PathName,Kind,Editions,Gate;
+        string group,title,note;
+        internal string TitlePrefix;
+        internal string Group {get{return UiText.Get(group);}set{group=value;}}
+        internal string Title {get{return TitlePrefix==null?UiText.Get(title):UiText.Get(TitlePrefix)+title;}set{title=value;}}
+        internal string Note {get{return UiText.Get(note);}set{note=value;}}
         internal int Command;
         internal bool Enabled=true;
         public override string ToString(){return Title;}
@@ -126,7 +144,7 @@ namespace TitanServerStudio
                 Add("EventBags",null,"活动掉落袋","新增掉落袋与怪物绑定","special","NC",32790,"");
                 var quest=Settings.ReadIni(Path.Combine(Root,@"SCFData\SCF_CustomQuests.ini"),settings.CodePage);
                 foreach(var v in quest.Where(v=>Regex.IsMatch(v.Key,@"^Path/Quest\d+$",RegexOptions.IgnoreCase)))
-                    Add(v.Key.Substring(5),v.Value,"任务与消息","自定义任务 "+v.Key.Substring(5),"table","NC",32790,"由 SCF_CustomQuests.ini 的 [Path] 引用，启用自定义任务后读取。");
+                    Add(v.Key.Substring(5),v.Value,"任务与消息",v.Key.Substring(5),"table","NC",32790,"由 SCF_CustomQuests.ini 的 [Path] 引用，启用自定义任务后读取。","自定义任务 ");
                 if(!embedded)AddTerrains();
             }
         }
@@ -148,11 +166,11 @@ namespace TitanServerStudio
                 Add(key,path,"地图地形 · 启动读取",key+"  "+Path.GetFileNameWithoutExtension(v.Value),"terrain","NC",0,"地形在 GameMainInit 时载入。");
             }
         }
-        void Add(string id,string path,string group,string name,string kind,string edition,int cmd,string note)
+        void Add(string id,string path,string group,string name,string kind,string edition,int cmd,string note,string titlePrefix=null)
         {
             if(Embedded && cmd==0)return;
             var f=new ConfigFile{Id=id,PathName=string.IsNullOrWhiteSpace(path)?null:Path.GetFullPath(Path.Combine(Instance,path)),
-                Group=group,Title=name,Kind=kind,Editions=edition,Command=cmd,Note=note};
+                Group=group,Title=name,TitlePrefix=titlePrefix,Kind=kind,Editions=edition,Command=cmd,Note=note};
             var gate=GateFor(id);if(gate!=null){
                 string gateFile=gate[0]=="SCF_Connect.ini"?Path.Combine(Instance,gate[0]):Path.Combine(Root,"SCFData",gate[0]);
                 var opts=Settings.ReadIni(gateFile,Settings.CodePage);
@@ -163,7 +181,7 @@ namespace TitanServerStudio
                 if(Regex.IsMatch(id,@"^Quest\d+$")){
                     int count,index;
                     int.TryParse(Settings.Value(opts,"Common","SCFCustomQuestsCount","0"),out count);
-                    f.Gate+=" / 任务数量";f.Enabled&=int.TryParse(id.Substring(5),out index)&&index>=1&&index<=count;
+                    f.Gate+=" / SCFCustomQuestsCount";f.Enabled&=int.TryParse(id.Substring(5),out index)&&index>=1&&index<=count;
                 }
                 f.Enabled=ActiveNow(f);
                 if(Embedded&&!f.Enabled)return;
@@ -221,8 +239,8 @@ namespace TitanServerStudio
             return f.Command;
         }
         internal string FileTiming(ConfigFile f){
-            if(f.Id=="CloseList")return "执行 Close Player 时读取";
-            if(f.Command==0)return f.Id=="LinkConfig"?"按节在服务启动或数据库连接时读取":"服务启动时读取";
+            if(f.Id=="CloseList")return UiText.Get("执行 Close Player 时读取");
+            if(f.Command==0)return f.Id=="LinkConfig"?UiText.Get("按节在服务启动或数据库连接时读取"):UiText.Get("服务启动时读取");
             return Commands.Name(f.Command);
         }
     }

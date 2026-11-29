@@ -1,0 +1,1201 @@
+请为自定义发放礼包选择当前 MAIN 可识别的支付币种。	Select a currency supported by this client for the custom delivery list.
+请先为礼包补齐双端记录。	Create the package record on both sides first.
+本版商城仓库共 45 格。	The cash shop inventory holds 45 items.
+发放的每项商品必须在两端具备有效规格。	Every item in the delivery list needs a valid product option on both sides.
+发放商品须具备有效的服务端商品组、规格号和物品号。	Each item needs a valid server product group, option ID and item ID.
+\s第\s	\sline\s
+\s行的礼包编号、支付方式或发放规格无效。	\shas an invalid package ID, payment method or delivery option.
+分类编号	Category ID
+分类名称	Category name
+类型编码 1	Type code 1
+类型编码 2	Type code 2
+父分类编号	Parent category ID
+显示顺序	Display order
+顶层分类（1/0）	Top-level category (1/0)
+礼包编号	Package ID
+礼包名称	Package name
+展示类型	Display type
+礼包价格	Package price
+商品说明（# 换行）	Product description (# for a line break)
+附加说明	Additional description
+展示编码 9	Display code 9
+货币编码	Currency code
+上架时间	Available from
+下架时间	Available until
+展示编码 13	Display code 13
+商品组数	Product group count
+货币名称	Currency name
+货币说明	Currency description
+展示编码 17	Display code 17
+展示编码 18	Display code 18
+展示编码 19	Display code 19
+商品组 ID 列表	Product group IDs
+展示物品编号	Display item ID
+币种编号	Currency ID
+规格数	Option count
+规格 ID 列表	Option IDs
+展示编码 25	Display code 25
+支付编码	Payment code
+展示编码 27	Display code 27
+商品组 ID	Product group ID
+商品名称	Product name
+规格类型	Option type
+规格值	Option value
+单位	Unit
+售价	Price
+规格 ID	Option ID
+展示编码 8	Display code 8
+展示编码 10	Display code 10
+展示编码 11	Display code 11
+展示编码 12	Display code 12
+物品编号	Item ID
+物品展示类型	Item display type
+规格展示类型	Option display type
+规格展示编码	Option display code
+横幅编号	Banner ID
+标题	Title
+图片地址	Image URL
+显示顺序 / 参数 4	Display order / parameter 4
+显示参数 5	Display parameter 5
+开始日期	Start date
+结束日期	End date
+点击打开的地址	Link URL
+服务端分类名	Server category name
+排序	Order
+主要商品组 ID	Primary product group ID
+套装价格	Bundle price
+规格 1	Option 1
+规格 2	Option 2
+规格 3	Option 3
+规格 4	Option 4
+有效时间（秒）	Duration (seconds)
+比率	Rate
+数量	Quantity
+Days（服务端）	Days (server)
+服务端商品名	Server product name
+\s中有重复编号\s	\scontains duplicate ID\s
+本版 GS 的每个礼包最多支持四个购买规格。	This GS supports up to four purchase options per package.
+服务端支持 Quantity、Duration 或 Rate，规格值须为整数。	The server supports Quantity, Duration and Rate. The option value must be an integer.
+无可用编号。	No IDs are available.
+此 GS 的一个礼包支持至多 4 个购买规格。	A package can have up to four purchase options on this GS.
+服务端支持 Quantity、Rate、Duration 三种规格。	The server supports the Quantity, Rate and Duration option types.
+分类\s	Category\s
+\s指向缺失的父分类\s	\srefers to missing parent category\s
+客户端礼包\s	Client package\s
+\s缺少分类\s	\srefers to missing category\s
+\s缺少商品组\s	\srefers to missing product group\s
+服务端礼包\s	Server package\s
+\s缺少主商品组\s	\shas no primary product group\s
+\s缺少匹配的商品组/规格/物品\s	\shas no matching product group, option and item\s
+\s须为 0–	\smust be an integer from 0 to\s
+\s的整数。	\sinclusive.
+\s的编号重复：	\shas a duplicate ID:\s
+\s含不能写入的分隔符或换行。	\scontains a delimiter or line break that cannot be saved.
+商品/规格编号	Product / option ID
+服务端名称最多 49 字节，并且不能包含双引号。	Server names must fit in 49 bytes and cannot contain double quotes.
+\s超过当前 GS 容量。	\sexceeds this GS's capacity.
+。请先调整引用。	. Update the references first.
+礼包\s	Package\s
+\s的发放清单或支付币种与双端有效商品不匹配。	\shas a delivery list or currency that does not match the products on both sides.
+此商城版本已存在，请选择未使用的版本号：	This shop version already exists. Choose an unused version:\s
+目标中已有同名横幅资源，请核对横幅版本和图片名称：	A banner asset with this name already exists. Check the version and image name:\s
+无法无损读取文本编码：	Unable to decode this file without data loss:\s
+{0} 第 {1} 行应有 {2} 列，实际有 {3} 列。	{0}, line {1}: expected {2} columns, found {3}.
+\s包含本版商城读取器不支持的分节。	\scontains a section this cash shop reader does not support.
+\s缺少 1 / end 数据段。	\sis missing a section that starts with 1 and ends with end.
+启用道具商城	Enable cash shop
+脚本版本 · 第一段	Script version · first part
+脚本版本 · 第二段	Script version · second part
+脚本版本 · 第三段	Script version · third part
+横幅版本 · 第一段	Banner version · first part
+横幅版本 · 第二段	Banner version · second part
+横幅版本 · 第三段	Banner version · third part
+合成失败奖励哥布林点	Goblin Points for failed mixes
+失败奖励除数	Failed mix reward divisor
+合成成功奖励哥布林点	Goblin Points for successful mixes
+成功奖励除数	Successful mix reward divisor
+找不到 WzShop 配置。	WzShop configuration was not found.
+选择包含 Data 文件夹的 MU 客户端根目录	Choose the MU client directory containing the Data folder
+所选目录中没有客户端 Data 文件夹。	The selected directory does not contain a client Data folder.
+分类	Categories
+礼包	Packages
+商品规格	Product options
+商城横幅	Shop banners
+商城	Shop
+道具商城	Cash shop
+商城设置和版本…	Shop settings and versions…
+保存到两端	Save both sides
+保存到两端并重载	Save both sides and reload
+核对当前文件…	View current files…
+查找	Find
+礼包分类	Package category
+新增…	Add…
+编辑…	Edit…
+复制…	Duplicate…
+移除	Remove
+补齐另一端	Create missing record
+编号	ID
+名称	Name
+关联 / 规格	Links / options
+价格	Price
+来源	Source
+关联条目	Related entries
+规格 / 排序	Option / order
+商城有待保存的修改。关闭前保存到两端？	Save pending cash shop changes to both sides before closing?
+全部分类	All categories
+顶层分类	Top-level category
+父分类\s	Parent category\s
+\s\s\s\s排序\s	\s\s\s\sOrder\s
+\s\s\s\s商品组\s	\s\s\s\sProduct group\s
+\s\s\s\s物品\s	\s\s\s\sItem\s
+仅服务端	Server only
+仅客户端	Client only
+双端	Both
+道具商城  ·\s\s	Cash shop  ·\s\s
+\s条	\sentries
+\s\s\s\s有待保存的修改	\s\s\s\sUnsaved changes
+实际发放\s	Delivery:\s
+\s件 · 新版 GS	\sitems · updated GS
+沿用原 GS 发放规则。可在“礼包发放清单”设置具体商品。	Uses the original GS delivery rules. Open the package delivery list to choose specific products.
+售价\s	Price\s
+\s\s\s\s\s物品 #	\s\s\s\s\sItem #
+服务端发放    时长\s	Server delivery    Duration\s
+\s秒    比率\s	\ss    Rate\s
+\s\s\s\s数量\s	\s\s\s\sQuantity\s
+仅服务端分类	Server-only category
+顶层商城分类	Top-level shop category
+父分类    #	Parent category    #
+本地横幅图片无法预览。	Cannot preview the local banner image.
+从当前商城草稿移除\s	Remove this entry from the draft:\s
+已保存到指定的客户端、服务端目录。	Saved to the selected client and server directories.
+\s已请求本 GS 重载。	\sThis GS received a reload request.
+商城开启 · 新版 GS 重载商城及礼包发放清单。客户端部署文件并重新进入角色读取版本。	Shop enabled. The updated GS reloads the catalog and package delivery lists. Deploy the client files, then re-enter the character to receive the version.
+商城关闭 · GS 重载读取设置，跳过商城数据表。	Shop disabled. The GS reloads settings and skips the shop data tables.
+商城设置和版本	Shop settings and versions
+版本号用于客户端文件夹。请将生成的文件部署到玩家客户端，重新进入角色时接收版本号。	Version numbers determine the client directories. Deploy the generated files to the players' client and re-enter the character to receive the version.
+应用	Apply
+商城使用的文件	Cash shop files
+联动双端名称	Keep client and server names in sync
+选择物品…	Choose item…
+选择分类…	Choose category…
+选择商品规格…	Choose product options…
+礼包发放清单…	Package delivery list…
+币种…	Currency…
+选择父分类…	Choose parent category…
+规格类型…	Option type…
+导入横幅 JPG…	Import banner JPG…
+取消	Cancel
+应用到草稿	Apply to draft
+字段	Field
+值	Value
+商城字段	Shop fields
+客户端展示与关联	Client display and links
+服务端售价与发放	Server pricing and delivery
+选择分类	Choose category
+选择横幅图片	Choose banner image
+JPEG 图片 (*.jpg;*.jpeg)|*.jpg;*.jpeg	JPEG images (*.jpg;*.jpeg)|*.jpg;*.jpeg
+请选择 JPEG 横幅图片。	Choose a JPEG banner image.
+图片尺寸无效。	Invalid image dimensions.
+横幅文件名不能包含 @ 或 #。	Banner filenames cannot contain @ or #.
+请先补齐客户端记录。	Create the missing client record first.
+数量  Quantity	Quantity
+时长（秒） Duration	Duration (seconds)
+比率  Rate	Rate
+选择规格类型	Choose option type
+选择客户端已有的支付方式	Choose a payment method supported by the client
+\s\s\s售价\s	\s\s\sPrice\s
+选择同一商品组的购买规格（最多 4 项）	Choose purchase options from one product group (up to 4)
+同一礼包的购买规格须属于同一商品组和物品，最多四种。	Purchase options must use the same product group and item. A package supports up to four options.
+礼包实际发放清单	Package delivery list
+查找商品组	Find product group
+每行占一个仓库格，可重复加入同一规格	Each row takes one inventory slot. You can add the same option more than once.
+\s\s\s缺少规格	\s\s\sMissing option
+加入组合 →	Add to list →
+上移	Move up
+下移	Move down
+当前沿用原 GS 规则	Using the original GS rules
+当前使用自定义清单	Using a custom delivery list
+沿用原规则	Use original rules
+应用购买及赠送清单	Apply to purchases and gifts
+应用空发放清单会暂停此礼包的购买和赠送，确定？	An empty delivery list pauses purchases and gifts for this package. Continue?
+空礼包	Empty package
+SCF_Connect.ini 缺少 Data01 物品路径。	SCF_Connect.ini has no Data01 item path.
+从服务端物品表选择	Choose from the server item table
+名称或编号	Name or ID
+Ctrl / Shift 可多选	Ctrl / Shift for multiple selections
+选取	Select
+启动或重连时生效	On startup or reconnect
+目标服务未在超时时间内回应。请检查服务端日志再决定是否重试。	The service did not respond in time. Check its log before retrying.
+当前 GS 正在关闭或实例已变更。	This GS is closing or the instance has changed.
+未找到与当前实例匹配且可响应的服务窗口。请检查目录、角色、启动状态和运行权限。	No responsive service window matches this instance. Check the directory, role, startup status and process permissions.
+多个运行窗口指向同一实例目录，无法确定目标。	Multiple running windows use this instance directory. The target is ambiguous.
+目标窗口缺少可用的原生命令：	The target window does not have the required native command:\s
+服务返回的启动路径无效。	The service reported an invalid startup path.
+磁盘配置已保存。启动时绑定的路径与当前选择不同，改绑将在重启 GS 后生效。	Changes were saved. The running GS uses a different path. Restart it to apply the new binding.
+运行中\s\s\s\s	Running path\s\s\s\s
+（未绑定）	\s(unbound)
+当前文件\s\s\s\s	Selected file\s\s\s\s
+旧版 GameServer · 核对运行目录	Legacy GameServer · verify working directory
+当前服务角色没有可用于这项配置的 Reload 命令。	No reload command is available for this setting on this service role.
+此 GS 版本没有扩展商店与掉落袋读取器。扩展文件已保存，请使用配套新版 GS 载入。	This GS lacks the extended shop and drop bag readers. The files have been saved. Use the updated GS to load them.
+请根据启动器设置核对 GS 的工作目录，并确认已完成启动。	Check the GS working directory against its launcher settings and confirm that startup has completed.
+预期工作目录\s\s\s\s	Expected working directory\s\s\s\s
+请核对 GS 启动时 SCF_Connect.ini 的文件映射：	Verify the SCF_Connect.ini mappings used when this GS started:\s
+命令\s\s\s\s	Command\s\s\s\s
+确认工作目录一致，并向这个 GS 发送 Reload？	Does the working directory match? Send Reload to this GS?
+已取消发送 Reload。	Reload canceled.
+服务进程或窗口已更换。请重新选择当前实例。	The service process or window has changed. Reselect the instance.
+目标窗口或运行状态已变更。	The target window or service state has changed.
+GS 未接受\s	The GS did not accept\s
+，请核对实例、启动状态和服务端日志。	. Check the instance, startup status and server log.
+请输入有效的节名和键名。	Enter a valid section and key name.
+该节已有同名键。	This section already contains a key with that name.
+分段脚本使用非负整数作为分段号。	Script section numbers must be nonnegative integers.
+单个字段不能包含换行或空字符。	A field cannot contain a line break or a null character.
+脚本字段内不能包含双引号。	Script fields cannot contain double quotes.
+另一个窗口正在保存，请稍后重试。	Another window is saving. Try again shortly.
+回滚前发现文件已被修改，请核对：	File changed before rollback. Check:\s
+，备份：	. Backup:\s
+新建文件已被其他程序改动：	Another program changed the new file:\s
+文件已在外部更改，请重新打开：	The file changed outside the editor. Reopen it:\s
+保存过程中原件发生变化：	The original file changed during save:\s
+当前服务实例没有绑定 Data01 物品表。	This service instance has no Data01 item table binding.
+当前服务实例的物品表没有可选物品。	No selectable items were found in this instance's item table.
+选择物品	Choose item
+查找物品名称或组/编号	Find item by name or group/ID
+选择	Select
+地图坐标	Map coordinates
+地形属性文件不足 65,539 字节。	Terrain attribute data must contain at least 65,539 bytes.
+地图坐标 ·\s	Map coordinates ·\s
+地图	Map
+地形状态	Terrain state
+点击设置起点	Click to set the start
+点击设置终点	Click to set the end
+拖动可框选两角	Drag to select both corners
+点击地形设置坐标	Click the terrain to set coordinates
+蓝绿 · 安全区    深灰 · 地形阻挡    网格 · 32 格	Teal: safe zone    Dark gray: blocked    Grid: 32 tiles
+请先在表中将第\s	First set column\s
+\s列设为 0 到\s	\sto an integer from 0 to\s
+\s之间的整数。	\sinclusive.
+基础地形	Base terrain
+仅显示坐标网格 ·\s	Coordinate grid only ·\s
+NPC 商店	NPC shops
+商店注册与 NPC 位置	Shop registration and NPC locations
+活动掉落袋	Event drop bags
+新增掉落袋与怪物绑定	Register drop bags and monster bindings
+任务与消息	Quests and messages
+自定义任务\s	Custom quest\s
+由 SCF_CustomQuests.ini 的 [Path] 引用，启用自定义任务后读取。	Referenced by [Path] in SCF_CustomQuests.ini. Loaded when custom quests are enabled.
+地图地形 · 启动读取	Map terrain · startup
+地形在 GameMainInit 时载入。	GameMainInit loads the terrain at startup.
+\s/ 任务数量	\s/ quest count
+执行 Close Player 时读取	When Close Player runs
+按节在服务启动或数据库连接时读取	At service startup or database connection, depending on section
+服务启动时读取	At service startup
+GameServer · 可视化配置	GameServer · configuration editor
+实例没有绑定该文件。	No file is bound to this instance.
+导入资源…	Import resource…
+导出副本…	Export copy…
+方向 ×10°	Direction ×10°
+左键写入值	Left-click value
+新建空图	New empty map
+用空图替换当前草稿？	Replace the current draft with an empty map?
+命中区域	Hit area
+此格式要求\s	This format requires\s
+\s字节，所选文件为\s	\sbytes. The file contains\s
+\s字节。	\sbytes.
+认证表记录首字节超出本版读取器的范围。	The authentication table's first record byte is outside the range supported by this reader.
+SimpleModulus 密钥的文件头或长度不匹配。	The SimpleModulus key header or length does not match.
+请为导出副本选择另一个位置。	Choose a different destination for the exported copy.
+文件尚未建立。	File does not exist yet.\s
+\s字节    SHA-256\s\s	\sbytes    SHA-256\s\s
+\r\n通过结构校验	\r\nStructure verified
+文件长度不匹配，请导入完整的命中图。	Incorrect file length. Import the full hit map.
+方向\s	Direction\s
+°    21 × 21 格    左键绘制，右键清除。	°    21 × 21 tiles    Left-click to paint, right-click to clear.
+缺少完整的 256 × 256 地形数据。	The full 256 × 256 terrain grid is missing.
+256 × 256 格    深灰为阻挡，青色为安全区。地形在实例启动时读取。	256 × 256 tiles    Dark gray: blocked    Teal: safe zone. The instance reads terrain at startup.
+请先导入资源，再保存到实例绑定的位置。	Import a resource before saving to the bound file.
+此掉落袋仅在城战 GS 读取。	Only the siege GS reads this drop bag.
+槽位	Slot
+文件	File
+格式 / 触发	Format / trigger
+商品 / NPC	Stock / NPC
+新增掉落袋…	New drop bag…
+新增商店…	New shop…
+基础掉落表	Basic drop table
+扩展掉落袋	Extended drop bag
+Moss 随机商店	Moss random shop
+商人\s	Merchant\s
+击杀怪物\s	Monster kill\s
+\s· 地图\s	\s· map\s
+打开配置	Open configuration
+缺少时新增 NPC 出生点	Add NPC spawn if missing
+新增	Add
+编辑	Edit
+掉落袋	Drop bag
+商店	Shop
+文件名	Filename
+击杀怪物	Monster to kill
+地图（-1 全部）	Map (-1 for all)
+触发 / 万次	Chance per 10,000
+商人	Merchant
+掉落物品	Drop items
+活动与几率	Event and chances
+地图条件	Map conditions
+候选组\s	Candidate group\s
+商品	Stock
+NPC 出生位置	NPC spawn location
+关闭	Close
+保存并立即 Reload	Save and reload now
+Reload 已保存配置	Reload saved configuration
+请先保存当前修改。	Save the current changes first.
+保存	Save
+另存并改绑当前槽…	Save as and rebind slot…
+新配置将与注册信息一起保存。	The new configuration and registration will be saved together.
+原文件有\s	The original file contains\s
+\s行非标准结构，将保留原字节。	\snonstandard rows. Their original bytes will be preserved.
+放弃此窗口里的更改？	Discard changes in this window?
+NPC 名称	NPC name
+物品名称	Item name
+说明	Description
+选物品并添加…	Choose item and add…
+新增行	Add row
+替换物品…	Replace item…
+使用选中位置	Use selected location
+另存并改绑（重启生效）	Save as and rebind (restart required)
+新文件名	New filename
+使用此文件名	Use this filename
+保存时创建\s	Saving will create\s
+\s并更新启动路径，重启后生效。	\sand update the startup path. Restart to apply.
+槽位路径在 GS 启动时读取，请保存后重启。	GS reads slot paths at startup. Save and restart this instance.
+出生点更改需要怪物位置重载。请先保存，再使用 Monster Position Reload。	Spawn changes need a monster position reload. Save first, then run Monster Position Reload.
+配置已保存。Reload 执行失败：	Configuration saved. Reload failed:\s
+配置未保存	Configuration not saved
+商品栏 8 × 15	Shop grid 8 × 15
+当前配置	Current configuration
+地图\s	Map\s
+\s· 点击定位选中行	\s· Click to position the selected row
+组	Group
+组内号	Index in group
+等级	Level
+耐久	Durability
+技能	Skill
+幸运	Luck
+追加	Additional option
+卓越位掩码	Excellent option mask
+选项1	Option 1
+选项2	Option 2
+选项3	Option 3
+地图或规则索引	Map or rule index
+掉落标记	Drop flag
+最低等级	Minimum level
+最高等级 / 怪物类	Maximum level / monster class
+事件名	Event name
+金币	Zen
+事件物品组	Event item group
+物品号	Item number
+事件掉率	Event drop rate
+物品率	Item rate
+卓越率	Excellent rate
+最高等级	Maximum level
+最大追加	Maximum additional option
+最多卓越	Maximum excellent options
+NPC 类	NPC class
+活动范围	Roaming range
+方向	Direction
+事件名须为 1–49 字节，不能含双引号或换行。	Event names must be 1–49 bytes and cannot contain double quotes or line breaks.
+\s需要整数。	\smust be an integer.
+配置值含无效字符。	The setting contains invalid characters.
+实例缺少对应的 [Data] 路径。	No matching [Data] path for this instance.
+请输入单个 Windows .txt 文件名（最多 255 个字符），不能包含目录、控制字符或保留符号。	Enter a single Windows .txt filename (up to 255 characters), without a directory, control characters or reserved symbols.
+不能用 Windows 保留设备名作为文件名：	A Windows device name cannot be used as a filename:\s
+原版 GS 的启动路径缓冲最多 255 字节，本路径在 Windows ANSI 代码页\s	The original GS supports paths up to 255 bytes. This path uses Windows ANSI code page\s
+\s下占\s	\sand occupies\s
+原版 GS 使用 Windows ANSI 代码页\s	The original GS reads startup paths using Windows ANSI code page\s
+\s读取启动路径，无法无损表示文件名「	, which cannot represent the filename “
+」。扩展槽支持 Unicode 文件名。	”. Extended slots support Unicode filenames.
+找不到配置文件。	Configuration file not found.
+槽位超出此版 GS 的范围。	Slot outside this GS's range.
+该槽位已使用。	This slot is already in use.
+新文件已存在：	The new file already exists:\s
+\s范围为\s	\smust be in the range\s
+物品表中找不到\s	Item not found in the item table:\s
+最低等级超过最高等级。	Minimum level exceeds maximum level.
+地图规则的最低怪物等级超过最高怪物等级。	The map rule's minimum monster level exceeds the maximum.
+物品表中找不到所选事件物品。	Selected event item not found in the item table.
+掉落表容量为 150 件，扩展袋至少需要一件可掉落物品。	Drop tables hold up to 150 items. An extended bag needs at least one droppable item.
+Moss 的五组各需 1–120 件商品。	Each of the five Moss groups needs 1–120 items.
+未找到商品\s	Stock item not found:\s
+\s无法放入该商店的 8×15 格商品栏。	\sdoes not fit in this shop's 8×15 grid.
+改绑既有槽文件路径须重启 GS。	Restart the GS to rebind an existing slot.
+请选择已定义的怪物。	Choose a defined monster.
+触发率	Trigger chance
+请选择本版定义的可交互 NPC 类。	Choose an interactive NPC class defined by this GS.
+此商人位置已绑定\s	This merchant location is already bound to\s
+刷怪表未配置该位置，请选择现有位置或勾选添加出生点。	No spawn is configured at this position. Choose an existing position or enable adding a spawn.
+出生点字段需要整数。	Spawn fields must contain integers.
+目标文件已存在：	The destination already exists:\s
+服务端配置	Server configuration
+确定	OK
+GameServer   /   即时配置	GameServer   /   Live configuration
+服务实例	Service instance
+普通 GameServer	Normal GameServer
+城战 GameServer	Siege GameServer
+配置目录…	Directories…
+刷新目录	Refresh catalog
+查找配置名称、编号或文件	Find configuration by name, ID or file
+打开可视化编辑器…	Open visual editor…
+数据目录（实例目录可填相对服务端根目录的路径）	Data directories (instance paths can be relative to the server root)
+服务端根目录	Server root
+客户端根目录	Client root
+普通 GS 目录	Normal GS directory
+城战 GS 目录	Siege GS directory
+TitanCS 目录	TitanCS directory
+Link 目录	Link directory
+旧文本代码页	Legacy code page
+服务端根目录不存在。	The server root directory does not exist.
+基础与角色	General and characters
+连接服务	Connect service
+选择配置	Select a configuration
+尚未绑定	Unbound
+当前开关关闭 ·\s	Disabled ·\s
+按当前版本编辑商城分类、礼包、商品和客户端展示，保存时生成配套客户端脚本。	Edit categories, packages, products and client presentation for this version. Saving generates the corresponding client scripts.
+按物品选择掉落内容，编辑掉落条件、奖励或新增绑定。	Choose drop items, edit conditions and rewards, or create bindings.
+按物品挑选商店商品，管理商店文件和 NPC 位置。	Choose stock, manage shop files and set NPC locations.
+读取条件\s	Load condition:\s
+（开启）	\s(enabled)
+（关闭）	\s(disabled)
+该实例尚未部署或目录不存在，请在「配置目录」指定实例。	The instance directory does not exist. Select its location under Directories.
+\s· GS 内置	\s· GS hosted
+请在「配置目录」中选择服务端根目录和客户端根目录。	Select the server and client roots under Directories.
+有待保存的修改\s\s\s\s	Unsaved changes\s\s\s\s
+（关闭，仍可编辑和保存）	\s(disabled; editing and saving are available)
+怪物重载会重新生成怪物和 NPC，并重新初始化相关活动。	A monster reload respawns monsters and NPCs and reinitializes associated events.
+攻城重载会重置攻城状态，读取并清除一次性日期和阶段设置。	A siege reload resets siege state, reads the one-time dates and stages, then clears them.
+重载会重建跨服路由，当前 ServerCode 必须在映射表中。	Reloading rebuilds cross-server routes. The map table must contain the current ServerCode.
+商店重载会重新读取本实例的货架与积分商店。	A shop reload rereads this instance's stock and point shops.
+重建连接服列表，在线状态随后由各子服重新上报。	Rebuilds the connect server list. Subservers report their online status again afterwards.
+重读活动调度，并重置相关活动状态和当日计数。	Reloads event scheduling and resets related event state and daily counters.
+综合重载会一并读取此 GS 的其他 Option 配置。	An Option reload also reads the GS's other Option settings.
+保存当前配置的修改？	Save changes to the current configuration?
+切换配置	Switch configuration
+当前修改包含启动项或尚未启用的子表，可以先保存。	These changes include a startup field or disabled child table. Save them first.
+已保存\s\s\s\s	Saved\s\s\s\s
+\s\s\s\s非热读字段按所示生效时机读取。	\s\s\s\sFields without live reload apply at the times shown.
+已保存，服务窗口已处理\s\s\s\s	Saved and processed by the service\s\s\s\s
+当前有待保存内容，请先保存。	Save the pending changes first.
+此子表的功能开关尚未启用。	The feature for this child table is disabled.
+服务窗口已处理\s\s\s\s	Processed by the service\s\s\s\s
+\s已另存，新绑定在 GS 重启后生效。	\swas saved as a new file. Restart the GS to use its new binding.
+该实例尚未部署或目录不存在。	The instance directory does not exist.
+已保存，等待 Reload\s\s\s\s	Saved, awaiting reload\s\s\s\s
+\s\s\s\s原有槽的新绑定在 GS 重启后生效。	\s\s\s\sRestart the GS to apply existing slot bindings.
+消息组	Message group
+消息号	Message ID
+消息文本	Message text
+组号	Group ID
+子服号	Subserver ID
+地址	Address
+端口	Port
+可见性	Visibility
+认证索引	Authentication index
+会员账号	Member account
+账号	Account
+启动配置中未绑定此文件。	No file was bound to this slot at startup.
+分段	Section
+\s列	\scolumns
+复制行	Duplicate row
+删除行	Delete row
+从字段清单添加…	Add from field catalog…
+在地图上选择…	Choose on map…
+默认	Default
+配置键	Key
+生效方式	Takes effect
+字段\s	Field\s
+0 关闭，1 开启	0 = off, 1 = on
+本版无已确认读取点	No confirmed reader in this build
+适用于其他服务实例	Applies to another service instance
+数据库连接或重连时	On database connection or reconnection
+启动 · 初始化 UDP 通信	Startup · UDP initialization
+本版未调用读取器	Reader not called in this build
+实例启动 / 重新注册	Instance startup / re-registration
+服务启动时	At service startup
+\s条记录	\srecords
+文件中已列出清单里的所有适用字段。	This file contains all applicable fields in the catalog.
+配置字段	Configuration fields
+添加本版读取的配置字段	Add a field supported by this build
+配置节	Section
+默认值	Default value
+读取位置	Read location
+加入草稿	Add to draft
+新增配置项	New setting
+新增记录	New record
+节名	Section name
+分段（无分段留空）	Section (leave empty if unsectioned)
+字段个数	Field count
+该字段不能在 GS 中即时重载。	This GS cannot live-reload this field.
+字段数有效范围为 1–255。	Field count must be between 1 and 255.
+从当前草稿移除选中记录？	Remove the selected record from the draft?
+移除记录	Remove record
+当前单元格无法提交。	The current cell could not be committed.
+\s需要 32 位整数。	\smust be a 32-bit integer.
+\s需要有效的小数或整数。	\smust be a valid integer or decimal number.
+数值字段需要有效数字：	A numeric field needs a valid number:\s
+服务器列表需要 5 列。	A server list record requires five columns.
+可见性应为 SHOW 或 HIDE。	Visibility must be SHOW or HIDE.
+此分段的记录需要\s	A record in this section requires\s
+\s个字段。	\sfields.
+地图服读取器略过首字符，随后读取最多 15 个地址字符，例如 S127.0.0.1。	The map server reader skips the first character and reads up to 15 address characters, for example S127.0.0.1.
+消息由组号、编号、正文三列组成。	A message requires three columns: group ID, message ID and text.
+无效认证索引。	Invalid authentication index.
+客户端版本格式应为 1.04.04。	Use the client version format 1.04.04.
+客户端版本需要三段数字。	The client version needs three numeric components.
+第\s	Column\s
+\s列需要\s	\smust contain\s
+服务器规则	Server rules
+GameServerInfo 实际由多个读取器分段读取。攻城服专门入口还会读预设日期等字段（GameServer.cpp:693）。配置值生效时点依所属系统。	Several readers process GameServerInfo. The siege reader also reads preset dates (GameServer.cpp:693). Each setting takes effect when its system reads it.
+物品定义	Item definitions
+技能定义	Skill definitions
+基础任务	Base quests
+校验表	Checksum table
+调用 CheckSumFileLoad 试开失败时无回退。data/CheckSum.dat 是另一物理路径。	CheckSumFileLoad does not fall back if the file cannot be opened. data/CheckSum.dat is a separate physical path.
+移动指令	Move commands
+本地参数	Local settings
+含拾取时间与告知 ConnectServer 的 UDP 目的地。	Includes loot time and the UDP destination reported to ConnectServer.
+基础消息	Base messages
+成功解析基表才叠加 Message_eng.txt、Message_chn.txt，译文缺失可回退。	After reading the base table the server applies Message_eng.txt and Message_chn.txt. Missing translations fall back to the base text.
+服务器标识	Server identity
+重新读取身份字段不等于重新与 JoinServer 注册或重绑监听。	Reloading identity fields does not re-register the GS with JoinServer or rebind its listener.
+地图服务器路由	Map server routing
+地图与怪物	Maps and monsters
+怪物与 NPC 刷新	Monster and NPC spawns
+怪物属性	Monster attributes
+传送门	Gates
+活动与攻城	Events and siege
+恶魔广场	Devil Square
+DevilSquare DAT 与 commonserver.cfg 中的参数分别读取。	The DevilSquare DAT and commonserver.cfg parameters are read separately.
+血色城堡	Blood Castle
+混沌城堡	Chaos Castle
+坎特鲁	Kanturu
+白法师入侵	White Wizard invasion
+活动时间表	Event schedule
+城堡深渊	Castle Deep
+攻城周期与 NPC	Siege cycle and NPCs
+GS_CASTLE=1；Ready 校验地图服分组、重置状态，再 LoadData 和 LoadPreFixData。	GS_CASTLE=1. Ready verifies the map server group and resets state before calling LoadData and LoadPreFixData.
+狼魂要塞	Crywolf
+地图等级与区域	Map levels and regions
+坎特鲁刷怪	Kanturu monster spawns
+怪物技能元素	Monster skill elements
+怪物技能单元	Monster skill units
+怪物技能分配	Monster skill assignments
+怪物 AI 元素	Monster AI elements
+怪物 AI 状态机	Monster AI state machines
+怪物 AI 单元	Monster AI units
+怪物 AI 规则	Monster AI rules
+怪物 AI 组	Monster AI groups
+物品与技能	Items and skills
+再生宝石选项	Jewel of Harmony options
+再生宝石精炼	Jewel of Harmony refining
+380 物品效果	Level 380 item effects
+同 Data35。380 系统使用自己的解析器。	Shares a path with Data35. The 380 system has its own parser.
+物品附加效果	Additional item effects
+同 Data34。通用附加效果使用自己的解析器。	Shares a path with Data34. Additional item effects have their own parser.
+套装方案	Item sets
+套装部件	Set pieces
+会员名单	Member list
+CConMember::Load 会打开文件，即使 ServerInfo 的 ConnectMemberLoad 关闭。	CConMember::Load opens the file even when ConnectMemberLoad is disabled in ServerInfo.
+长矛命中区域	Spear hit area
+36 × 441 字节，SkillHitBox.h:14 和 SkillHitBox.cpp 的长度校验。	36 × 441 bytes. SkillHitBox.h:14 and SkillHitBox.cpp specify and verify the length.
+电火花命中区域	Spark hit area
+36 × 441 字节。	36 × 441 bytes.
+技能附加参数	Additional skill settings
+系统资源	System resources
+怪物 AI 移动路径	Monster AI movement paths
+虽然名字是 35 号图，普通服与攻城服共用 TMonsterAIElement::LoadData 中的调用。	Both GS variants call TMonsterAIElement::LoadData, despite the map 35 filename.
+通信解密资源	Communication decryption key
+协议资源。	Protocol resource.
+通信加密资源	Communication encryption key
+认证表	Authentication table
+CSAUTH_VERSION=1，与 Data46 共同加载。	CSAUTH_VERSION=1. Loaded together with Data46.
+CSAuth/CSAuth.cpp:53 以文本读无符号整数。	CSAuth/CSAuth.cpp:53 reads unsigned integers from text.
+旧商城物品	Legacy cash shop items
+旧 CashShop 即使 UseCashShop=0 也读取该文件，并发起外部商品清单请求。WzShop 是另一套文件。	The legacy CashShop reads this file and requests the external product list even when UseCashShop=0. WzShop uses separate files.
+旧商城选项	Legacy cash shop options
+旧 CashShop 选项。	Legacy CashShop options.
+混沌卡片抽奖	Chaos Card rewards
+SCFBossAttackEnabled=0，当前跳过（BossAttack.cpp:105）。	Skipped when SCFBossAttackEnabled=0 (BossAttack.cpp:105).
+SCFRaklionEventEnabled=1 且 SCFRaklionEventMobsLoad=1（Raklion.cpp:339）。	Requires SCFRaklionEventEnabled=1 and SCFRaklionEventMobsLoad=1 (Raklion.cpp:339).
+SCFSkyEventEnabled=0，当前跳过（SkyEvent.cpp:273）。	Skipped when SCFSkyEventEnabled=0 (SkyEvent.cpp:273).
+SCFSwampEventEnabled=0，即使攻城版也要先开活动（SwampEvent.cpp:69）。	SCFSwampEventEnabled=0. Enable the event even on a siege GS (SwampEvent.cpp:69).
+SCFXMasEventEnabled=0，当前跳过（XMasEvent.cpp:130）。	Skipped when SCFXMasEventEnabled=0 (XMasEvent.cpp:130).
+合成规则	Mix rules
+物品掉落率	Item drop rate
+物品参数	Item settings
+商城分类	Cash shop categories
+WzShop 的 SCFIsCashShopEnabled=1，旧 CashShop 菜单不读此表。	WzShop requires SCFIsCashShopEnabled=1. The legacy CashShop menu does not read this table.
+商城礼包	Cash shop packages
+WzShop 的 SCFIsCashShopEnabled=1。	WzShop requires SCFIsCashShopEnabled=1.
+商城商品	Cash shop products
+商城设置	Cash shop settings
+规则与角色	Rules and characters
+访问黑名单	Access blacklist
+角色成长与职业	Character growth and classes
+角色指令	Character commands
+设置及命令名都读，命令名另走 GameMain.cpp:1837 → GMMng.cpp:77。	Reads settings and command names. Command names also pass through GameMain.cpp:1837 → GMMng.cpp:77.
+全局规则与地形映射	Global rules and terrain bindings
+[Terrains] 按启动时的 GameMainInit 读取，普通 Option 仅覆盖其他实际读取的字段。	GameMainInit reads [Terrains] at startup. Option reload applies to the other fields its readers support.
+自定义任务索引	Custom quest index
+家族 PvP	Gens PvP
+结婚	Marriage
+系列任务	Quest series
+排名参数	Ranking settings
+PvP 与 ImperialGuardian 选项走 Option；Doppelganger 的排名开关走怪物重载。仅发现 [Monsters] 读取函数 CReadConfig::Ranking 定义，未发现调用。	Option handles PvP and ImperialGuardian options. A monster reload handles the Doppelganger ranking switch. No caller was found for the [Monsters] ranking reader.
+额外刷怪	Additional monster spawns
+GM 增加刷怪有追加文件的路径（GMMng.cpp:2816）；怪物重载实际读取。	A GM spawn command can append entries (GMMng.cpp:2816). Monster reload reads the file.
+仓库	Warehouse
+Bot 与 NPC	Bots and NPCs
+SCFHideAndSeekEnabled=0，当前跳过（SCFBotHidenSeek.cpp:29）。	Skipped when SCFHideAndSeekEnabled=0 (SCFBotHidenSeek.cpp:29).
+技能公式	Skill formulas
+技能自动学习	Automatic skill learning
+SCFEnableSkillAutoLearn=0，当前跳过（ReadConfig.cpp:105）。	Skipped when SCFEnableSkillAutoLearn=0 (ReadConfig.cpp:105).
+大师技能树	Master skill tree
+实例连接与文件映射	Instance connections and file bindings
+[Common] 的 4 项会重读，[Connect]/[Logs]/[Data] 由启动路径读取。GSCSSyncTime 重新取值也不重置已安装的窗口计时器。	Four [Common] settings reload. Startup reads [Connect], [Logs] and [Data]. Rereading GSCSSyncTime leaves the running window timer in place.
+经验倍率	Experience multipliers
+GM 权限	GM permissions
+公告	Announcements
+地图与 PK 规则	Map and PK rules
+普通转生	Normal reset
+大师转生	Master reset
+成功加载 Data07 后按相同目录查找。	Looked up in the same directory after Data07 loads successfully.
+SCFCustomQuestsEnabled=0，当前跳过。启用后按 SCFCustomQuestsCount 读取 [Path]。	Skipped when SCFCustomQuestsEnabled=0. When enabled, reads [Path] entries according to SCFCustomQuestsCount.
+礼包购买与赠送内容	Package purchases and gifts
+新版 GS 可按礼包覆盖实际发放的商品规格，随商城一同重载。	The updated GS can override the actual product options delivered by each package. Reloads with the cash shop.
+手动下线名单	Manual disconnect list
+由 GS 原生 Close Player 操作读取，保存名单不会触发下线。	The native Close Player action reads the list. Saving the list does not disconnect players.
+服务器列表	Server list
+连接黑名单	Connection blacklist
+更新、版本与监听	Updates, versions and listeners
+连接与数据库	Connections and database
+Link 服务参数	Link service settings
+服务角色启动时读取；MySQL 段在新连接或重连时读取。	Service roles read settings at startup. MySQL reads its section when opening or reconnecting a database session.
+来访许可名单	Allowed connections
+启动时读取	Read at startup
+装备位置	Equip slot
+格宽	Width in cells
+格高	Height in cells
+序列号标志	Serial number flag
+属性标志	Option flag
+掉落标志	Drop flag
+物品等级	Item level
+最低伤害	Minimum damage
+最高伤害	Maximum damage
+攻击速度	Attack speed
+魔法耐久	Magic durability
+魔力	Magic power
+所需等级	Required level
+所需力量	Required strength
+所需敏捷	Required agility
+所需智力	Required energy
+所需体力	Required vitality
+所需统率	Required command
+类型	Type
+魔法师	Dark Wizard
+剑士	Dark Knight
+弓箭手	Fairy Elf
+魔剑士	Magic Gladiator
+圣导师	Dark Lord
+召唤术师	Summoner
+格斗家	Rage Fighter
+防御	Defense
+防御率	Defense rate
+魔法防御	Magic defense
+移动速度	Movement speed
+冰抗	Ice resistance
+毒抗	Poison resistance
+雷抗	Lightning resistance
+火抗	Fire resistance
+土抗	Earth resistance
+风抗	Wind resistance
+水抗	Water resistance
+数值	Value
+技能编号	Skill ID
+伤害	Damage
+魔法消耗	Mana cost
+AG消耗	AG cost
+距离	Distance
+延迟	Delay
+抗性	Resistance
+攻击类型	Attack type
+使用类型	Use type
+技能系别	Skill school
+状态1	State 1
+状态2	State 2
+状态3	State 3
+任务编号	Quest ID
+启动类型	Start type
+NPC编号	NPC ID
+目标类型	Objective type
+所需物品组或怪物	Required item group or monster
+所需物品编号	Required item ID
+所需数量	Required count
+最低怪物等级	Minimum monster level
+最高怪物等级	Maximum monster level
+掉落概率	Drop chance
+奖励类型	Reward type
+奖励子类型	Reward subtype
+奖励数量	Reward count
+关联条件	Linked condition
+接受前对话	Before accepting
+接受后对话	After accepting
+完成前对话	Before completion
+完成后对话	After completion
+条件编号	Condition ID
+前置任务	Prerequisite quest
+力量要求	Strength requirement
+金币要求	Zen requirement
+起始对话	Opening dialogue
+显示名称	Display name
+费用	Cost
+服务器代码	Server code
+服务器组	Server group
+初始映射模式	Initial mapping mode
+服务器地址	Server address
+源服务器	Source server
+禁止移动标志	Block movement flag
+目标服务器	Destination server
+怪物或NPC编号	Monster or NPC ID
+朝向	Facing
+怪物编号	Monster ID
+起点X	Start X
+起点Y	Start Y
+终点X	End X
+终点Y	End Y
+生命	HP
+魔法	Mana
+攻击率	Attack rate
+防御成功率	Defense success rate
+移动范围	Movement range
+攻击范围	Attack range
+视野	Sight range
+重生时间	Respawn time
+属性	Attribute
+金币掉落率	Zen drop rate
+最高物品等级	Maximum item level
+门编号	Gate ID
+标志	Flag
+目标门	Destination gate
+进入等级	Entry level
+关闭时间	Closed time
+开放时间	Open time
+活动时长	Event duration
+副本编号	Event instance ID
+开始时间	Start time
+结束时间	End time
+排名	Rank
+经验	Experience
+入场时间	Entry time
+结束等待时间	Waiting time after event
+普通掉落比率	Normal drop rate
+卓越掉落比率	Excellent drop rate
+怪物重生时间	Monster respawn time
+水晶石像生命	Crystal statue HP
+城门生命	Castle gate HP
+小时	Hour
+分钟	Minute
+线下奖励概率	Offline reward chance
+状态	State
+条件	Condition
+玛雅之手AI切换时间（秒）	Maya Hand AI switch time (s)
+玛雅之手AI组	Maya Hand AI group
+冰风暴施放率（万分比）	Ice Storm cast chance (per 10,000)
+梦魇AI组	Nightmare AI group
+检查月光宝石	Check Moonstone
+预告分钟	Notice (minutes)
+活动分钟	Event length (minutes)
+怪物前往目标的时间	Time to reach target
+随机移动范围	Random movement range
+最小半径	Minimum radius
+最大半径	Maximum radius
+允许重生	Can respawn
+主动攻击	Aggressive
+活动编号	Event ID
+月	Month
+日	Day
+星期	Day of week
+时	Hour
+分	Minute
+袭击方案	Raid plan
+选中概率	Selection chance
+怪物组	Monster group
+生成分钟	Spawn minute
+攻城周期天数	Siege cycle (days)
+阶段编号	Stage ID
+天	Days
+NPC类别	NPC class
+数据库存储	Store in database
+阵营	Faction
+防御等级	Defense level
+回复等级	Recovery level
+最大生命	Maximum HP
+目标X	Target X
+目标Y	Target Y
+调度模式	Schedule mode
+阶段	Stage
+持续分钟	Duration (minutes)
+秒	Seconds
+出现时间	Appearance time
+AI切换时间	AI switch time
+巴卡斯分	Balgass points
+黑暗精灵分	Dark Elf points
+巴拉姆分	Balram points
+索拉姆分	Soram points
+死亡之灵分	Death Spirit points
+坦克分	Tank points
+契约者分	Contractor points
+D级	Grade D
+C级	Grade C
+B级	Grade B
+A级	Grade A
+S级	Grade S
+组编号	Group ID
+元素编号	Element ID
+成功率	Success rate
+持续时间	Duration
+增减类型	Modifier type
+增减数值	Modifier value
+无效化魔法	Negated magic
+职业	Class
+技能单元	Skill unit
+范围类型	Range type
+范围值	Range value
+元素1	Element 1
+元素2	Element 2
+元素3	Element 3
+元素4	Element 4
+元素5	Element 5
+类型1	Type 1
+技能单元1	Skill unit 1
+类型2	Type 2
+技能单元2	Skill unit 2
+类型3	Type 3
+技能单元3	Skill unit 3
+类型4	Type 4
+技能单元4	Skill unit 4
+类型5	Type 5
+技能单元5	Skill unit 5
+行为元素	Behavior element
+行为分类	Behavior category
+行为类型	Behavior type
+延迟时间	Delay time
+状态机编号	State machine ID
+转换说明	Transition description
+优先级	Priority
+当前状态	Current state
+下一状态	Next state
+转换类型	Transition type
+转换率	Transition rate
+数值类型	Value type
+转换值	Transition value
+AI单元	AI unit
+状态机	State machine
+普通行为	Normal behavior
+移动行为	Movement behavior
+攻击行为	Attack behavior
+治疗行为	Healing behavior
+躲避行为	Evasion behavior
+援助行为	Support behavior
+特殊行为	Special behavior
+事件行为	Event behavior
+规则编号	Rule ID
+怪物类别	Monster class
+规则说明	Rule description
+规则条件	Rule condition
+等待时间	Wait time
+成员编号	Member ID
+职级	Rank
+初始AI	Initial AI
+创建类型	Creation type
+重生类型	Respawn type
+选项编号	Option ID
+权重	Weight
+等级0数值	Level 0 value
+等级0费用	Level 0 cost
+等级1数值	Level 1 value
+等级1费用	Level 1 cost
+等级2数值	Level 2 value
+等级2费用	Level 2 cost
+等级3数值	Level 3 value
+等级3费用	Level 3 cost
+等级4数值	Level 4 value
+等级4费用	Level 4 cost
+等级5数值	Level 5 value
+等级5费用	Level 5 cost
+等级6数值	Level 6 value
+等级6费用	Level 6 cost
+等级7数值	Level 7 value
+等级7费用	Level 7 cost
+等级8数值	Level 8 value
+等级8费用	Level 8 cost
+等级9数值	Level 9 value
+等级9费用	Level 9 cost
+等级10数值	Level 10 value
+等级10费用	Level 10 cost
+等级11数值	Level 11 value
+等级11费用	Level 11 cost
+等级12数值	Level 12 value
+等级12费用	Level 12 cost
+等级13数值	Level 13 value
+等级13费用	Level 13 cost
+等级14数值	Level 14 value
+等级14费用	Level 14 cost
+等级15数值	Level 15 value
+等级15费用	Level 15 cost
+组内编号	Index in group
+物品名	Item name
+需求等级	Required level
+物品组	Item group
+数值1	Value 1
+数值2	Value 2
+套装编号	Set ID
+2件属性1	2-piece option 1
+2件数值1	2-piece value 1
+2件属性2	2-piece option 2
+2件数值2	2-piece value 2
+3件属性1	3-piece option 1
+3件数值1	3-piece value 1
+3件属性2	3-piece option 2
+3件数值2	3-piece value 2
+4件属性1	4-piece option 1
+4件数值1	4-piece value 1
+4件属性2	4-piece option 2
+4件数值2	4-piece value 2
+5件属性1	5-piece option 1
+5件数值1	5-piece value 1
+5件属性2	5-piece option 2
+5件数值2	5-piece value 2
+6件属性1	6-piece option 1
+6件数值1	6-piece value 1
+6件属性2	6-piece option 2
+6件数值2	6-piece value 2
+7件属性1	7-piece option 1
+7件数值1	7-piece value 1
+7件属性2	7-piece option 2
+7件数值2	7-piece value 2
+额外属性1	Additional option 1
+额外数值1	Additional value 1
+额外属性2	Additional option 2
+额外数值2	Additional value 2
+全套属性1	Full set option 1
+全套数值1	Full set value 1
+全套属性2	Full set option 2
+全套数值2	Full set value 2
+全套属性3	Full set option 3
+全套数值3	Full set value 3
+全套属性4	Full set option 4
+全套数值4	Full set value 4
+全套属性5	Full set option 5
+全套数值5	Full set value 5
+套装A	Set A
+套装B	Set B
+A合成等级	Set A mix level
+B合成等级	Set B mix level
+路径类型	Path type
+卓越	Excellent
+位置X	Position X
+位置Y	Position Y
+显示比例	Display scale
+奖励组	Reward group
+技能概率	Skill chance
+幸运概率	Luck chance
+追加概率	Additional option chance
+卓越概率	Excellent chance
+Bot编号	Bot ID
+限会员	Members only
+装备栏	Equipment slot
+1天价格	1-day price
+7天价格	7-day price
+30天价格	30-day price
+永久价格	Permanent price
+宝石组	Jewel group
+宝石编号	Jewel ID
+幸运要求	Luck requirement
+技能要求	Skill requirement
+最低追加	Minimum additional option
+套装要求	Set requirement
+卓越要求	Excellent requirement
+最多卓越数	Maximum excellent option count
+镶嵌要求	Socket requirement
+最少孔数	Minimum sockets
+等级变化	Level change
+追加变化	Additional option change
+套装	Set
+镶嵌	Socket
+销毁	Destroy
+翅膀编号	Wing ID
+承伤基数	Base damage received
+每级减量	Reduction per level
+承伤除数	Damage received divisor
+每级增量	Increase per level
+增伤基数	Base damage bonus
+增伤除数	Damage bonus divisor
+每级附加防御	Additional defense per level
+反射伤害几率	Damage reflect chance
+回满生命几率	Full HP recovery chance
+回满魔法几率	Full mana recovery chance
+格挡几率	Block chance
+陷阱类型	Trap type
+活动等级	Event level
+房间	Room
+组数	Group count
+Boss编号	Boss ID
+地区名称	Region name
+怪物等级	Monster level
+启用	Enabled
+每轮最大问题数	Maximum questions per round
+问题编号	Question ID
+题目	Question
+正确答案	Correct answer
+选项文字	Answer text
+会员币	VIP currency
+镶嵌1	Socket 1
+镶嵌2	Socket 2
+镶嵌3	Socket 3
+镶嵌4	Socket 4
+镶嵌5	Socket 5
+再生属性	Harmony option
+有效天数	Validity (days)
+永久特殊序列号	Permanent special serial
+彩票类型	Lottery type
+费用类型	Cost type
+税率	Tax rate
+最大号码	Maximum number
+最低奖励	Minimum reward
+最高奖励	Maximum reward
+限购张数	Ticket limit
+额外奖励	Bonus reward
+延迟秒数	Delay (seconds)
+公告文本	Announcement text
+排名类型	Ranking type
+子类型	Subtype
+显示名次	Displayed rank
+文案	Text
+排名编号	Ranking ID
+卓越数量	Excellent option count
+基本概率	Base chance
+会员概率	VIP chance
+禁止交易	Block trade
+奖励数值	Reward value
+击杀积分	Kill points
+IP地址	IP address
+被杀积分	Death points
+最低值	Minimum
+最高值	Maximum
+任务组	Quest group
+任务名	Quest name
+条件类型	Condition type
+目标编号	Target ID
+数量或物品组	Count or item group
+物品数量	Item count
+可转移等级	Transfer level
+可转移追加	Transfer additional option
+可转移幸运	Transfer luck
+可转移技能	Transfer skill
+可转移卓越	Transfer excellent options
+可用FFFF物品	Allow FFFF item
+PC积分	PC Points
+限同类别	Same category only
+限目标较低	Lower target only
+允许套装	Allow set items
+最高卓越数	Maximum excellent options
+提示文字	Hint text
+宠物编号	Pet ID
+会员费用	VIP cost
+初始生命	Starting HP
+初始魔法	Starting mana
+复活次数	Revive count
+版本	Version
+生命成长	HP growth
+魔法成长	Mana growth
+攻击成长	Attack growth
+防御成长	Defense growth
+战斗经验	Combat experience
+等级上限	Level cap
+起点地图	Starting map
+起点公告	Start announcement
+检查点公告	Checkpoint announcement
+检查点地图	Checkpoint map
+检查点X	Checkpoint X
+检查点Y	Checkpoint Y
+支付方式	Payment method
+店名	Shop name
+配方编号	Recipe ID
+配方名	Recipe name
+需要幸运	Requires luck
+需要技能	Requires skill
+需要卓越	Requires excellent
+所需耐久	Required durability
+最高追加	Maximum additional option
+最低转生	Minimum resets
+目标地图	Destination map
+转生	Resets
+前置1	Prerequisite 1
+前置2	Prerequisite 2
+类别	Category
+阶位	Tier
+技能类型	Skill type
+基础值	Base value
+等级1	Level 1
+等级2	Level 2
+等级3	Level 3
+等级4	Level 4
+等级5	Level 5
+等级6	Level 6
+等级7	Level 7
+等级8	Level 8
+等级9	Level 9
+等级10	Level 10
+等级11	Level 11
+等级12	Level 12
+等级13	Level 13
+等级14	Level 14
+等级15	Level 15
+等级16	Level 16
+等级17	Level 17
+等级18	Level 18
+等级19	Level 19
+等级20	Level 20
+角色名称	Character name
+权限码	Permission code
+到期日	Expiry day
+到期月	Expiry month
+到期年	Expiry year
+清除PK	Clear PK
+设置PK	Set PK
+生成物品	Create item
+变身	Transform
+GG公告	GG announcement
+集体移动	Group move
+查询角色	Find character
+添加状态	Add status
+清空背包	Clear inventory
+放烟花	Launch fireworks
+添加技能	Add skill
+生成怪物	Spawn monster
+查询状态	Inspect status
+封禁指令	Ban command
+会员状态	VIP status
+设置金币	Set Zen
+在线查询	Online lookup
+玩家信息	Player info
+设置会员	Set VIP
+城战指令	Siege command
+语句	Statement
+指令	Command
+参数或文本	Parameter or text
+默认跟随 SCF_Character.ini / Common / SCFMaxNormalLevel	Inherits SCF_Character.ini / Common / SCFMaxNormalLevel by default
+界面语言	Language
+。	.
+？	?
+、	,\s

@@ -7,7 +7,7 @@ $vs=& (Join-Path $programs 'Microsoft Visual Studio/Installer/vswhere.exe') -lat
 $csc=Join-Path $vs 'MSBuild/Current/Bin/Roslyn/csc.exe'
 $refs=Join-Path $programs 'Reference Assemblies/Microsoft/Framework/.NETFramework/v4.8'
 $libs=foreach ($name in 'mscorlib','System','System.Core','System.Drawing','System.Windows.Forms','System.Xml','System.Xml.Linq'){ '/reference:'+(Join-Path $refs ($name+'.dll')) }
-$sources=@((Get-ChildItem -LiteralPath $repo -Filter 'Cash*.cs').FullName)+(Join-Path $repo 'FileBatch.cs')+(Join-Path $PSScriptRoot 'TestDesktop.cs')+(Join-Path $PSScriptRoot 'CashVerify.cs')
+$sources=@((Get-ChildItem -LiteralPath $repo -Filter 'Cash*.cs').FullName)+(Join-Path $repo 'UiText.cs')+(Join-Path $repo 'FileBatch.cs')+(Join-Path $PSScriptRoot 'TestDesktop.cs')+(Join-Path $PSScriptRoot 'CashVerify.cs')
 $exe=Join-Path $tmp 'CashVerify.exe'
 & $csc /nologo /noconfig /nostdlib+ /platform:x86 /langversion:7.3 /main:TitanServerStudio.CashVerify "/out:$exe" $libs $sources
 if($LASTEXITCODE){throw 'CashVerify failed to compile.'}

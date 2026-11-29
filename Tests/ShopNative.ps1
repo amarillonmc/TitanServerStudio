@@ -2,7 +2,7 @@ param([string]$BuildRoot=(Join-Path (Split-Path -Parent (Split-Path -Parent $PSS
       [ValidateSet('Normal','Castle','Both')][string]$Variant='Both')
 $ErrorActionPreference='Stop'
 $build=(Resolve-Path -LiteralPath $BuildRoot).Path
-$src=Join-Path $build 'work/gs/Source'
+$src=Join-Path (Split-Path $build -Parent) 'GameServer/Source'
 $vs=& (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 Import-Module (Join-Path $vs 'Common7/Tools/Microsoft.VisualStudio.DevShell.dll')
 Enter-VsDevShell -VsInstallPath $vs -Arch x86 -HostArch amd64 -SkipAutomaticLocation

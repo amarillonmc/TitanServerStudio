@@ -44,7 +44,7 @@ namespace TitanServerStudio
             {
                 bool acquired;
                 try { acquired=mutex.WaitOne(10000); }catch(AbandonedMutexException){acquired=true;}
-                if(!acquired)throw new IOException("另一个窗口正在保存，请稍后重试。");
+                if(!acquired)throw new IOException(UiText.Get("另一个窗口正在保存，请稍后重试。"));
                 try{action();}finally{mutex.ReleaseMutex();}
             }
         }
@@ -56,10 +56,10 @@ namespace TitanServerStudio
                 string dest=(string)e.Attribute("path"),backup=(string)e.Attribute("backup"),tmp=(string)e.Attribute("tmp");
                 string before=(string)e.Attribute("before"),after=(string)e.Attribute("after");
                 if(File.Exists(backup)){
-                    if(DiskHash(dest)!=after)throw new IOException("回滚前发现文件已被修改，请核对："+dest+"，备份："+backup);
+                    if(DiskHash(dest)!=after)throw new IOException(UiText.Get("回滚前发现文件已被修改，请核对：")+dest+UiText.Get("，备份：")+backup);
                     File.Replace(backup,dest,null);
                 } else if(before=="-" && !File.Exists(tmp) && File.Exists(dest)){
-                    if(DiskHash(dest)!=after)throw new IOException("新建文件已被其他程序改动："+dest);
+                    if(DiskHash(dest)!=after)throw new IOException(UiText.Get("新建文件已被其他程序改动：")+dest);
                     File.Delete(dest);
                 }
                 if(File.Exists(tmp))File.Delete(tmp);
@@ -76,7 +76,7 @@ namespace TitanServerStudio
             Locked(()=>{
                 RecoverAll();
                 foreach(var v in original)
-                    if(DiskHash(v.Key)!=Hash(v.Value))throw new IOException("文件已在外部更改，请重新打开："+v.Key);
+                    if(DiskHash(v.Key)!=Hash(v.Value))throw new IOException(UiText.Get("文件已在外部更改，请重新打开：")+v.Key);
                 var changed=next.Where(p=>Hash(p.Value)!=Hash(original[p.Key])).ToArray();
                 if(changed.Length==0){next.Clear();return;}
                 string id=Guid.NewGuid().ToString("N"), folder=Path.Combine(History,DateTime.UtcNow.ToString("yyyyMMdd-HHmmss")+"-"+id);
@@ -107,7 +107,7 @@ namespace TitanServerStudio
                         if(original[dest]==null)File.Move(tmp,dest);
                         else {
                             File.Replace(tmp,dest,backup);
-                            if(DiskHash(backup)!=(string)e.Attribute("before"))throw new IOException("保存过程中原件发生变化："+dest);
+                            if(DiskHash(backup)!=(string)e.Attribute("before"))throw new IOException(UiText.Get("保存过程中原件发生变化：")+dest);
                         }
                     }
                     File.Move(journal,Path.Combine(folder,"saved.xml"));

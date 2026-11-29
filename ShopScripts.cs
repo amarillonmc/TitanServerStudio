@@ -98,10 +98,10 @@ namespace TitanServerStudio
             string value=row.Values[index];
             if(kind==StockKind.EventBag && row.Section==1 && index==0){
                 if(string.IsNullOrWhiteSpace(value) || value.IndexOfAny(new[]{'"','\r','\n','\0'})>=0 || cp.GetByteCount(value)>=50)
-                    throw new InvalidDataException("事件名须为 1–49 字节，不能含双引号或换行。");
+                    throw new InvalidDataException(UiText.Get("事件名须为 1–49 字节，不能含双引号或换行。"));
                 return "\""+Encode(value)+"\"";
             }
-            int n;if(!int.TryParse(value,NumberStyles.Integer,CultureInfo.InvariantCulture,out n))throw new InvalidDataException(Columns(row.Section)[index]+" 需要整数。");
+            int n;if(!int.TryParse(value,NumberStyles.Integer,CultureInfo.InvariantCulture,out n))throw new InvalidDataException(UiText.Get(Columns(row.Section)[index])+UiText.Get(" 需要整数。"));
             return n.ToString(CultureInfo.InvariantCulture);
         }
         internal bool Dirty {get{return Rows.Count!=original.Count || Rows.Any(r=>r.Original==null||!r.Values.SequenceEqual(r.Original)) || original.Any(r=>!Rows.Contains(r));}}
