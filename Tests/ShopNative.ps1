@@ -1,6 +1,8 @@
 param([string]$BuildRoot=(Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'TTBuild'),
-      [ValidateSet('Normal','Castle','Both')][string]$Variant='Both')
+      [ValidateSet('Normal','Castle','Both')][string]$Variant='Both',
+      [switch]$CheckLocal450)
 $ErrorActionPreference='Stop'
+if($CheckLocal450 -and $Variant -eq 'Castle'){throw '-CheckLocal450 requires the normal GS.'}
 $build=(Resolve-Path -LiteralPath $BuildRoot).Path
 $src=Join-Path (Split-Path $build -Parent) 'GameServer/Source'
 $vs=& (Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe') -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -15,7 +17,19 @@ foreach($mode in $modes){
     foreach($d in 'GameServer','Data/Shops','Data/EventItemBags','SCFData/PointsShops'){[void][IO.Directory]::CreateDirectory((Join-Path $test $d))}
     $inst=Join-Path $test 'GameServer'
     $real=Join-Path $build 'runtime/server/GameServer'
-    foreach($entry in @(@('Data01','items.txt'),@('Data44','enc.dat'))){
+    Copy-Item -LiteralPath (Join-Path $real '../SCFData/SCF_Character.ini') -Destination (Join-Path $inst 'character.ini')
+    $files=@(@('Data01','items.txt'),@('Data11','monsters.txt'),@('Data44','enc.dat'))
+    if($CheckLocal450 -and $mode -eq 'Normal'){
+        $files+=@(@('Data00','common.cfg'),@('Data08','serverinfo.dat'),@('Data09','mapserver.dat'),@('Data10','positions.txt'))
+        Copy-Item -LiteralPath (Join-Path $real 'StudioBindings.ini') -Destination (Join-Path $inst 'deployed.ini')
+        foreach($stock in 'ExtraSupplies.txt','ExtraArmory.txt'){
+            Copy-Item -LiteralPath (Join-Path $real "../Data/Shops/$stock") -Destination (Join-Path $test 'Data/Shops')
+        }
+        Copy-Item -LiteralPath (Join-Path $real '../SCFData/EventsConfig/SCF_CherryBlossom.ini') -Destination (Join-Path $inst 'blossom.ini')
+        Copy-Item -LiteralPath (Join-Path $real '../SCFData/EventsConfig/SCF_CherryBlossom.txt') -Destination (Join-Path $inst 'blossom-rewards.txt')
+        Copy-Item -LiteralPath (Join-Path $build 'runtime/client/Mu76573/Data/Dec2.dat') -Destination (Join-Path $inst 'client-dec.dat')
+    }
+    foreach($entry in $files){
         $line=Get-Content (Join-Path $real 'SCF_Connect.ini') | Where-Object { $_ -match ('^'+$entry[0]+'\s*=') } | Select-Object -First 1
         Copy-Item -LiteralPath (Join-Path $real $line.Split('=')[1].Trim()) -Destination (Join-Path $inst $entry[1])
     }
